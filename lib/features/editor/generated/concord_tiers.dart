@@ -260,6 +260,8 @@ const concordKeyTiers = <String, Map<String, ConcordTier>>{
     'REMATCH-NAME': ConcordTier.t1,
     'URL-REGEX': ConcordTier.t1,
     'USER-AGENT': ConcordTier.t1,
+    'SUBNET': ConcordTier.t1,
+    'CELLULAR-RADIO': ConcordTier.t1,
     'SCRIPT': ConcordTier.t1,
   },
   'proxy-types': {
