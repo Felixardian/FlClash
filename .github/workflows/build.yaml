@@ -690,7 +690,7 @@ jobs:
 
       # After the packages, so a failed post holds none of them back.
       - name: Post to Telegram
-        if: ${{ env.TELEGRAM_BOT_TOKEN != '' }}
+        continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TAG: ${{ github.ref_name }}
