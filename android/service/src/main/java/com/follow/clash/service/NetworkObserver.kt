@@ -111,6 +111,10 @@ object NetworkObserver {
             scheduleUpdateDns()
         }
 
+        override fun onCapabilitiesChanged(network: Network, capabilities: NetworkCapabilities) {
+            scheduleUpdateDns()
+        }
+
         override fun onLinkPropertiesChanged(network: Network, linkProperties: LinkProperties) {
             networkInfos[network]?.apply {
                 dnsList = linkProperties.dnsServers
@@ -135,6 +139,20 @@ object NetworkObserver {
         runCatching { requireNotNull(connectivity).registerNetworkCallback(request, callback) }
             .onSuccess { started = true }
             .onFailure { error -> GlobalState.log("Unable to observe networks: $error") }
+    }
+
+    // What SUBNET,TYPE: rules read: the kind of the network traffic leaves on.
+    private fun networkKind(network: Network): String? {
+        val capabilities = connectivity?.getNetworkCapabilities(network) ?: return null
+        return when {
+            capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> "wifi"
+            capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> "wired"
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                capabilities.hasTransport(TRANSPORT_USB) -> "wired"
+
+            capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> "cellular"
+            else -> null
+        }
     }
 
     private fun networkPriority(entry: Map.Entry<Network, NetworkInfo>): Int {
@@ -169,6 +187,9 @@ object NetworkObserver {
             currentDnsList = dnsList
             Core.updateDns(dnsList)
         }
+        // Sent on every network event, not only on a kind change: a Core
+        // that restarted since the last report holds no identity.
+        Core.updateNetworkKind(preferred?.let { networkKind(it.key) })
         val next = preferred?.let { PhysicalNetwork(it.key, it.value.addresses) }
         if (next != physical) {
             physical = next

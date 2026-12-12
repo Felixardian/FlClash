@@ -146,7 +146,11 @@ final Map<String, _Call> _calls = {
   },
   'network.reset': (api) => api.resetNetwork(),
   'network.update': (api) =>
-      api.updateNetwork(dnsServers: ['1.1.1.1'], interfaceChanged: true),
+      api.updateNetwork(
+        dnsServers: ['1.1.1.1'],
+        interfaceChanged: true,
+        networkKind: 'wifi',
+      ),
   'dns.clearCache': (api) => api.clearDnsCache(),
   'log.watch': (api) => _first(api.watchLogs(level: LogLevel.info)),
   'dns.watch': (api) => _first(api.watchDns()),

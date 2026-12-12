@@ -456,9 +456,14 @@ final class RpcCoreApi implements CoreApi {
   Future<void> updateNetwork({
     List<String>? dnsServers,
     bool interfaceChanged = false,
+    String? networkKind,
   }) => _command(
     'network.update',
-    params: {'dnsServers': ?dnsServers, 'interfaceChanged': interfaceChanged},
+    params: {
+      'dnsServers': ?dnsServers,
+      'interfaceChanged': interfaceChanged,
+      'network': ?(networkKind == null ? null : {'kind': networkKind}),
+    },
   );
 
   @override
