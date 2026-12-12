@@ -978,7 +978,6 @@ const _$RuleActionEnumMap = {
   RuleAction.UID: 'UID',
   RuleAction.NETWORK: 'NETWORK',
   RuleAction.SUBNET: 'SUBNET',
-  RuleAction.CELLULAR_RADIO: 'CELLULAR_RADIO',
   RuleAction.DSCP: 'DSCP',
   RuleAction.RULE_SET: 'RULE_SET',
   RuleAction.AND: 'AND',

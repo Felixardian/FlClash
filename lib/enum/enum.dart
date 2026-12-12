@@ -595,7 +595,6 @@ enum RuleAction {
   UID('UID'),
   NETWORK('NETWORK'),
   SUBNET('SUBNET'),
-  CELLULAR_RADIO('CELLULAR-RADIO'),
   DSCP('DSCP'),
   RULE_SET('RULE-SET'),
   AND('AND'),
@@ -688,8 +687,7 @@ extension RuleActionExt on RuleAction {
       RuleAction.UID => appLocalizations.ruleActionUidDesc,
       RuleAction.NETWORK => appLocalizations.ruleActionNetworkDesc,
       RuleAction.SUBNET =>
-        'Match the current network (TYPE:WIFI/WIRED/CELLULAR)',
-      RuleAction.CELLULAR_RADIO => 'Match the cellular radio (NR/LTE/...)',
+        'Match the current network (TYPE:WIFI/CELLULAR)',
       RuleAction.DSCP => appLocalizations.ruleActionDscpDesc,
       RuleAction.RULE_SET => appLocalizations.ruleActionRuleSetDesc,
       RuleAction.AND => appLocalizations.ruleActionAndDesc,
