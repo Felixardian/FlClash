@@ -5,4 +5,4 @@
 [submodule "concord"]
 	path = concord
 	url = https://github.com/Felixardian/concord.git
-	branch = subnet-type-wifi
+	branch = subnet-rule
