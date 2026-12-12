@@ -687,7 +687,8 @@ extension RuleActionExt on RuleAction {
         appLocalizations.ruleActionProcessNameWildcardDesc,
       RuleAction.UID => appLocalizations.ruleActionUidDesc,
       RuleAction.NETWORK => appLocalizations.ruleActionNetworkDesc,
-      RuleAction.SUBNET => 'Match the current network (TYPE:WIFI/WIRED/CELLULAR)',
+      RuleAction.SUBNET =>
+        'Match the current network (TYPE:WIFI/WIRED/CELLULAR)',
       RuleAction.CELLULAR_RADIO => 'Match the cellular radio (NR/LTE/...)',
       RuleAction.DSCP => appLocalizations.ruleActionDscpDesc,
       RuleAction.RULE_SET => appLocalizations.ruleActionRuleSetDesc,
