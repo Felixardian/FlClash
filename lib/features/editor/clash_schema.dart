@@ -203,6 +203,7 @@ const _ruleExamples = {
   'PROCESS-PATH-WILDCARD': '/usr/bin/*',
   'UID': '1001',
   'NETWORK': 'udp',
+  'SUBNET': 'TYPE:WIFI',
   'DSCP': '4',
   'RULE-SET': 'provider',
   'SUB-RULE': '(NETWORK,tcp)',
@@ -264,6 +265,7 @@ const rulePayloadValues = {
   ],
   'SRC-GEOIP': ['CN', 'private', 'LAN'],
   'NETWORK': ['tcp', 'udp'],
+  'SUBNET': ['TYPE:WIFI', 'TYPE:CELLULAR'],
   'IN-TYPE': [
     'HTTP',
     'HTTPS',

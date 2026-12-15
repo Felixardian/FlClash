@@ -334,6 +334,7 @@ abstract interface class CoreApi {
   Future<void> updateNetwork({
     List<String>? dnsServers,
     bool interfaceChanged = false,
+    String? networkKind,
   });
 
   Future<void> clearDnsCache();

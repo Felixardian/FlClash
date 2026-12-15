@@ -592,6 +592,7 @@ enum RuleAction {
   PROCESS_NAME_WILDCARD('PROCESS-NAME-WILDCARD'),
   UID('UID'),
   NETWORK('NETWORK'),
+  SUBNET('SUBNET'),
   DSCP('DSCP'),
   RULE_SET('RULE-SET'),
   AND('AND'),
@@ -642,6 +643,7 @@ extension RuleActionExt on RuleAction {
     RuleAction.DOMAIN_REGEX,
     RuleAction.PROCESS_NAME_REGEX,
     RuleAction.PROCESS_PATH_REGEX,
+    RuleAction.SUBNET,
   ].contains(this);
 
   String getDesc(BuildContext context) {
@@ -682,6 +684,7 @@ extension RuleActionExt on RuleAction {
         appLocalizations.ruleActionProcessNameWildcardDesc,
       RuleAction.UID => appLocalizations.ruleActionUidDesc,
       RuleAction.NETWORK => appLocalizations.ruleActionNetworkDesc,
+      RuleAction.SUBNET => 'Match the current network (TYPE:WIFI/CELLULAR)',
       RuleAction.DSCP => appLocalizations.ruleActionDscpDesc,
       RuleAction.RULE_SET => appLocalizations.ruleActionRuleSetDesc,
       RuleAction.AND => appLocalizations.ruleActionAndDesc,

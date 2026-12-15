@@ -56,6 +56,12 @@ object Core {
 
     fun resetNetwork() = client.send("network.update", mapOf("interfaceChanged" to true))
 
+    /** The current default network's kind for SUBNET,TYPE: rules; null is unknown. */
+    fun updateNetworkKind(kind: String?) = client.send(
+        "network.update",
+        mapOf("network" to if (kind == null) emptyMap<String, Any>() else mapOf("kind" to kind)),
+    )
+
     // The descriptor is the Core's from the adoption on, whatever the start does.
     fun startTun(
         fd: Int,

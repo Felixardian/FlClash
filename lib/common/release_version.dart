@@ -40,6 +40,7 @@ final class ReleaseVersion implements Comparable<ReleaseVersion> {
   bool get isPublished => switch (prerelease) {
     [] => build == 0,
     ['pre', final number] => _numeric.hasMatch(number),
+    ['subnet-rule', final number] => _numeric.hasMatch(number),
     _ => false,
   };
 
