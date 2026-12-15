@@ -126,8 +126,7 @@ List<String> releaseContractFailures(String root, String directory) {
   final checksums = releaseChecksumsName(version);
   final shipped = {for (final entry in entries) entry.os};
   bool lookedUp(String name) =>
-      name == checksums ||
-      shipped.any((os) => name.contains('-${os.name}-'));
+      name == checksums || shipped.any((os) => name.contains('-${os.name}-'));
   final failures = [
     for (final lookup in releaseLookups(root, version))
       if (lookedUp(lookup.name) && !present.contains(lookup.name))
