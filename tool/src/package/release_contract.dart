@@ -109,7 +109,9 @@ List<ReleaseLookup> releaseLookups(String root, String version) {
 }
 
 /// Every lookup the release gathered in [directory] would fail, as one line
-/// each; empty when the release serves them all.
+/// each; empty when the release serves them all. Only the platforms the
+/// release actually ships are held to their names, so an Android-only
+/// release is not failed for the desktop installers it never built.
 List<String> releaseContractFailures(String root, String directory) {
   final entries = readManifest(directory);
   final versions = {for (final entry in entries) entry.version};
@@ -121,12 +123,16 @@ List<String> releaseContractFailures(String root, String directory) {
     for (final file in Directory(directory).listSync().whereType<File>())
       p.basename(file.path),
   };
+  final checksums = releaseChecksumsName(version);
+  final shipped = {for (final entry in entries) entry.os};
+  bool lookedUp(String name) =>
+      name == checksums ||
+      shipped.any((os) => name.contains('-${os.name}-'));
   final failures = [
     for (final lookup in releaseLookups(root, version))
-      if (!present.contains(lookup.name))
+      if (lookedUp(lookup.name) && !present.contains(lookup.name))
         '${lookup.reader} looks for ${lookup.name}, which is missing',
   ];
-  final checksums = releaseChecksumsName(version);
   if (!present.contains(checksums)) return failures;
   final sums = File(p.join(directory, checksums)).readAsStringSync();
   final digests = {for (final entry in entries) entry.name: entry.sha256};
