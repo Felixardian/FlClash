@@ -18,6 +18,7 @@
 - **profiles** Import editable configuration templates, and subscription updates no longer overwrite unsaved changes (7e648b0)
 - **dashboard** The dashboard shows outbound quality, memory history and a simpler traffic usage card (c7b2777)
 - **ui** Refreshed navigation, icons, text selection and accessibility (0fd5a45)
+- **subnet** SUBNET,TYPE:WIFI and SUBNET,TYPE:CELLULAR rules match the network Android reports, so Wi-Fi and cellular can take different proxies (0392ae9)
 
 **Bug Fixes**
 

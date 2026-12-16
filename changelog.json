@@ -85,6 +85,11 @@
               "id": "0fd5a45",
               "scope": "ui",
               "text": "Refreshed navigation, icons, text selection and accessibility"
+            },
+            {
+              "id": "0392ae9",
+              "scope": "subnet",
+              "text": "SUBNET,TYPE:WIFI and SUBNET,TYPE:CELLULAR rules match the network Android reports, so Wi-Fi and cellular can take different proxies"
             }
           ]
         },
