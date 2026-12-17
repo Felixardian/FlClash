@@ -38,6 +38,7 @@ Map<String, ({Set<String> top, Set<String> nested})> _parserFunctions() {
   for (final file in const [
     'parse',
     'parse/gost_relay',
+    'parse/easytier',
     'parse/masque',
     'parse/naive',
     'parse/ss',
@@ -1147,6 +1148,7 @@ void main() {
       'mieru': ['parse_mieru'],
       'masque': ['masque'],
       'openvpn': ['openvpn'],
+      'easytier': ['easytier'],
       'rematch': ['rematch'],
       'direct': <String>[],
       'dns': <String>[],
