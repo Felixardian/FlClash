@@ -23,6 +23,7 @@ const _notCalledByDart = {
   'proxy.states',
   'proxy.groups',
   'ruleSet.compile',
+  'probe.routeStamps',
 };
 
 typedef _Call = Future<Object?> Function(CoreApi api);
