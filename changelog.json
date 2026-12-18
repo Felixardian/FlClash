@@ -69,6 +69,11 @@
               "id": "0392ae9",
               "scope": "subnet",
               "text": "SUBNET,TYPE:WIFI and SUBNET,TYPE:CELLULAR rules match the network Android reports, so Wi-Fi and cellular can take different proxies"
+            },
+            {
+              "id": "9d9a568",
+              "scope": "subnet",
+              "text": "nameserver-policy keys can test the current network, so Wi-Fi can resolve through different servers than cellular"
             }
           ]
         },
