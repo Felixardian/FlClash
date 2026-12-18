@@ -1,5 +1,67 @@
 # Changelog
 
+## v0.9.7 (2026-12-18)
+
+**Features**
+
+- **dashboard** The exit flag on the dashboard fades through to the new country's flag (e5e810b)
+- **theme** The default theme color now matches the app icon (4ed521d)
+- **icon** A whiter app icon background (3c28939)
+- **concord** Tailscale peers can reach the local ports listed under mesh.tailscale.inbound (b08b55c)
+- **concord** Smart groups avoid members that are intermittently slow (66ef66f)
+- **concord** Tailscale nodes with a dialer-proxy send only control and DERP traffic through it (53616ff)
+- **concord** Support auto-redirect for TUN on desktop Linux (180e3ed)
+- **concord** Update the embedded Tailscale to 1.106.3 (3f406e8)
+- **concord** Support older v1 and v2 client certificates for OpenVPN nodes (b614879)
+- **concord** Update the Firefox and Safari TLS fingerprints (eef933b)
+- **concord** Report every wrongly typed key when a profile is read (f277735)
+- **subnet** SUBNET,TYPE:WIFI and SUBNET,TYPE:CELLULAR rules match the network Android reports, so Wi-Fi and cellular can take different proxies (0392ae9)
+
+**Bug Fixes**
+
+- **concord** Fix VLESS, VMess and Trojan nodes over gRPC or reused XHTTP staying unreachable for a while after a network change or wake from sleep (75e06da)
+- **concord** Count a body a MITM script returns against the body buffer limit (6965358)
+- **concord** Refuse a broken MRS domain set while still loading sets an older mihomo wrote (caae2ce)
+- **concord** Use default-nameserver only when the system DNS is the TUN's own (1fbdd84)
+- **concord** Fix the TUN's link DNS not being restored on the interface it was set on (3eb1568)
+- **concord** Fix Linux auto-redirect rules being installed by a TUN that no longer owns them (05abff3)
+- **concord** Fix UDP relays holding resources after they are dropped (de27f1e)
+- **concord** Fix TUIC UDP traffic stalling when several senders wait for a full queue (b129c6e)
+- **concord** Fix AnyTLS connections stalling on an idle session that had already ended (1eb8b2c)
+- **build** Fix a crash, which also stopped the VPN, after the system switched between light and dark while the app was in the background (8ecb5c4)
+- **theme** Removed the red theme preset that looked the same as the default color; anyone who had picked it moves to the default (d7b30a4)
+- **tailscale** The Tailscale page explains that TUN is off after TUN authorization fails (f3c0d26)
+- **macos** The app icon glyph no longer has a hard white rim, and the macOS dark icon style matches the light one (9942714)
+- **dashboard** The home profile card lines its stats up with the card edges and uses a shorter label for proxy groups (f00ba23)
+- **macos** Fixed the pale halo around the app icon in the macOS dark icon style (bb3ba92)
+- **concord** Fix Tailscale failing to load when two cores start at once (37fee42)
+- **concord** Fix some rule regexes with character classes being rejected (880b746)
+- **concord** Fix the Android VPN stopping or losing traffic after a temporary TUN read error (4865bec)
+- **macos** On macOS, the app icon has a dark background in the dark icon style (4d24f68)
+- **helper** Fix TUN authorization failing on Windows after upgrading over an older version whose Helper service was left behind (9d30cfe)
+- **android** On Android, an in-app update asks for the permission to install apps first, and keeps the download if the install is cancelled (e95fa3b)
+- **linux** On Linux, if FlClash was pinned to the panel or favorites, pin it again after this update (41c03ce)
+- **linux** The app icon shows in the KDE Plasma overview on Wayland (b1983d9)
+- **tailscale** Tailscale devices show the machine name set in the admin console instead of the OS hostname (02daac7)
+- **rules** Added rules no longer mark TAILSCALE as an invalid policy while Tailscale is on (2aafd4b)
+- **android** Show why the Android VPN stopped when its tunnel failed (588a82e)
+- **android** Keep connections open when the Android network stays the same (b584297)
+- **focus** Make the keyboard focus ring visible on primary-colored buttons (14a4a5b)
+- **app** Fix holding Escape closing a dialog and the editor's find bar together (f394f80)
+- **dashboard** Fix keyboard focus landing on the flag badge after the dashboard's status messages close (2755446)
+- **helper** Fix LAN devices unable to reach the proxy port on Windows with the Helper service installed (289548f)
+- **network** Fixed all connections dropping every 30 seconds on Windows with Teredo enabled (250ac34)
+- **helper** Show TUN as off after its authorization fails and ask again when it is turned back on (4b96085)
+- **profiles** Save a subscription its script completes (303b5ff)
+- **concord** Fix the core on 32-bit ARM Android devices (e2641f0)
+- **editor** Fix Escape and typing in the input method being taken by the wrong page (117c1bc)
+- **dashboard** The dashboard status cards work with the keyboard and D-pad on every device (3556939)
+- **core** Startup failures show their reason on every platform (f1192cd)
+
+**Performance**
+
+- **probes** Switching an unrelated proxy group no longer rechecks the outbound IP (aa3ad92)
+
 ## v0.9.6 (2026-12-15)
 
 **Breaking Changes**
@@ -18,7 +80,6 @@
 - **profiles** Import editable configuration templates, and subscription updates no longer overwrite unsaved changes (7e648b0)
 - **dashboard** The dashboard shows outbound quality, memory history and a simpler traffic usage card (c7b2777)
 - **ui** Refreshed navigation, icons, text selection and accessibility (0fd5a45)
-- **subnet** SUBNET,TYPE:WIFI and SUBNET,TYPE:CELLULAR rules match the network Android reports, so Wi-Fi and cellular can take different proxies (0392ae9)
 
 **Bug Fixes**
 

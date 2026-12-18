@@ -2,6 +2,284 @@
   "schemaVersion": 2,
   "versions": [
     {
+      "version": "0.9.7",
+      "tag": "v0.9.7",
+      "date": "2026-12-18",
+      "prerelease": true,
+      "groups": [
+        {
+          "type": "feat",
+          "entries": [
+            {
+              "id": "e5e810b",
+              "scope": "dashboard",
+              "text": "The exit flag on the dashboard fades through to the new country's flag"
+            },
+            {
+              "id": "4ed521d",
+              "scope": "theme",
+              "text": "The default theme color now matches the app icon"
+            },
+            {
+              "id": "3c28939",
+              "scope": "icon",
+              "text": "A whiter app icon background"
+            },
+            {
+              "id": "b08b55c",
+              "scope": "concord",
+              "text": "Tailscale peers can reach the local ports listed under mesh.tailscale.inbound"
+            },
+            {
+              "id": "66ef66f",
+              "scope": "concord",
+              "text": "Smart groups avoid members that are intermittently slow"
+            },
+            {
+              "id": "53616ff",
+              "scope": "concord",
+              "text": "Tailscale nodes with a dialer-proxy send only control and DERP traffic through it"
+            },
+            {
+              "id": "180e3ed",
+              "scope": "concord",
+              "text": "Support auto-redirect for TUN on desktop Linux"
+            },
+            {
+              "id": "3f406e8",
+              "scope": "concord",
+              "text": "Update the embedded Tailscale to 1.106.3"
+            },
+            {
+              "id": "b614879",
+              "scope": "concord",
+              "text": "Support older v1 and v2 client certificates for OpenVPN nodes"
+            },
+            {
+              "id": "eef933b",
+              "scope": "concord",
+              "text": "Update the Firefox and Safari TLS fingerprints"
+            },
+            {
+              "id": "f277735",
+              "scope": "concord",
+              "text": "Report every wrongly typed key when a profile is read"
+            },
+            {
+              "id": "0392ae9",
+              "scope": "subnet",
+              "text": "SUBNET,TYPE:WIFI and SUBNET,TYPE:CELLULAR rules match the network Android reports, so Wi-Fi and cellular can take different proxies"
+            }
+          ]
+        },
+        {
+          "type": "fix",
+          "entries": [
+            {
+              "id": "75e06da",
+              "scope": "concord",
+              "text": "Fix VLESS, VMess and Trojan nodes over gRPC or reused XHTTP staying unreachable for a while after a network change or wake from sleep"
+            },
+            {
+              "id": "6965358",
+              "scope": "concord",
+              "text": "Count a body a MITM script returns against the body buffer limit"
+            },
+            {
+              "id": "caae2ce",
+              "scope": "concord",
+              "text": "Refuse a broken MRS domain set while still loading sets an older mihomo wrote"
+            },
+            {
+              "id": "1fbdd84",
+              "scope": "concord",
+              "text": "Use default-nameserver only when the system DNS is the TUN's own"
+            },
+            {
+              "id": "3eb1568",
+              "scope": "concord",
+              "text": "Fix the TUN's link DNS not being restored on the interface it was set on"
+            },
+            {
+              "id": "05abff3",
+              "scope": "concord",
+              "text": "Fix Linux auto-redirect rules being installed by a TUN that no longer owns them"
+            },
+            {
+              "id": "de27f1e",
+              "scope": "concord",
+              "text": "Fix UDP relays holding resources after they are dropped"
+            },
+            {
+              "id": "b129c6e",
+              "scope": "concord",
+              "text": "Fix TUIC UDP traffic stalling when several senders wait for a full queue"
+            },
+            {
+              "id": "1eb8b2c",
+              "scope": "concord",
+              "text": "Fix AnyTLS connections stalling on an idle session that had already ended"
+            },
+            {
+              "id": "8ecb5c4",
+              "scope": "build",
+              "text": "Fix a crash, which also stopped the VPN, after the system switched between light and dark while the app was in the background"
+            },
+            {
+              "id": "d7b30a4",
+              "scope": "theme",
+              "text": "Removed the red theme preset that looked the same as the default color; anyone who had picked it moves to the default"
+            },
+            {
+              "id": "f3c0d26",
+              "scope": "tailscale",
+              "text": "The Tailscale page explains that TUN is off after TUN authorization fails"
+            },
+            {
+              "id": "9942714",
+              "scope": "macos",
+              "text": "The app icon glyph no longer has a hard white rim, and the macOS dark icon style matches the light one"
+            },
+            {
+              "id": "f00ba23",
+              "scope": "dashboard",
+              "text": "The home profile card lines its stats up with the card edges and uses a shorter label for proxy groups"
+            },
+            {
+              "id": "bb3ba92",
+              "scope": "macos",
+              "text": "Fixed the pale halo around the app icon in the macOS dark icon style"
+            },
+            {
+              "id": "37fee42",
+              "scope": "concord",
+              "text": "Fix Tailscale failing to load when two cores start at once"
+            },
+            {
+              "id": "880b746",
+              "scope": "concord",
+              "text": "Fix some rule regexes with character classes being rejected"
+            },
+            {
+              "id": "4865bec",
+              "scope": "concord",
+              "text": "Fix the Android VPN stopping or losing traffic after a temporary TUN read error"
+            },
+            {
+              "id": "4d24f68",
+              "scope": "macos",
+              "text": "On macOS, the app icon has a dark background in the dark icon style"
+            },
+            {
+              "id": "9d30cfe",
+              "scope": "helper",
+              "text": "Fix TUN authorization failing on Windows after upgrading over an older version whose Helper service was left behind"
+            },
+            {
+              "id": "e95fa3b",
+              "scope": "android",
+              "text": "On Android, an in-app update asks for the permission to install apps first, and keeps the download if the install is cancelled"
+            },
+            {
+              "id": "41c03ce",
+              "scope": "linux",
+              "text": "On Linux, if FlClash was pinned to the panel or favorites, pin it again after this update"
+            },
+            {
+              "id": "b1983d9",
+              "scope": "linux",
+              "text": "The app icon shows in the KDE Plasma overview on Wayland"
+            },
+            {
+              "id": "02daac7",
+              "scope": "tailscale",
+              "text": "Tailscale devices show the machine name set in the admin console instead of the OS hostname"
+            },
+            {
+              "id": "2aafd4b",
+              "scope": "rules",
+              "text": "Added rules no longer mark TAILSCALE as an invalid policy while Tailscale is on"
+            },
+            {
+              "id": "588a82e",
+              "scope": "android",
+              "text": "Show why the Android VPN stopped when its tunnel failed"
+            },
+            {
+              "id": "b584297",
+              "scope": "android",
+              "text": "Keep connections open when the Android network stays the same"
+            },
+            {
+              "id": "14a4a5b",
+              "scope": "focus",
+              "text": "Make the keyboard focus ring visible on primary-colored buttons"
+            },
+            {
+              "id": "f394f80",
+              "scope": "app",
+              "text": "Fix holding Escape closing a dialog and the editor's find bar together"
+            },
+            {
+              "id": "2755446",
+              "scope": "dashboard",
+              "text": "Fix keyboard focus landing on the flag badge after the dashboard's status messages close"
+            },
+            {
+              "id": "289548f",
+              "scope": "helper",
+              "text": "Fix LAN devices unable to reach the proxy port on Windows with the Helper service installed"
+            },
+            {
+              "id": "250ac34",
+              "scope": "network",
+              "text": "Fixed all connections dropping every 30 seconds on Windows with Teredo enabled"
+            },
+            {
+              "id": "4b96085",
+              "scope": "helper",
+              "text": "Show TUN as off after its authorization fails and ask again when it is turned back on"
+            },
+            {
+              "id": "303b5ff",
+              "scope": "profiles",
+              "text": "Save a subscription its script completes"
+            },
+            {
+              "id": "e2641f0",
+              "scope": "concord",
+              "text": "Fix the core on 32-bit ARM Android devices"
+            },
+            {
+              "id": "117c1bc",
+              "scope": "editor",
+              "text": "Fix Escape and typing in the input method being taken by the wrong page"
+            },
+            {
+              "id": "3556939",
+              "scope": "dashboard",
+              "text": "The dashboard status cards work with the keyboard and D-pad on every device"
+            },
+            {
+              "id": "f1192cd",
+              "scope": "core",
+              "text": "Startup failures show their reason on every platform"
+            }
+          ]
+        },
+        {
+          "type": "perf",
+          "entries": [
+            {
+              "id": "aa3ad92",
+              "scope": "probes",
+              "text": "Switching an unrelated proxy group no longer rechecks the outbound IP"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.9.6",
       "tag": "v0.9.6",
       "date": "2026-12-15",
@@ -85,11 +363,6 @@
               "id": "0fd5a45",
               "scope": "ui",
               "text": "Refreshed navigation, icons, text selection and accessibility"
-            },
-            {
-              "id": "0392ae9",
-              "scope": "subnet",
-              "text": "SUBNET,TYPE:WIFI and SUBNET,TYPE:CELLULAR rules match the network Android reports, so Wi-Fi and cellular can take different proxies"
             }
           ]
         },
