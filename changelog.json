@@ -74,6 +74,11 @@
               "id": "9d9a568",
               "scope": "subnet",
               "text": "nameserver-policy keys can test the current network, so Wi-Fi can resolve through different servers than cellular"
+            },
+            {
+              "id": "4fa145d",
+              "scope": "concord",
+              "text": "CNS nodes (type: cns) connect over TCP and UDP with key, password, flag and headers, and can chain through a dialer-proxy"
             }
           ]
         },
