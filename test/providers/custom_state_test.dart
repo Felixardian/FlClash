@@ -1262,7 +1262,6 @@ void main() {
     // The rest belong to transports and plugins the core does not have, or
     // to types it sets aside.
     expect(ProxyField.values.toSet().difference(checked), {
-      ProxyField.key,
       ProxyField.mkcpSeed,
       ProxyField.mkcpHeader,
       ProxyField.mekyaUrl,
