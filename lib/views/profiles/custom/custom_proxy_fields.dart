@@ -159,6 +159,7 @@ extension CustomProxyFieldPresentation on ProxyField {
     ProxyField.psk || ProxyField.preSharedKey => l.preSharedKey,
     ProxyField.authStr => l.password,
     ProxyField.key => l.secretKey,
+    ProxyField.flag => 'UDP Flag',
     ProxyField.privateKey || ProxyField.sshPrivateKey => l.privateKey,
     ProxyField.ca => l.caCertificate,
     ProxyField.publicKey => l.publicKey,

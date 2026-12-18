@@ -716,6 +716,7 @@ enum ProxyField {
   uuid(['uuid']),
   psk(['psk'], ProxyFieldKind.secret),
   key(['key'], ProxyFieldKind.secret),
+  flag.extra(['flag']),
   privateKey(['private-key'], ProxyFieldKind.secret),
   sshPrivateKey(['private-key'], ProxyFieldKind.privateKey),
   publicKey(['public-key']),

@@ -411,6 +411,7 @@ const _proxyTypes = [
   'ssh',
   'mieru',
   'easytier',
+  'cns',
   'shadowquic',
   'gost-relay',
   'sudoku',
@@ -1047,6 +1048,15 @@ const _proxyVariants = <String, Map<String, YamlSchema>>{
       'HANDSHAKE_NO_WAIT',
     ]),
     'traffic-pattern': _str,
+  },
+  'cns': {
+    ..._server,
+    'udp': _bool,
+    ..._tcpDial,
+    'key': _str,
+    'password': _str,
+    'flag': _str,
+    'headers': YamlSchema.dict(_str),
   },
   'easytier': {
     'udp': _bool,

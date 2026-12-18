@@ -267,6 +267,7 @@ const customProxyTypes = [
   'openvpn',
   'zerotier',
   'easytier',
+  'cns',
 ];
 
 /// The standard methods of sing-shadowsocks2, which mihomo's ss adapter
@@ -538,6 +539,7 @@ extension CustomProxyExt on CustomProxy {
     'shadowquic' ||
     'gost-relay' ||
     'naive' ||
+    'cns' ||
     'trusttunnel' => const {'server', 'port'},
     _ => const {},
   };
@@ -564,6 +566,10 @@ extension CustomProxyExt on CustomProxy {
         ),
         'snell' => const (fields: [.psk], account: [.psk, .userkey]),
         'sudoku' => const (fields: [.key], account: [.key]),
+        'cns' => const (
+          fields: [.key, .password, .flag],
+          account: [.key, .password],
+        ),
         'wireguard' => const (
           fields: [.privateKey, .publicKey],
           account: [.privateKey, .preSharedKey],
@@ -735,7 +741,7 @@ extension CustomProxyExt on CustomProxy {
     ProxyField.masqueNetwork || ProxyField.masqueUri => type == 'masque',
     ProxyField.mkcpSeed || ProxyField.mkcpHeader => _usesNetwork('mkcp'),
     ProxyField.mekyaUrl => _usesNetwork('mekya'),
-    ProxyField.headers => type == 'http' || type == 'naive',
+    ProxyField.headers => type == 'http' || type == 'naive' || type == 'cns',
     _ => null,
   };
 
