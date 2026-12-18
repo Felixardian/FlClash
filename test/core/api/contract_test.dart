@@ -25,7 +25,6 @@ const _notCalledByDart = {
   'proxy.states',
   'proxy.groups',
   'ruleSet.compile',
-  'probe.routeStamps',
 };
 
 /// Listed by a Core older than its removal and by none after it.
