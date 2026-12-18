@@ -1147,6 +1147,7 @@ void main() {
       'ssh': ['parse_ssh'],
       'mieru': ['parse_mieru'],
       'easytier': ['easytier'],
+      'cns': ['parse_cns'],
       'masque': ['masque'],
       'openvpn': ['openvpn'],
       'rematch': ['rematch'],
