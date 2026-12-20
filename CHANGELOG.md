@@ -96,7 +96,7 @@
 
 ## v0.9.6 (2026-12-15)
 
-**breaking**
+**Breaking Changes**
 
 - **core** The Go core is gone. Profiles that use the relay group (use dialer-proxy instead), Shadowsocks ciphers only sing-shadowsocks2 has, or a smart group's LightGBM options load with a warning, and those items are skipped (5e1d1d5)
 - **core** External dashboards can no longer restart or upgrade the core: /restart and /upgrade are not served (5e1d1d5)
@@ -254,7 +254,7 @@
 
 ## v0.9.1 (2026-10-17)
 
-**breaking**
+**Breaking Changes**
 
 - **network** Desktop TUN keys follow the profile unless picked; changed values carry over (cb08088)
 
@@ -282,7 +282,7 @@
 
 ## v0.9.0 (2026-10-14)
 
-**breaking**
+**Breaking Changes**
 
 - **views** DNS and NTP override toggles are removed; picked keys apply to every profile (491fae1)
 - **database** Custom overwrites are removed; rebuild them as custom profiles (1677024)
