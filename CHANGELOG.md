@@ -18,6 +18,20 @@
 - **subnet** SUBNET,TYPE:WIFI and SUBNET,TYPE:CELLULAR rules match the network Android reports, so Wi-Fi and cellular can take different proxies (0392ae9)
 - **subnet** nameserver-policy keys can test the current network, so Wi-Fi can resolve through different servers than cellular (9d9a568)
 - **concord** CNS nodes (type: cns) connect over TCP and UDP with key, password, flag and headers, and can chain through a dialer-proxy (4fa145d)
+- **profiles** Note the missing target refusal in the changelog (66b7bab)
+- **profiles** Pick a rule's target from the profile and send it as written (ed78bb8)
+- **tools** Note the Tools page grouping in the changelog (be46fcc)
+- **profiles** Update profiles by a pull and open resources from the bar (8fbbe3a)
+- **usage** Morph one bar per group and spring the usage ring (3346d4c)
+- **profiles** Hand the core a recipe for every profile (beb879f)
+- **usage** Pace the usage bars and carry their speed through a switch (be88ed1)
+- **icon** Draw the Android splash and launcher glyph as a vector (059f633)
+- **usage** Animate the usage chart and proxy ring between periods (bf5610b)
+- **dashboard** Turn the exit flag over on a sphere when the country changes (1f42f39)
+- **tailscale** Let tailnet devices reach the inbound ports this device lists (e143ebd)
+- **mitm** Note the module exits page in the changelog (1036011)
+- **mitm** Note the module read error in the changelog (8582ae7)
+- **mitm** Reread a module that failed and map its exits on its page (b3bab92)
 
 **Bug Fixes**
 
@@ -59,14 +73,30 @@
 - **editor** Fix Escape and typing in the input method being taken by the wrong page (117c1bc)
 - **dashboard** The dashboard status cards work with the keyboard and D-pad on every device (3556939)
 - **core** Startup failures show their reason on every platform (f1192cd)
+- **concord** Note a core change in the changelog (3f78ffd)
+- **concord** Note a core change in the changelog (7bf3f29)
+- **concord** Update to the core that refuses every connection when a profile fails to apply (be1c092)
+- **ui** Land every page's first section at one place and show sheet loading at its corner (26ac39c)
+- **profiles** Note the emptied nameserver override fix in the changelog (b2cac2f)
+- **sheet** Settle a sheet while the keyboard leaves (8456736)
+- **concord** Update to the core that retries a rejected ECH handshake (d6236aa)
+- **android** Close the VPN consent dialog with its request and keep the tile tappable (c982039)
+- **network** Read the uplink from the default route and keep one when routes tie (eebd621)
+- **profiles** Note the custom profile exits fix in the changelog (0431d73)
+- **ui** Note the glass outline fix in the changelog (6500181)
+- **ui** Hand a menu's glass to its card and fade it out as the menu closes (0e11fb8)
+- **update** Open the update prompts on their confirm button on a TV remote (c49d32f)
+- **tailscale** Show a suspended service instead of connecting (49bab1c)
+- **profiles** Send FlClash as the default User-Agent name on Windows and Linux (4324c74)
 
 **Performance**
 
 - **probes** Switching an unrelated proxy group no longer rechecks the outbound IP (aa3ad92)
+- **concord** Note a core change in the changelog (6f229a2)
 
 ## v0.9.6 (2026-12-15)
 
-**Breaking Changes**
+**breaking**
 
 - **core** The Go core is gone. Profiles that use the relay group (use dialer-proxy instead), Shadowsocks ciphers only sing-shadowsocks2 has, or a smart group's LightGBM options load with a warning, and those items are skipped (5e1d1d5)
 - **core** External dashboards can no longer restart or upgrade the core: /restart and /upgrade are not served (5e1d1d5)
@@ -224,7 +254,7 @@
 
 ## v0.9.1 (2026-10-17)
 
-**Breaking Changes**
+**breaking**
 
 - **network** Desktop TUN keys follow the profile unless picked; changed values carry over (cb08088)
 
@@ -252,7 +282,7 @@
 
 ## v0.9.0 (2026-10-14)
 
-**Breaking Changes**
+**breaking**
 
 - **views** DNS and NTP override toggles are removed; picked keys apply to every profile (491fae1)
 - **database** Custom overwrites are removed; rebuild them as custom profiles (1677024)
@@ -314,7 +344,6 @@
 
 <!-- changelog:frozen -->
 <!-- Entries below predate the structured pipeline. Their wording is kept as written; only the heading and list style were normalized. -->
-
 ## v0.8.96 (2026-08-17)
 
 - Optimize commented policy

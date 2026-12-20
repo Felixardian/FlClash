@@ -79,6 +79,76 @@
               "id": "4fa145d",
               "scope": "concord",
               "text": "CNS nodes (type: cns) connect over TCP and UDP with key, password, flag and headers, and can chain through a dialer-proxy"
+            },
+            {
+              "id": "66b7bab",
+              "scope": "profiles",
+              "text": "Note the missing target refusal in the changelog"
+            },
+            {
+              "id": "ed78bb8",
+              "scope": "profiles",
+              "text": "Pick a rule's target from the profile and send it as written"
+            },
+            {
+              "id": "be46fcc",
+              "scope": "tools",
+              "text": "Note the Tools page grouping in the changelog"
+            },
+            {
+              "id": "8fbbe3a",
+              "scope": "profiles",
+              "text": "Update profiles by a pull and open resources from the bar"
+            },
+            {
+              "id": "3346d4c",
+              "scope": "usage",
+              "text": "Morph one bar per group and spring the usage ring"
+            },
+            {
+              "id": "beb879f",
+              "scope": "profiles",
+              "text": "Hand the core a recipe for every profile"
+            },
+            {
+              "id": "be88ed1",
+              "scope": "usage",
+              "text": "Pace the usage bars and carry their speed through a switch"
+            },
+            {
+              "id": "059f633",
+              "scope": "icon",
+              "text": "Draw the Android splash and launcher glyph as a vector"
+            },
+            {
+              "id": "bf5610b",
+              "scope": "usage",
+              "text": "Animate the usage chart and proxy ring between periods"
+            },
+            {
+              "id": "1f42f39",
+              "scope": "dashboard",
+              "text": "Turn the exit flag over on a sphere when the country changes"
+            },
+            {
+              "id": "e143ebd",
+              "scope": "tailscale",
+              "text": "Let tailnet devices reach the inbound ports this device lists"
+            },
+            {
+              "id": "1036011",
+              "scope": "mitm",
+              "text": "Note the module exits page in the changelog"
+            },
+            {
+              "id": "8582ae7",
+              "scope": "mitm",
+              "text": "Note the module read error in the changelog"
+            },
+            {
+              "id": "b3bab92",
+              "scope": "mitm",
+              "text": "Reread a module that failed and map its exits on its page"
             }
           ]
         },
@@ -274,6 +344,81 @@
               "id": "f1192cd",
               "scope": "core",
               "text": "Startup failures show their reason on every platform"
+            },
+            {
+              "id": "3f78ffd",
+              "scope": "concord",
+              "text": "Note a core change in the changelog"
+            },
+            {
+              "id": "7bf3f29",
+              "scope": "concord",
+              "text": "Note a core change in the changelog"
+            },
+            {
+              "id": "be1c092",
+              "scope": "concord",
+              "text": "Update to the core that refuses every connection when a profile fails to apply"
+            },
+            {
+              "id": "26ac39c",
+              "scope": "ui",
+              "text": "Land every page's first section at one place and show sheet loading at its corner"
+            },
+            {
+              "id": "b2cac2f",
+              "scope": "profiles",
+              "text": "Note the emptied nameserver override fix in the changelog"
+            },
+            {
+              "id": "8456736",
+              "scope": "sheet",
+              "text": "Settle a sheet while the keyboard leaves"
+            },
+            {
+              "id": "d6236aa",
+              "scope": "concord",
+              "text": "Update to the core that retries a rejected ECH handshake"
+            },
+            {
+              "id": "c982039",
+              "scope": "android",
+              "text": "Close the VPN consent dialog with its request and keep the tile tappable"
+            },
+            {
+              "id": "eebd621",
+              "scope": "network",
+              "text": "Read the uplink from the default route and keep one when routes tie"
+            },
+            {
+              "id": "0431d73",
+              "scope": "profiles",
+              "text": "Note the custom profile exits fix in the changelog"
+            },
+            {
+              "id": "6500181",
+              "scope": "ui",
+              "text": "Note the glass outline fix in the changelog"
+            },
+            {
+              "id": "0e11fb8",
+              "scope": "ui",
+              "text": "Hand a menu's glass to its card and fade it out as the menu closes"
+            },
+            {
+              "id": "c49d32f",
+              "scope": "update",
+              "text": "Open the update prompts on their confirm button on a TV remote"
+            },
+            {
+              "id": "49bab1c",
+              "scope": "tailscale",
+              "text": "Show a suspended service instead of connecting"
+            },
+            {
+              "id": "4324c74",
+              "scope": "profiles",
+              "text": "Send FlClash as the default User-Agent name on Windows and Linux"
             }
           ]
         },
@@ -284,6 +429,11 @@
               "id": "aa3ad92",
               "scope": "probes",
               "text": "Switching an unrelated proxy group no longer rechecks the outbound IP"
+            },
+            {
+              "id": "6f229a2",
+              "scope": "concord",
+              "text": "Note a core change in the changelog"
             }
           ]
         }
