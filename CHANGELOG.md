@@ -29,10 +29,10 @@
 - **concord** Support older v1 and v2 client certificates for OpenVPN nodes (b614879)
 - **concord** Update the Firefox and Safari TLS fingerprints (eef933b)
 - **concord** Report every wrongly typed key when a profile is read (f277735)
-
 - **subnet** SUBNET,TYPE:WIFI and SUBNET,TYPE:CELLULAR rules match the network Android reports, so Wi-Fi and cellular can take different proxies (0392ae9)
 - **subnet** nameserver-policy keys can test the current network, so Wi-Fi can resolve through different servers than cellular (9d9a568)
 - **concord** CNS nodes (type: cns) connect over TCP and UDP with key, password, flag and headers, and can chain through a dialer-proxy (4fa145d)
+
 **Bug Fixes**
 
 - **tun** Show why the system proxy could not be set (8817fa5)
