@@ -263,17 +263,19 @@ void main() {
     const api = 'api.github.com/repos/$repository/releases';
     const feed = 'github.com/$repository/releases.atom';
 
-    test('stable reads only the latest release', () async {
+    test('stable reads the list and passes over -pre tags', () async {
       final request = requestAnswering({
-        '$api/latest': () => json({'tag_name': 'v1.2.0'}),
         api: () => json([
-          {'tag_name': 'v1.3.0-pre.1'},
+          listed('v1.3.0-pre.1', body: 'pre'),
+          listed('v1.2.0-subnet-rule.6', body: 'subnet'),
+          listed('v1.2.0-subnet-rule.5', body: 'older'),
         ]),
       });
 
-      expect(await request.newestRelease(UpdateChannel.stable), {
-        'tag_name': 'v1.2.0',
-      });
+      final release = await request.newestRelease(UpdateChannel.stable);
+
+      expect(release['tag_name'], 'v1.2.0-subnet-rule.6');
+      expect(release['body'], 'subnet');
     });
 
     test('pre takes the newest published release from the list', () async {
