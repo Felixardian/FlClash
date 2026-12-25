@@ -80,9 +80,8 @@ class _FeedAdapter implements HttpClientAdapter {
     final tag = release['tag_name'];
     final assets = [if (tag is String) {'name': updateChecksumsName(tag)}];
     final listed = {...release, 'draft': false, 'assets': assets};
-    final body = options.uri.path.endsWith('/releases')
-        ? [listed]
-        : release;
+    final body =
+        options.uri.path.endsWith('/releases') ? [listed] : release;
     return ResponseBody.fromString(
       jsonEncode(body),
       200,
