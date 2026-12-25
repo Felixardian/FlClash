@@ -1129,8 +1129,8 @@ void main() {
     const parsers = {
       'ss': ['parse_ss'],
       'ssr': ['parse_ssr'],
-      'socks5': ['parse_socks5', 'plain_tls'],
-      'http': ['parse_http', 'plain_tls'],
+      'socks5': ['parse_socks5', 'plain_tls', 'certificates'],
+      'http': ['parse_http', 'plain_tls', 'certificates'],
       'vmess': ['parse_vmess', 'packet_fields', ...v2ray],
       'vless': ['parse_vless', 'packet_fields', ...v2ray],
       'trojan': ['parse_trojan', ...v2ray],
