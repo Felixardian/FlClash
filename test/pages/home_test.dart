@@ -2001,7 +2001,7 @@ void main() {
         when(() => mocks.api.checkFile()).thenAnswer((_) async {
           calls++;
           await pending.future;
-          return const ProfilePreview();
+          return const <String>[];
         });
         await stageFile(tester, mocks);
         final l = currentAppLocalizations;
@@ -2037,7 +2037,7 @@ void main() {
         when(() => mocks.api.checkFile()).thenAnswer((_) async {
           calls++;
           await pending.future;
-          return const ProfilePreview();
+          return const <String>[];
         });
         await stageFile(tester, mocks);
         await tester.binding.handlePopRoute();
@@ -2065,7 +2065,7 @@ void main() {
         var calls = 0;
         when(() => mocks.api.checkFile()).thenAnswer((_) async {
           if (++calls == 1) throw const FormatException('invalid');
-          return const ProfilePreview();
+          return const <String>[];
         });
         await stageFile(tester, mocks);
         final save = find.byTooltip(currentAppLocalizations.save);

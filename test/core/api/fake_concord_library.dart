@@ -27,4 +27,7 @@ class FakeConcordLibrary implements ConcordLibrary {
 
   @override
   bool vmAcceptsNativePost(SendPort port) => true;
+
+  @override
+  String? compose(String request) => null;
 }

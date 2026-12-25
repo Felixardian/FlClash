@@ -11,9 +11,14 @@ import 'package:fl_clash/state.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-/// A recipe and what the Core read it to make; [digest] is null when the
-/// preview was refused, which the apply then reports.
-typedef BuiltProfile = ({Recipe recipe, String? digest, ConfigCounts counts});
+/// A recipe and the profile file it made, ready to apply whole.
+typedef BuiltProfile = ({
+  Recipe recipe,
+  String madePath,
+  String? digest,
+  int inbounds,
+  ConfigCounts counts,
+});
 
 class SetupProfileBuilder {
   SetupProfileBuilder(this._readRef, this._core);
@@ -29,16 +34,13 @@ class SetupProfileBuilder {
     required ConfigInputs inputs,
   }) async {
     final recipe = await recipeOf(setupState: setupState, inputs: inputs);
-    final ProfilePreview preview;
-    try {
-      preview = await _core().previewProfile(recipe);
-    } on CoreMethodException catch (error) {
-      if (error.kind != 'rejected') rethrow;
-      return (recipe: recipe, digest: null, counts: noConfigCounts);
-    }
+    final madePath = await appPath.madeProfilePath;
+    final preview = await _core().previewProfile(recipe, output: madePath);
     return (
       recipe: recipe,
+      madePath: madePath,
       digest: preview.digest,
+      inbounds: preview.report.inbounds,
       counts: (
         groups: preview.proxyGroups.length,
         proxies: preview.proxies.length,

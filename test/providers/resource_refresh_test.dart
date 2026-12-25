@@ -413,7 +413,7 @@ void main() {
     setUp(() async {
       when(
         () => mocks.api.checkFile(),
-      ).thenAnswer((_) async => const ProfilePreview());
+      ).thenAnswer((_) async => const <String>[]);
       remote = Profile.normal(url: url('u')).copyWith(lastUpdateDate: old);
       profiles = container.read(profilesProvider.notifier) as TestProfiles;
       profiles.put(remote);
@@ -431,7 +431,7 @@ void main() {
         mocks = coreMocks();
         when(
           () => mocks.api.checkFile(),
-        ).thenAnswer((_) async => const ProfilePreview());
+        ).thenAnswer((_) async => const <String>[]);
         container.invalidate(coreHandlerProvider);
       });
       verifyNever(() => previous.api.checkFile());
@@ -462,12 +462,12 @@ void main() {
           '${edit == 'saved' ? 'leaves it' : 'still lands'}', () async {
         when(() => mocks.api.checkFile()).thenAnswer((call) async {
           if (File(
-                (call.positionalArguments.single as Recipe).source,
+                call.positionalArguments.single as String,
               ).readAsStringSync() ==
               'bad') {
-            throw const CoreMethodException(code: 'rejected', message: 'bad');
+            return const ['bad'];
           }
-          return const ProfilePreview();
+          return const <String>[];
         });
         when(() => mocks.api.convertSubscription(any())).thenThrow(Exception());
         final edited = remote.copyWith(autoUpdate: false);

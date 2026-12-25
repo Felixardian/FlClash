@@ -43,22 +43,19 @@ const _missingGroup = 'proxies: []\nrules:\n  - MATCH,Proxies\n';
 List<({String path, String text})> _stubConfigChecks(MockCoreApi api) {
   final checked = <({String path, String text})>[];
   String read(Invocation call) {
-    final path = (call.positionalArguments.single as Recipe).source;
+    final path = call.positionalArguments.single as String;
     final text = File(path).readAsStringSync();
     checked.add((path: path, text: text));
     return text;
   }
 
   when(() => api.checkFile()).thenAnswer((call) async {
-    if (read(call) == _shareLinks) {
-      throw const CoreMethodException(code: 'rejected', message: _unreadable);
-    }
-    return const ProfilePreview();
+    return read(call) == _shareLinks ? const [_unreadable] : const [];
   });
   return checked;
 }
 
-const _profile = ComposeProfile(Recipe(source: '/p.yaml'));
+const _profile = WholeProfile('/p.yaml');
 
 void main() {
   late CoreMocks mocks;
@@ -67,7 +64,7 @@ void main() {
 
   setUpAll(() {
     registerFallbackValue(const ConfigPatch());
-    registerFallbackValue(const ComposeProfile(Recipe(source: '/')));
+    registerFallbackValue(const WholeProfile('/'));
     registerFallbackValue(const Recipe(source: '/'));
     registerFallbackValue(const CoreOptionsArg(testUrl: ''));
     registerFallbackValue(<JsonMap>[]);
@@ -341,16 +338,10 @@ void main() {
         ).thenAnswer((_) async => const ConfigApplyResult());
       }
 
-      test('applies the recipe with the selection', () async {
+      test('applies the made profile with the selection', () async {
         stubApply();
-        const recipe = Recipe(
-          source: '/p.yaml',
-          patch: [
-            PatchEntry.replace(['mode'], 'global'),
-          ],
-        );
         await controller.setupConfig(
-          profile: const ComposeProfile(recipe),
+          profile: const WholeProfile('/p.yaml', sha256: 'abc'),
           selection: const {'G': 'P'},
           options: _options,
           host: _host,
@@ -361,10 +352,10 @@ void main() {
           () => api.applyConfig(
             profile: any(
               named: 'profile',
-              that: isA<ComposeProfile>().having(
-                (profile) => profile.recipe,
-                'recipe',
-                recipe,
+              that: isA<WholeProfile>().having(
+                (profile) => profile.path,
+                'path',
+                '/p.yaml',
               ),
             ),
             selection: {'G': 'P'},
@@ -696,7 +687,7 @@ void main() {
 
     Future<String> profilePath(int id) => appPath.getProfilePath('$id');
 
-    test('previewProfile asks the Core what a recipe makes', () async {
+    test('previewProfile asks what a recipe makes', () async {
       final recipe = Recipe(source: await profilePath(7));
       when(
         () => api.previewProfile(recipe, document: true),

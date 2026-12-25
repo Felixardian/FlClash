@@ -516,22 +516,13 @@ class ComposeReport {
 @immutable
 class ConfigApplyResult {
   final List<WarningInfo> warnings;
-  final ComposeReport? compose;
 
   final String? digest;
 
-  const ConfigApplyResult({
-    this.warnings = const [],
-    this.compose,
-    this.digest,
-  });
+  const ConfigApplyResult({this.warnings = const [], this.digest});
 
   factory ConfigApplyResult.fromJson(JsonMap json) => ConfigApplyResult(
     warnings: warningsOf(json),
-    compose: switch (_optionalMap(json['compose'])) {
-      final report? => ComposeReport.fromJson(report),
-      null => null,
-    },
     digest: json['digest'] as String?,
   );
 }

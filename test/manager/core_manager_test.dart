@@ -152,7 +152,7 @@ _Harness _harness() {
   when(() => mocks.api.lastWarnings()).thenAnswer((_) async => const []);
   when(() => mocks.api.providers()).thenAnswer((_) async => const []);
   when(
-    () => mocks.api.previewProfile(any(), document: any(named: 'document')),
+    () => mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
   ).thenAnswer((_) async => const ProfilePreview());
   return (mocks: mocks, feeds: feeds);
 }
@@ -309,7 +309,7 @@ void main() {
 
   setUpAll(() async {
     registerFallbackValue(const CoreOptionsArg(testUrl: ''));
-    registerFallbackValue(const ComposeProfile(Recipe(source: '/')));
+    registerFallbackValue(const WholeProfile('/'));
     registerFallbackValue(const Recipe(source: '/'));
     registerFallbackValue(const ConfigPatch());
     registerFallbackValue(LogLevel.info);
@@ -2436,9 +2436,9 @@ void main() {
       );
       when(
         () => api.checkFile(),
-      ).thenAnswer((_) async => const ProfilePreview());
+      ).thenAnswer((_) async => const <String>[]);
       when(
-        () => api.previewProfile(any(), document: any(named: 'document')),
+        () => api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
       ).thenAnswer(
         (_) async => const ProfilePreview(
           proxies: [

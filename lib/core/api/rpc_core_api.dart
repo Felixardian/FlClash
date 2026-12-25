@@ -1,7 +1,10 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:fl_clash/common/constant.dart';
+import 'package:fl_clash/common/path.dart';
 import 'package:fl_clash/common/recipe.dart';
+import 'package:fl_clash/core/host_compose.dart';
 import 'package:fl_clash/enum/enum.dart';
 
 import 'core_api.dart';
@@ -205,18 +208,35 @@ final class RpcCoreApi implements CoreApi {
   );
 
   @override
-  Future<ProfilePreview> previewProfile(
-    Recipe recipe, {
-    bool document = false,
-  }) => _call(
-    'profile.preview',
-    (r) => ProfilePreview.fromJson(_object(r)),
-    params: {'compose': recipe.toJson(), if (document) 'document': true},
+  Future<List<String>> validateConfigFile(String path) => _call(
+    'config.validate',
+    (r) => [
+      for (final issue in _object(r)['issues'] as List)
+        _object(issue)['message'] as String? ?? '',
+    ],
+    params: {
+      'profile': _profile(path),
+    },
   );
 
   @override
-  Future<void> clearEffect(int profileId) =>
-      _command('profile.clearEffect', params: {'profileId': profileId});
+  Future<ProfilePreview> previewProfile(
+    Recipe recipe, {
+    bool document = false,
+    String? output,
+  }) => const HostCompose().preview(
+    recipe,
+    document: document,
+    output: output,
+  );
+
+  @override
+  Future<void> clearEffect(int profileId) async {
+    final dir = Directory(await appPath.getProfileProvidersPath(profileId));
+    if (await dir.exists()) {
+      await dir.delete(recursive: true);
+    }
+  }
 
   @override
   Stream<ProxyUpdate> watchProxies() {

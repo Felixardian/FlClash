@@ -24,6 +24,10 @@ abstract interface class ConcordLibrary {
   int get vmPostCObjectAddress;
 
   bool vmAcceptsNativePost(SendPort port);
+
+  /// Makes a profile from a recipe, one JSON request and answer; null
+  /// when the library refuses the request outright.
+  String? compose(String request);
 }
 
 /// Zeroed, it reads as `Dart_CObject_kNull`; it covers the 48-byte 64-bit `Dart_CObject`.
@@ -34,8 +38,17 @@ final class NativeConcordLibrary implements ConcordLibrary {
   final int Function(int) _open;
   final int Function(int, Pointer<Uint8>, int) _send;
   final void Function(int) _close;
+  final Pointer<Utf8> Function(Pointer<Utf8>) _compose;
+  final void Function(Pointer<Utf8>) _composeFree;
 
-  NativeConcordLibrary._(this._initialize, this._open, this._send, this._close);
+  NativeConcordLibrary._(
+    this._initialize,
+    this._open,
+    this._send,
+    this._close,
+    this._compose,
+    this._composeFree,
+  );
 
   /// The library Kotlin loaded: the same image, so the Core it started is the one reached here.
   factory NativeConcordLibrary.open() {
@@ -57,6 +70,14 @@ final class NativeConcordLibrary implements ConcordLibrary {
         'concord_close',
         isLeaf: true,
       ),
+      library.lookupFunction<
+        Pointer<Utf8> Function(Pointer<Utf8>),
+        Pointer<Utf8> Function(Pointer<Utf8>)
+      >('concord_compose'),
+      library.lookupFunction<
+        Void Function(Pointer<Utf8>),
+        void Function(Pointer<Utf8>)
+      >('concord_compose_free', isLeaf: true),
     );
   }
 
@@ -85,6 +106,24 @@ final class NativeConcordLibrary implements ConcordLibrary {
 
   @override
   bool vmAcceptsNativePost(SendPort port) => postNullFromNative(port);
+
+  @override
+  String? compose(String request) {
+    final input = request.toNativeUtf8();
+    try {
+      final answer = _compose(input);
+      if (answer == nullptr) {
+        return null;
+      }
+      try {
+        return answer.toDartString();
+      } finally {
+        _composeFree(answer);
+      }
+    } finally {
+      calloc.free(input);
+    }
+  }
 }
 
 final _vmPost = NativeApi.postCObject

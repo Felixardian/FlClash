@@ -110,13 +110,8 @@ extension type CoreController._(CoreBackend _backend) implements CoreBackend {
   /// Only whether the Core reads it as a config: scripts and overrides run on
   /// a saved profile before it applies, so whether it applies is the apply's.
   Future<String?> validateConfig(String path) async {
-    try {
-      await api.previewProfile(Recipe(source: path), document: true);
-      return null;
-    } on CoreMethodException catch (error) {
-      if (error.kind != 'rejected') rethrow;
-      return error.message;
-    }
+    final issues = await api.validateConfigFile(path);
+    return issues.isEmpty ? null : issues.join('\n');
   }
 
   Future<Map<int, String>> validateProxies(List<Map<String, dynamic>> proxies) {
@@ -213,10 +208,13 @@ extension type CoreController._(CoreBackend _backend) implements CoreBackend {
   Future<int> updateConfig(ConfigPatch patch, {int? generation}) =>
       api.patchConfig(patch, generation: generation);
 
+  /// The profile [recipe] makes, made by the app itself; with [output]
+  /// the made profile is written there for a whole apply.
   Future<ProfilePreview> previewProfile(
     Recipe recipe, {
     bool document = false,
-  }) => api.previewProfile(recipe, document: document);
+    String? output,
+  }) => api.previewProfile(recipe, document: document, output: output);
 }
 
 final coreController = CoreController();

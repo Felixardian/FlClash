@@ -12,15 +12,20 @@ sealed class ApplyProfile {
   (String, JsonMap) get source;
 }
 
-/// The profile [recipe] makes; one that makes nothing loadable leaves the
-/// built-in default, reported as rejected with why.
-final class ComposeProfile extends ApplyProfile {
-  final Recipe recipe;
+/// The profile file the app made from its recipe; one that does not load
+/// leaves the built-in default, reported as rejected with why. [sha256]
+/// holds the Core to the bytes the app wrote.
+final class WholeProfile extends ApplyProfile {
+  final String path;
+  final String? sha256;
 
-  const ComposeProfile(this.recipe);
+  const WholeProfile(this.path, {this.sha256});
 
   @override
-  (String, JsonMap) get source => ('compose', {'compose': recipe.toJson()});
+  (String, JsonMap) get source => (
+    'whole',
+    {'path': path, 'sha256': ?sha256},
+  );
 }
 
 /// The built-in default, for a profile the app could not build.
@@ -268,8 +273,19 @@ abstract interface class CoreApi {
     String? outputFile,
   });
 
-  Future<ProfilePreview> previewProfile(Recipe recipe, {bool document = false});
+  /// What loading the profile at [path] refuses, empty when it loads.
+  Future<List<String>> validateConfigFile(String path);
 
+  /// The profile [recipe] makes, made by the app itself now that the Core
+  /// takes no recipes; with [output] the made profile is written there.
+  Future<ProfilePreview> previewProfile(
+    Recipe recipe, {
+    bool document = false,
+    String? output,
+  });
+
+  /// Deletes the files of a profile's providers, which the Core leaves
+  /// to the host.
   Future<void> clearEffect(int profileId);
 
   Stream<ProxyUpdate> watchProxies();

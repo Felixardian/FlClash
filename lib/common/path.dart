@@ -105,6 +105,11 @@ class AppPath {
     return join(await homeDirPath, coreTempDirectoryName, 'temp$uniqueId');
   }
 
+  /// The profile the app makes from a recipe, applied whole.
+  Future<String> get madeProfilePath async {
+    return join(await homeDirPath, 'made-profile.yaml');
+  }
+
   /// On Android the app's external downloads directory, the one the system
   /// download manager can write to.
   Future<String> get updateDirPath async {

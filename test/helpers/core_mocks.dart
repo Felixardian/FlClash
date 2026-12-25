@@ -47,7 +47,7 @@ class MockCoreApi extends Mock implements CoreApi {}
 
 extension FileCheck on CoreApi {
   /// What `CoreController` asks the Core before it imports a file.
-  Future<ProfilePreview> checkFile() => previewProfile(any(), document: true);
+  Future<List<String>> checkFile() => validateConfigFile(any());
 }
 
 class MockCoreBackend extends Mock implements CoreBackend {}
@@ -71,7 +71,7 @@ CoreMocks coreMocks() {
   // Every build asks the Core what its recipe makes; a test that cares
   // answers for itself.
   when(
-    () => api.previewProfile(any(), document: any(named: 'document')),
+    () => api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
   ).thenAnswer((_) async => const ProfilePreview(digest: 'd'));
   return (
     backend: backend,

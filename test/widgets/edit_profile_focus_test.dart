@@ -193,7 +193,7 @@ void main() {
       final mocks = coreMocks();
       when(
         () => mocks.api.checkFile(),
-      ).thenAnswer((_) async => const ProfilePreview());
+      ).thenAnswer((_) async => const <String>[]);
       await pumpEditProfile(
         tester,
         profile: profile,
@@ -296,7 +296,7 @@ void main() {
       final mocks = coreMocks();
       when(
         () => mocks.api.checkFile(),
-      ).thenAnswer((_) async => const ProfilePreview());
+      ).thenAnswer((_) async => const <String>[]);
       // Made where the real clock runs, or completing them waits on a pump.
       late final Completer<void> arrived;
       late final Completer<void> release;
