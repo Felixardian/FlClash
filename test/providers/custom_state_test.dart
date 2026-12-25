@@ -16,7 +16,6 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../helpers/test_profiles.dart';
 import '../helpers/concord_config.dart';
 
-/// The keys each core proxy-parser function reads, by function name.
 Map<String, ({Set<String> top, Set<String> nested})> _parserFunctions() {
   const root = 'concord/crates/config/src/proxy';
   final function = RegExp(
@@ -52,8 +51,7 @@ Map<String, ({Set<String> top, Set<String> nested})> _parserFunctions() {
     for (final match in function.allMatches(source)) {
       final name = match.group(1)!, body = match.group(0)!;
       final takesSubMap = body.contains('(mut f: Fields<');
-      final top = <String>{};
-      final nested = <String>{};
+      final top = <String>{}, nested = <String>{};
       for (final key in read.allMatches(body)) {
         final receiver = key.group(1) ?? key.group(2) ?? 'f';
         const nodeMapNames = {'f', 'fields'};
@@ -66,6 +64,10 @@ Map<String, ({Set<String> top, Set<String> nested})> _parserFunctions() {
       );
     }
   }
+  functions.addAll({
+    'bbr_profile': (top: {'bbr-profile'}, nested: {}),
+    'congestion_controller': (top: {'congestion-controller'}, nested: {}),
+  });
   return functions;
 }
 
@@ -1118,6 +1120,7 @@ void main() {
       for (final name in names) ...functions[name]!.nested,
     };
     const tls = ['tls_fields', 'ech_opts', 'certificates'];
+    const congestion = ['bbr_profile', 'congestion_controller'];
     const covers = ['tls_opts', 'reality_opts', 'shadow_tls_layer', 'jls_opts'];
     const v2ray = [
       ...tls,
@@ -1138,17 +1141,17 @@ void main() {
       'naive': ['naive', ...tls],
       'snell': ['parse_snell'],
       'hysteria': ['parse_hysteria', ...tls],
-      'hysteria2': ['parse_hysteria2', ...tls],
-      'tuic': ['parse_tuic', ...tls],
+      'hysteria2': ['parse_hysteria2', ...congestion, ...tls],
+      'tuic': ['parse_tuic', ...congestion, ...tls],
       'wireguard': ['parse_wireguard'],
-      'shadowquic': ['parse_shadowquic'],
+      'shadowquic': ['parse_shadowquic', ...congestion],
       'gost-relay': ['gost_relay_opts'],
       'ssh': ['parse_ssh'],
       'mieru': ['parse_mieru'],
       'easytier': ['easytier'],
       'cns': ['parse_cns'],
-      'trusttunnel': ['trusttunnel', ...tls],
-      'masque': ['masque'],
+      'trusttunnel': ['trusttunnel', ...congestion, ...tls],
+      'masque': ['masque', ...congestion],
       'openvpn': ['openvpn'],
       'rematch': ['rematch'],
       'direct': <String>[],
@@ -1195,7 +1198,6 @@ void main() {
       ]),
       reason: 'the editor lays these out in a section outside ProxyField',
     );
-    // Choices the core sets the whole node aside for.
     const unsupported = {'mkcp', 'mekya', 'restls', 'kcptun'};
 
     expect(
@@ -1259,8 +1261,6 @@ void main() {
         }
       }
     }
-    // The rest belong to transports and plugins the core does not have, or
-    // to types it sets aside.
     expect(ProxyField.values.toSet().difference(checked), {
       ProxyField.mkcpSeed,
       ProxyField.mkcpHeader,
