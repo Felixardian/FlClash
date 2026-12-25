@@ -77,8 +77,15 @@ class _FeedAdapter implements HttpClientAdapter {
   ) async {
     requests++;
     await gate;
+    final tag = release['tag_name'];
+    final listed = {
+      ...release,
+      'draft': false,
+      'assets': [if (tag is String) {'name': updateChecksumsName(tag)}],
+    };
+    final body = options.uri.path.endsWith('/releases') ? [listed] : release;
     return ResponseBody.fromString(
-      jsonEncode(release),
+      jsonEncode(body),
       200,
       headers: {
         Headers.contentTypeHeader: [Headers.jsonContentType],
