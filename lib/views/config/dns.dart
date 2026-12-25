@@ -210,9 +210,14 @@ class _DnsOverrideSpec extends OverrideSpec<DnsOverrideKey, Dns> {
   @override
   ConfigLabel? description(DnsOverrideKey key) => key.description;
 
+  OverrideField<Dns> _toggle(
+    bool Function(Dns) get,
+    Dns Function(Dns, bool) set,
+  ) => ToggleOverrideField(get, set);
+
   @override
   OverrideField<Dns> fieldOf(DnsOverrideKey key) => switch (key) {
-    DnsOverrideKey.enable => ToggleOverrideField(
+    DnsOverrideKey.enable => _toggle(
       (dns) => dns.enable,
       (dns, value) => dns.copyWith(enable: value),
     ),
@@ -226,15 +231,15 @@ class _DnsOverrideSpec extends OverrideSpec<DnsOverrideKey, Dns> {
       (dns) => dns.listenRoutingMark,
       (dns, value) => dns.copyWith(listenRoutingMark: value),
     ),
-    DnsOverrideKey.useHosts => ToggleOverrideField(
+    DnsOverrideKey.useHosts => _toggle(
       (dns) => dns.useHosts,
       (dns, value) => dns.copyWith(useHosts: value),
     ),
-    DnsOverrideKey.useSystemHosts => ToggleOverrideField(
+    DnsOverrideKey.useSystemHosts => _toggle(
       (dns) => dns.useSystemHosts,
       (dns, value) => dns.copyWith(useSystemHosts: value),
     ),
-    DnsOverrideKey.ipv6 => ToggleOverrideField(
+    DnsOverrideKey.ipv6 => _toggle(
       (dns) => dns.ipv6,
       (dns, value) => dns.copyWith(ipv6: value),
     ),
@@ -242,11 +247,11 @@ class _DnsOverrideSpec extends OverrideSpec<DnsOverrideKey, Dns> {
       (dns) => dns.ipv6Timeout,
       (dns, value) => dns.copyWith(ipv6Timeout: value),
     ),
-    DnsOverrideKey.respectRules => ToggleOverrideField(
+    DnsOverrideKey.respectRules => _toggle(
       (dns) => dns.respectRules,
       (dns, value) => dns.copyWith(respectRules: value),
     ),
-    DnsOverrideKey.preferH3 => ToggleOverrideField(
+    DnsOverrideKey.preferH3 => _toggle(
       (dns) => dns.preferH3,
       (dns, value) => dns.copyWith(preferH3: value),
     ),
@@ -292,7 +297,7 @@ class _DnsOverrideSpec extends OverrideSpec<DnsOverrideKey, Dns> {
       (dns) => dns.fakeIpTtl,
       (dns, value) => dns.copyWith(fakeIpTtl: value),
     ),
-    DnsOverrideKey.fakeIpDisableMapping => ToggleOverrideField(
+    DnsOverrideKey.fakeIpDisableMapping => _toggle(
       (dns) => dns.fakeIpDisableMapping,
       (dns, value) => dns.copyWith(fakeIpDisableMapping: value),
     ),
@@ -319,7 +324,7 @@ class _DnsOverrideSpec extends OverrideSpec<DnsOverrideKey, Dns> {
       itemMaxLength: TextInputLimits.dnsServer,
       description: (l) => l.fallbackDesc,
     ),
-    DnsOverrideKey.fallbackLazyQuery => ToggleOverrideField(
+    DnsOverrideKey.fallbackLazyQuery => _toggle(
       (dns) => dns.fallbackLazyQuery,
       (dns, value) => dns.copyWith(fallbackLazyQuery: value),
     ),
@@ -340,7 +345,7 @@ class _DnsOverrideSpec extends OverrideSpec<DnsOverrideKey, Dns> {
       itemMaxLength: TextInputLimits.dnsServer,
       description: (l) => l.directNameserverDesc,
     ),
-    DnsOverrideKey.directNameserverFollowPolicy => ToggleOverrideField(
+    DnsOverrideKey.directNameserverFollowPolicy => _toggle(
       (dns) => dns.directNameserverFollowPolicy,
       (dns, value) => dns.copyWith(directNameserverFollowPolicy: value),
     ),
