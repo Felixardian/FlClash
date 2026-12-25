@@ -214,9 +214,7 @@ final class RpcCoreApi implements CoreApi {
       for (final issue in _object(r)['issues'] as List)
         _object(issue)['message'] as String? ?? '',
     ],
-    params: {
-      'profile': _profile(path),
-    },
+    params: {'profile': _profile(path)},
   );
 
   @override
@@ -224,11 +222,7 @@ final class RpcCoreApi implements CoreApi {
     Recipe recipe, {
     bool document = false,
     String? output,
-  }) => const HostCompose().preview(
-    recipe,
-    document: document,
-    output: output,
-  );
+  }) => const HostCompose().preview(recipe, document: document, output: output);
 
   @override
   Future<void> clearEffect(int profileId) async {

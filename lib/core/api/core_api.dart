@@ -22,10 +22,7 @@ final class WholeProfile extends ApplyProfile {
   const WholeProfile(this.path, {this.sha256});
 
   @override
-  (String, JsonMap) get source => (
-    'whole',
-    {'path': path, 'sha256': ?sha256},
-  );
+  (String, JsonMap) get source => ('whole', {'path': path, 'sha256': ?sha256});
 }
 
 /// The built-in default, for a profile the app could not build.

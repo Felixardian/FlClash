@@ -71,7 +71,11 @@ CoreMocks coreMocks() {
   // Every build asks the Core what its recipe makes; a test that cares
   // answers for itself.
   when(
-    () => api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+    () => api.previewProfile(
+      any(),
+      document: any(named: 'document'),
+      output: any(named: 'output'),
+    ),
   ).thenAnswer((_) async => const ProfilePreview(digest: 'd'));
   return (
     backend: backend,

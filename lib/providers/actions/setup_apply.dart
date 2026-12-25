@@ -458,13 +458,10 @@ class SetupConfigApplier {
         }
         // Kept first: what runs after the apply may fail and end the closure.
         handoffFailure = pushed.preloadFailure;
-        _reportIgnoredInbounds(
-          profile?.id,
-          switch (build) {
-            _Built(:final profile) => profile.inbounds,
-            _Unbuilt() => null,
-          },
-        );
+        _reportIgnoredInbounds(profile?.id, switch (build) {
+          _Built(:final profile) => profile.inbounds,
+          _Unbuilt() => null,
+        });
         await _recordApplied(
           _pushedOf(onceApplied, build, inputs, pushed.result),
           onUpdated: onUpdated,

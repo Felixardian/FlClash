@@ -71,9 +71,7 @@ final class HostCompose {
 Future<String?> _runCompose(String request) {
   if (system.isAndroid) {
     // A script runs here; keep it off the UI isolate.
-    return Isolate.run(
-      () => NativeConcordLibrary.open().compose(request),
-    );
+    return Isolate.run(() => NativeConcordLibrary.open().compose(request));
   }
   return _runDesktopCompose(request);
 }
@@ -85,10 +83,7 @@ Future<String?> _runDesktopCompose(String request) async {
   final answer = await process.stdout.transform(utf8.decoder).join();
   final errors = await process.stderr.transform(utf8.decoder).join();
   if (await process.exitCode != 0) {
-    commonPrint.log(
-      'compose failed: $errors',
-      logLevel: LogLevel.warning,
-    );
+    commonPrint.log('compose failed: $errors', logLevel: LogLevel.warning);
     return null;
   }
   return answer;

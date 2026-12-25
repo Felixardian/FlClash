@@ -152,7 +152,11 @@ _Harness _harness() {
   when(() => mocks.api.lastWarnings()).thenAnswer((_) async => const []);
   when(() => mocks.api.providers()).thenAnswer((_) async => const []);
   when(
-    () => mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+    () => mocks.api.previewProfile(
+      any(),
+      document: any(named: 'document'),
+      output: any(named: 'output'),
+    ),
   ).thenAnswer((_) async => const ProfilePreview());
   return (mocks: mocks, feeds: feeds);
 }
@@ -2434,11 +2438,13 @@ void main() {
           ],
         ],
       );
+      when(() => api.checkFile()).thenAnswer((_) async => const <String>[]);
       when(
-        () => api.checkFile(),
-      ).thenAnswer((_) async => const <String>[]);
-      when(
-        () => api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+        () => api.previewProfile(
+          any(),
+          document: any(named: 'document'),
+          output: any(named: 'output'),
+        ),
       ).thenAnswer(
         (_) async => const ProfilePreview(
           proxies: [

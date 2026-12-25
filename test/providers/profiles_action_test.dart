@@ -40,9 +40,7 @@ void main() {
 
   setUp(() {
     mocks = coreMocks();
-    when(
-      () => mocks.api.checkFile(),
-    ).thenAnswer((_) async => const <String>[]);
+    when(() => mocks.api.checkFile()).thenAnswer((_) async => const <String>[]);
     container = ProviderContainer(
       overrides: [
         profilesProvider.overrideWith(TestProfiles.new),

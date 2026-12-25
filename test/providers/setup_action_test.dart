@@ -359,9 +359,9 @@ ProfilePreview _previewed({
 /// What the patch an apply carried writes over the top-level [key], null where
 /// it deletes the key or leaves it alone.
 Object? _patchedOf(Recipe recipe, String key) => recipe.patch
-        .where((entry) => pointerOf(entry.path) == '/$key')
-        .lastOrNull
-        ?.value;
+    .where((entry) => pointerOf(entry.path) == '/$key')
+    .lastOrNull
+    ?.value;
 
 Map<String, dynamic> _sourceOf(Recipe recipe) =>
     json.decode(json.encode(loadYaml(File(recipe.source).readAsStringSync())))
@@ -402,7 +402,11 @@ Future<Recipe> _previewedRecipe(
 }
 
 void _stubPreview(MockCoreApi api) => when(
-  () => api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+  () => api.previewProfile(
+    any(),
+    document: any(named: 'document'),
+    output: any(named: 'output'),
+  ),
 ).thenAnswer((_) async => _previewed());
 
 ProxyGroupsDto _listing(String group) => ProxyGroupsDto(
@@ -4042,8 +4046,11 @@ void main() {
       CoreMocks mocksReading() {
         final mocks = coreMocks();
         when(
-          () =>
-              mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+          () => mocks.api.previewProfile(
+            any(),
+            document: any(named: 'document'),
+            output: any(named: 'output'),
+          ),
         ).thenAnswer((_) async => _previewed());
         return mocks;
       }
@@ -4666,7 +4673,11 @@ void main() {
       final mocks = coreMocks();
       when(() => mocks.api.resetTraffic()).thenAnswer((_) async {});
       when(
-        () => mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+        () => mocks.api.previewProfile(
+          any(),
+          document: any(named: 'document'),
+          output: any(named: 'output'),
+        ),
       ).thenThrow(Exception('broken yaml'));
       when(
         () => _applied(mocks.api),
@@ -4705,8 +4716,11 @@ void main() {
         final mocks = coreMocks();
         when(() => mocks.api.resetTraffic()).thenAnswer((_) async {});
         when(
-          () =>
-              mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+          () => mocks.api.previewProfile(
+            any(),
+            document: any(named: 'document'),
+            output: any(named: 'output'),
+          ),
         ).thenThrow(Exception('broken yaml'));
         when(
           () => _applied(mocks.api),
@@ -4846,8 +4860,11 @@ void main() {
         final profile = Profile.normal(label: 'p');
         final mocks = coreMocks();
         when(
-          () =>
-              mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+          () => mocks.api.previewProfile(
+            any(),
+            document: any(named: 'document'),
+            output: any(named: 'output'),
+          ),
         ).thenThrow(Exception('broken yaml'));
         ApplyProfile? pushed;
         when(() => _applied(mocks.api)).thenAnswer((call) async {
@@ -4902,8 +4919,11 @@ void main() {
         final mocks = coreMocks();
         Recipe? pushed;
         when(
-          () =>
-              mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+          () => mocks.api.previewProfile(
+            any(),
+            document: any(named: 'document'),
+            output: any(named: 'output'),
+          ),
         ).thenAnswer((call) async {
           pushed = call.positionalArguments.single as Recipe;
           return _previewed();
@@ -4948,7 +4968,11 @@ void main() {
       final mocks = coreMocks();
       Recipe? pushed;
       when(
-        () => mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+        () => mocks.api.previewProfile(
+          any(),
+          document: any(named: 'document'),
+          output: any(named: 'output'),
+        ),
       ).thenAnswer((call) async {
         pushed = call.positionalArguments.single as Recipe;
         return _previewed();
@@ -5010,7 +5034,11 @@ void main() {
       final profile = Profile.normal(label: 'p');
       final mocks = coreMocks();
       when(
-        () => mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+        () => mocks.api.previewProfile(
+          any(),
+          document: any(named: 'document'),
+          output: any(named: 'output'),
+        ),
       ).thenAnswer((_) async => _previewed());
       when(
         () => _applied(mocks.api),
@@ -5037,19 +5065,31 @@ void main() {
 
       await setupAction.applyProfile(force: true);
       verify(
-        () => mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+        () => mocks.api.previewProfile(
+          any(),
+          document: any(named: 'document'),
+          output: any(named: 'output'),
+        ),
       ).called(1);
 
       await leaveEditor();
       verifyNever(
-        () => mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+        () => mocks.api.previewProfile(
+          any(),
+          document: any(named: 'document'),
+          output: any(named: 'output'),
+        ),
       );
 
       setupState = setupState.copyWith(exitTargets: {'MATCH': 'DIRECT'});
       scoped.invalidate(setupStateProvider);
       await leaveEditor();
       verify(
-        () => mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+        () => mocks.api.previewProfile(
+          any(),
+          document: any(named: 'document'),
+          output: any(named: 'output'),
+        ),
       ).called(1);
       // Queued behind the rebuild: one that outlasts the pump would compare
       // against the md5 tearDown resets and push into a disposed container.
@@ -5061,7 +5101,11 @@ void main() {
       final profile = Profile.normal(label: 'p');
       final mocks = coreMocks();
       when(
-        () => mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+        () => mocks.api.previewProfile(
+          any(),
+          document: any(named: 'document'),
+          output: any(named: 'output'),
+        ),
       ).thenAnswer((_) async => _previewed());
       when(() => _applied(mocks.api)).thenAnswer((_) async {
         await Future<void>.delayed(const Duration(seconds: 1));
@@ -5089,11 +5133,19 @@ void main() {
       setupAction.applyProfileDebounce(silence: true, force: true);
       await Future<void>.delayed(const Duration(milliseconds: 800));
       verifyNever(
-        () => mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+        () => mocks.api.previewProfile(
+          any(),
+          document: any(named: 'document'),
+          output: any(named: 'output'),
+        ),
       );
       await Future<void>.delayed(const Duration(seconds: 1));
       verify(
-        () => mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+        () => mocks.api.previewProfile(
+          any(),
+          document: any(named: 'document'),
+          output: any(named: 'output'),
+        ),
       ).called(1);
       // Queued behind the forced push, so the container outlives it.
       await setupAction.applyProfile();
@@ -5104,7 +5156,11 @@ void main() {
       final profile = Profile.normal(label: 'p');
       final mocks = coreMocks();
       when(
-        () => mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+        () => mocks.api.previewProfile(
+          any(),
+          document: any(named: 'document'),
+          output: any(named: 'output'),
+        ),
       ).thenAnswer((_) async => _previewed());
       when(() => _applied(mocks.api)).thenAnswer((_) async {
         await Future<void>.delayed(const Duration(seconds: 1));
@@ -5130,7 +5186,11 @@ void main() {
       setupAction.applyProfileDebounce(silence: true, force: true);
       await Future<void>.delayed(const Duration(milliseconds: 650));
       verify(
-        () => mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+        () => mocks.api.previewProfile(
+          any(),
+          document: any(named: 'document'),
+          output: any(named: 'output'),
+        ),
       ).called(1);
       await setupAction.applyProfile();
     });
@@ -5139,7 +5199,11 @@ void main() {
       final profile = Profile.normal(label: 'p');
       final mocks = coreMocks();
       when(
-        () => mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+        () => mocks.api.previewProfile(
+          any(),
+          document: any(named: 'document'),
+          output: any(named: 'output'),
+        ),
       ).thenAnswer((_) async => _previewed());
       when(
         () => _applied(mocks.api),
@@ -5190,7 +5254,11 @@ void main() {
       final worker = ProxyWorker();
       addTearDown(worker.close);
       when(
-        () => mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+        () => mocks.api.previewProfile(
+          any(),
+          document: any(named: 'document'),
+          output: any(named: 'output'),
+        ),
       ).thenAnswer((_) async => _previewed());
       when(() => mocks.api.providers()).thenAnswer((_) async => []);
       when(() => _applied(mocks.api)).thenAnswer((_) async {
@@ -5266,7 +5334,11 @@ void main() {
       final mocks = coreMocks();
       var failing = false;
       when(
-        () => mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+        () => mocks.api.previewProfile(
+          any(),
+          document: any(named: 'document'),
+          output: any(named: 'output'),
+        ),
       ).thenAnswer((_) async => _previewed());
       when(() => _applied(mocks.api)).thenAnswer((_) async {
         if (failing) {
@@ -5416,8 +5488,11 @@ void main() {
         );
         Recipe? lastRecipe;
         when(
-          () =>
-              core.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+          () => core.api.previewProfile(
+            any(),
+            document: any(named: 'document'),
+            output: any(named: 'output'),
+          ),
         ).thenAnswer((call) async {
           lastRecipe = call.positionalArguments.single as Recipe;
           final config = await compose(lastRecipe!);
@@ -5607,8 +5682,11 @@ void main() {
         mocks = coreMocks();
         Recipe? lastRecipe;
         when(
-          () =>
-              mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+          () => mocks.api.previewProfile(
+            any(),
+            document: any(named: 'document'),
+            output: any(named: 'output'),
+          ),
         ).thenAnswer((call) async {
           lastRecipe = call.positionalArguments.single as Recipe;
           return _previewed();
@@ -6091,7 +6169,11 @@ void main() {
       final mocks = coreMocks();
       Recipe? lastRecipe;
       when(
-        () => mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+        () => mocks.api.previewProfile(
+          any(),
+          document: any(named: 'document'),
+          output: any(named: 'output'),
+        ),
       ).thenAnswer((call) async {
         lastRecipe = call.positionalArguments.single as Recipe;
         return _previewed();
@@ -6131,8 +6213,11 @@ void main() {
         final mocks = coreMocks();
         Recipe? lastRecipe;
         when(
-          () =>
-              mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+          () => mocks.api.previewProfile(
+            any(),
+            document: any(named: 'document'),
+            output: any(named: 'output'),
+          ),
         ).thenAnswer((call) async {
           lastRecipe = call.positionalArguments.single as Recipe;
           return _previewed();
@@ -6191,7 +6276,11 @@ void main() {
       final profile = Profile.normal(label: 'p');
       final mocks = coreMocks();
       when(
-        () => mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+        () => mocks.api.previewProfile(
+          any(),
+          document: any(named: 'document'),
+          output: any(named: 'output'),
+        ),
       ).thenAnswer((_) async => _previewed());
       final sent = <Object?>[];
       when(() => _applied(mocks.api)).thenAnswer((invocation) async {
@@ -6270,8 +6359,11 @@ void main() {
         pushes = 0;
         when(() => mocks.backend.session).thenAnswer((_) => session);
         when(
-          () =>
-              mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+          () => mocks.api.previewProfile(
+            any(),
+            document: any(named: 'document'),
+            output: any(named: 'output'),
+          ),
         ).thenAnswer((_) async => _previewed());
         when(() => mocks.api.lastWarnings()).thenAnswer((_) async => const []);
         when(() => mocks.api.patchConfig(any())).thenAnswer((_) async => 1);
@@ -6365,7 +6457,11 @@ void main() {
       var digest = 'first';
       Recipe? lastRecipe;
       when(
-        () => mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+        () => mocks.api.previewProfile(
+          any(),
+          document: any(named: 'document'),
+          output: any(named: 'output'),
+        ),
       ).thenAnswer((call) async {
         lastRecipe = call.positionalArguments.single as Recipe;
         return _previewed(
@@ -6545,7 +6641,11 @@ void main() {
         late ProviderContainer scoped;
         bool loading() => scoped.read(loadingProvider(LoadingTag.proxies));
         when(
-          () => api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+          () => api.previewProfile(
+            any(),
+            document: any(named: 'document'),
+            output: any(named: 'output'),
+          ),
         ).thenAnswer((_) async {
           atInspect.add(loading());
           return _previewed();
@@ -6646,7 +6746,11 @@ void main() {
       final profile = Profile.normal(label: 'p');
       final mocks = coreMocks();
       when(
-        () => mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+        () => mocks.api.previewProfile(
+          any(),
+          document: any(named: 'document'),
+          output: any(named: 'output'),
+        ),
       ).thenAnswer((call) async {
         final document = call.namedArguments[#document] as bool;
         return ProfilePreview(document: document ? 'proxies: []\n' : null);
@@ -6677,8 +6781,11 @@ void main() {
         final profile = Profile.normal(label: 'p');
         final mocks = coreMocks();
         when(
-          () =>
-              mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+          () => mocks.api.previewProfile(
+            any(),
+            document: any(named: 'document'),
+            output: any(named: 'output'),
+          ),
         ).thenAnswer(
           (_) async => const ProfilePreview(
             proxies: [OutboundRef(name: 'a', type: 'ss')],
@@ -6750,8 +6857,11 @@ void main() {
         final profile = Profile.normal(label: 'p');
         final mocks = coreMocks();
         when(
-          () =>
-              mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+          () => mocks.api.previewProfile(
+            any(),
+            document: any(named: 'document'),
+            output: any(named: 'output'),
+          ),
         ).thenAnswer((_) async => _previewed());
         when(
           () => _applied(mocks.api),
@@ -6799,7 +6909,11 @@ void main() {
       final mocks = coreMocks();
       Recipe? lastRecipe;
       when(
-        () => mocks.api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+        () => mocks.api.previewProfile(
+          any(),
+          document: any(named: 'document'),
+          output: any(named: 'output'),
+        ),
       ).thenAnswer((call) async {
         lastRecipe = call.positionalArguments.single as Recipe;
         return _previewed();
@@ -8388,7 +8502,11 @@ rules:
         api = mocks.api;
         watches = [];
         when(
-          () => api.previewProfile(any(), document: any(named: 'document'), output: any(named: 'output')),
+          () => api.previewProfile(
+            any(),
+            document: any(named: 'document'),
+            output: any(named: 'output'),
+          ),
         ).thenAnswer((_) async => _previewed());
         when(() => api.providers()).thenAnswer((_) async => []);
         when(
