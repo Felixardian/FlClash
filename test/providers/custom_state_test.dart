@@ -1117,7 +1117,7 @@ void main() {
     Set<String> nestedKeys(Iterable<String> names) => {
       for (final name in names) ...functions[name]!.nested,
     };
-    const tls = ['tls_fields', 'ech_opts'];
+    const tls = ['tls_fields', 'ech_opts', 'certificates'];
     const covers = ['tls_opts', 'reality_opts', 'shadow_tls_layer', 'jls_opts'];
     const v2ray = [
       ...tls,
