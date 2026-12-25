@@ -69,7 +69,6 @@ Map<String, ({Set<String> top, Set<String> nested})> _parserFunctions() {
   }
   return functions;
 }
-
 class _TestClashProviders extends ClashProviders {
   final List<ClashProvider> initial;
 
