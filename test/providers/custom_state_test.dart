@@ -27,7 +27,7 @@ Map<String, ({Set<String> top, Set<String> nested})> _parserFunctions() {
     r'(?:\b(\w+)\s*\.(?:req_string|string|strings|boolean|opt_bool|opt_string|'
     r'opt_u16|u16|req_u16|u32|u64|i64|loose|string_map|list_map|u8_list|sub|'
     r'object|mark|has|raw|ignore_switch)\(\s*'
-    r'|\b(?:headers|seconds|reuse_settings|tls_opts|tls_without_reality|uot_version)'
+    r'|\b(?:headers|seconds|reuse_settings|tls_opts|tls_without_reality|uot_version|placement)'
     r'\((?:&mut )?(\w+),\s*'
     r'|\bport_or_ports\(f, port, '
     r'|\bnon_negative\()'
