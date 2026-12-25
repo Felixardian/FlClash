@@ -19,7 +19,7 @@ import '../helpers/concord_config.dart';
 Map<String, ({Set<String> top, Set<String> nested})> _parserFunctions() {
   const root = 'concord/crates/config/src/proxy';
   final function = RegExp(
-    r'^(?:pub(?:\(super\))? )?fn (\w+)[\s\S]*?^\}',
+    r'^(?:pub(?:\((?:super|crate)\))? )?fn (\w+)[\s\S]*?^\}',
     multiLine: true,
   );
   final read = RegExp(
@@ -1169,7 +1169,7 @@ void main() {
       'shadow-tls-opts': ['shadow_tls_layer'],
       'jls-opts': ['jls_auth'],
       'ss-opts': ['parse_trojan'],
-      'realm-opts': ['parse_hysteria2'],
+      'realm-opts': ['hysteria2_realm'],
       'smux': ['smux_opts'],
       'brutal-opts': ['smux_opts'],
     };
