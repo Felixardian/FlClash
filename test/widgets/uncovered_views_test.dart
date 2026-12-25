@@ -432,7 +432,15 @@ void main() {
 
     adapter.response.complete(
       ResponseBody.fromString(
-        jsonEncode({'tag_name': 'v0.0.0'}),
+        jsonEncode([
+          {
+            'tag_name': 'v0.0.0',
+            'draft': false,
+            'assets': [
+              {'name': 'FlClash-0.0.0-SHA256SUMS'},
+            ],
+          },
+        ]),
         200,
         headers: {
           Headers.contentTypeHeader: [Headers.jsonContentType],
