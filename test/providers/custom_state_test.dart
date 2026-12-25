@@ -50,8 +50,7 @@ Map<String, ({Set<String> top, Set<String> nested})> _parserFunctions() {
   ]) {
     final source = File('$root/$file.rs').readAsStringSync();
     for (final match in function.allMatches(source)) {
-      final name = match.group(1)!;
-      final body = match.group(0)!;
+      final name = match.group(1)!, body = match.group(0)!;
       final takesSubMap = body.contains('(mut f: Fields<');
       final top = <String>{};
       final nested = <String>{};
@@ -69,6 +68,7 @@ Map<String, ({Set<String> top, Set<String> nested})> _parserFunctions() {
   }
   return functions;
 }
+
 class _TestClashProviders extends ClashProviders {
   final List<ClashProvider> initial;
 
