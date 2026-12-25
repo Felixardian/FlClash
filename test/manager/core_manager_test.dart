@@ -151,13 +151,7 @@ _Harness _harness() {
   ).thenAnswer((_) => feeds.engine.stream);
   when(() => mocks.api.lastWarnings()).thenAnswer((_) async => const []);
   when(() => mocks.api.providers()).thenAnswer((_) async => const []);
-  when(
-    () => mocks.api.previewProfile(
-      any(),
-      document: any(named: 'document'),
-      output: any(named: 'output'),
-    ),
-  ).thenAnswer((_) async => const ProfilePreview());
+  mocks.api.whenPreview().thenAnswer((_) async => const ProfilePreview());
   return (mocks: mocks, feeds: feeds);
 }
 
@@ -2439,13 +2433,7 @@ void main() {
         ],
       );
       when(() => api.checkFile()).thenAnswer((_) async => const <String>[]);
-      when(
-        () => api.previewProfile(
-          any(),
-          document: any(named: 'document'),
-          output: any(named: 'output'),
-        ),
-      ).thenAnswer(
+      api.whenPreview().thenAnswer(
         (_) async => const ProfilePreview(
           proxies: [
             OutboundRef(name: name, type: 'vless'),
@@ -2910,12 +2898,9 @@ void main() {
         final broken = Profile.normal(label: 'broken');
         final firstHarness = _harness();
         _endProxyWatch(firstHarness);
-        when(
-          () => firstHarness.mocks.api.previewProfile(
-            any(),
-            document: any(named: 'document'),
-          ),
-        ).thenThrow(Exception('script threw'));
+        firstHarness.mocks.api.whenPreview().thenThrow(
+          Exception('script threw'),
+        );
         when(
           () => _applied(firstHarness.mocks.api),
         ).thenAnswer((_) async => const ConfigApplyResult());
@@ -3028,12 +3013,9 @@ void main() {
           isEmpty,
         );
 
-        when(
-          () => secondHarness.mocks.api.previewProfile(
-            any(),
-            document: any(named: 'document'),
-          ),
-        ).thenAnswer((_) async => const ProfilePreview(digest: 'fixed'));
+        secondHarness.mocks.api.whenPreview().thenAnswer(
+          (_) async => const ProfilePreview(digest: 'fixed'),
+        );
         when(
           () => _applied(secondHarness.mocks.api),
         ).thenAnswer((_) async => const ConfigApplyResult());

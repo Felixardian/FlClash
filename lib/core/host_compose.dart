@@ -7,7 +7,6 @@ import 'package:fl_clash/core/api/channels/ffi_channel.dart';
 import 'package:fl_clash/core/api/dto.dart';
 import 'package:fl_clash/core/api/errors.dart';
 import 'package:fl_clash/enum/enum.dart';
-import 'package:flutter/foundation.dart' show visibleForTesting;
 
 /// Runs one compose request and answers its JSON, or null when the Core
 /// library or executable could not be reached at all.
@@ -21,9 +20,6 @@ final class HostCompose {
   final ComposeRunner _run;
 
   const HostCompose([this._run = _runCompose]);
-
-  @visibleForTesting
-  const HostCompose.withRunner(this._run);
 
   Future<ProfilePreview> preview(
     Recipe recipe, {

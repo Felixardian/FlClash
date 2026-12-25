@@ -790,6 +790,7 @@ const _$DnsOverrideKeyEnumMap = {
   DnsOverrideKey.fakeIpFilter: 'fake-ip-filter',
   DnsOverrideKey.fakeIpFilterMode: 'fake-ip-filter-mode',
   DnsOverrideKey.fakeIpTtl: 'fake-ip-ttl',
+  DnsOverrideKey.fakeIpDisableMapping: 'fake-ip-disable-mapping',
   DnsOverrideKey.defaultNameserver: 'default-nameserver',
   DnsOverrideKey.nameserverPolicy: 'nameserver-policy',
   DnsOverrideKey.nameserver: 'nameserver',

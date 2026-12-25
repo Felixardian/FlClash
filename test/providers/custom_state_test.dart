@@ -16,8 +16,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../helpers/test_profiles.dart';
 import '../helpers/concord_config.dart';
 
-/// The keys each function of the core's proxy parser reads, by function name,
-/// with the `parse` of a file of its own named after the file.
+/// The keys each core proxy-parser function reads, by function name.
 Map<String, ({Set<String> top, Set<String> nested})> _parserFunctions() {
   const root = 'concord/crates/config/src/proxy';
   final function = RegExp(
@@ -44,6 +43,7 @@ Map<String, ({Set<String> top, Set<String> nested})> _parserFunctions() {
     'parse/ss',
     'parse/tls',
     'parse/transport',
+    'parse/trusttunnel',
     'parse/wireguard',
     'openvpn',
     'rematch',
@@ -1148,6 +1148,7 @@ void main() {
       'mieru': ['parse_mieru'],
       'easytier': ['easytier'],
       'cns': ['parse_cns'],
+      'trusttunnel': ['trusttunnel', ...tls],
       'masque': ['masque'],
       'openvpn': ['openvpn'],
       'rematch': ['rematch'],

@@ -169,8 +169,8 @@ or a remote party reaching the privileged Core's control or filesystem APIs is a
 
 A process running as the same account is not stopped. It can ask the Helper to start the Core
 against a socket or pipe it owns, or run a setuid Core against a port it listens on, and so become the host that drives
-a privileged Core: `core.init` chooses the home directory every path check anchors on, and `profile.preview` and the
-source and script of a recipe read any path.
+a privileged Core: `core.init` chooses the home directory every path check anchors on, and an apply's whole profile path
+reads any path.
 The Core connects to whatever address it is given and cannot tell that host from FlClash. An account check cannot
 distinguish it from a same-account process that can already read FlClash's memory and files. This remains a user-to-root
 or user-to-SYSTEM privilege escalation, not a complete security fix. An open external
@@ -538,10 +538,11 @@ Keep arguments, results and event data as structured JSON values rather than pre
 strings, such as country codes or provider contents, remain strings.
 
 A profile file's proxies, groups and rules cross the bridge only inside the whole `document` a preview asks for. The app
-sends a recipe (`ComposeProfile`) and the Core reads the source, runs its script, lays the patch over it, resolves the
-outbound references, writes `config.yaml` for the Android service and the controller's reload, and parses it.
-`profile.preview` makes the same profile without applying it and returns the names and types of its outbounds, its MATCH
-rules, its rule count and the digest an apply of it would return; `SetupAction.getProfile` previews the recipe it
+makes the profile itself (`HostCompose`: the library's compose entry on Android, `concord compose` on desktop),
+which reads the source, runs its script, lays the patch over it, resolves the outbound references and writes the
+made profile under the Core home; the apply then carries it whole (`WholeProfile`, with its sha256) and the Core
+parses it. A preview makes the same profile without applying it and returns the names and types of its outbounds,
+its MATCH rules, its rule count and the digest an apply of it would return; `SetupAction.getProfile` previews the recipe it
 builds, the extend page and the tailnet targets preview the source recipe alone, script included, and the preview page
 and the check of an imported file ask for the whole `document`, which the Core refuses as `rejected` when the profile
 does not load. An apply is left out only by `canSkipApply` in `lib/state.dart`: the same digest, the same recipe and the

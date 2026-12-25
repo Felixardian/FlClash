@@ -24,7 +24,7 @@ file-lines test/common/recipe_test.dart 706
 file-lines test/common/request_test.dart 716
 file-lines test/core/api/core_client_test.dart 1549
 file-lines test/core/api/proxy_worker_test.dart 668
-file-lines test/core/controller_test.dart 762
+file-lines test/core/controller_test.dart 753
 file-lines test/core/desktop/helper_client_test.dart 971
 file-lines test/core/desktop/lifecycle_test.dart 1206
 file-lines test/core/desktop/transport_test.dart 714
@@ -43,7 +43,7 @@ file-lines test/manager/window_manager_test.dart 792
 file-lines test/models/config_test.dart 1786
 file-lines test/pages/editor_keyboard_test.dart 710
 file-lines test/pages/editor_load_test.dart 836
-file-lines test/pages/home_test.dart 2863
+file-lines test/pages/home_test.dart 2862
 file-lines test/pages/scan_test.dart 850
 file-lines test/plugins/code_forge/editing_test.dart 1697
 file-lines test/plugins/code_forge/folding_test.dart 855
@@ -52,12 +52,12 @@ file-lines test/providers/action_test.dart 1406
 file-lines test/providers/app_test.dart 682
 file-lines test/providers/backup_action_test.dart 989
 file-lines test/providers/clash_providers_action_test.dart 909
-file-lines test/providers/custom_import_test.dart 1889
+file-lines test/providers/custom_import_test.dart 1886
 file-lines test/providers/custom_state_test.dart 1752
 file-lines test/providers/database_test.dart 1245
 file-lines test/providers/mitm_modules_action_test.dart 1155
 file-lines test/providers/proxies_action_test.dart 1299
-file-lines test/providers/resource_refresh_test.dart 1284
+file-lines test/providers/resource_refresh_test.dart 1283
 file-lines test/providers/routed_probe_test.dart 1345
 file-lines test/providers/setup_action_test.dart 8558
 file-lines test/providers/state_derived_test.dart 1767

@@ -32,6 +32,7 @@ extension on DnsOverrideKey {
     DnsOverrideKey.fakeIpFilter => l.fakeipFilter,
     DnsOverrideKey.fakeIpFilterMode => l.fakeipFilterMode,
     DnsOverrideKey.fakeIpTtl => l.fakeipTtl,
+    DnsOverrideKey.fakeIpDisableMapping => 'Fake-IP Disable Mapping',
     DnsOverrideKey.defaultNameserver => 'Default Nameserver',
     DnsOverrideKey.nameserverPolicy => 'Nameserver Policy',
     DnsOverrideKey.nameserver => 'Nameserver',
@@ -74,7 +75,8 @@ extension on DnsOverrideKey {
     DnsOverrideKey.fakeIpRange6 ||
     DnsOverrideKey.fakeIpFilter ||
     DnsOverrideKey.fakeIpFilterMode ||
-    DnsOverrideKey.fakeIpTtl => 'Fake-IP',
+    DnsOverrideKey.fakeIpTtl ||
+    DnsOverrideKey.fakeIpDisableMapping => 'Fake-IP',
     DnsOverrideKey.defaultNameserver ||
     DnsOverrideKey.nameserverPolicy ||
     DnsOverrideKey.nameserver ||

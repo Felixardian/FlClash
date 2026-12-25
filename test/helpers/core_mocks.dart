@@ -45,6 +45,16 @@ GeneralStateDto generalState(
 
 class MockCoreApi extends Mock implements CoreApi {}
 
+extension PreviewStub on MockCoreApi {
+  When<Future<ProfilePreview>> whenPreview() => when(
+    () => previewProfile(
+      any(),
+      document: any(named: 'document'),
+      output: any(named: 'output'),
+    ),
+  );
+}
+
 extension FileCheck on CoreApi {
   /// What `CoreController` asks the Core before it imports a file.
   Future<List<String>> checkFile() => validateConfigFile(any());
