@@ -32,6 +32,9 @@
 - **subnet** SUBNET,TYPE:WIFI and SUBNET,TYPE:CELLULAR rules match the network Android reports, so Wi-Fi and cellular can take different proxies (0392ae9)
 - **subnet** nameserver-policy keys can test the current network, so Wi-Fi can resolve through different servers than cellular (9d9a568)
 - **concord** CNS nodes (type: cns) connect over TCP and UDP with key, password, flag and headers, and can chain through a dialer-proxy (4fa145d)
+- **site** Redesign the site around scroll scenes and the app's own themes (b886962)
+- **core** Make the profile in the app and apply it whole, following the new core (0406fdf)
+- **dns** Carry fake-ip-disable-mapping like the core (c578402)
 
 **Bug Fixes**
 
@@ -85,11 +88,16 @@
 - **editor** Fix Escape and typing in the input method being taken by the wrong page (117c1bc)
 - **dashboard** The dashboard status cards work with the keyboard and D-pad on every device (3556939)
 - **core** Startup failures show their reason on every platform (f1192cd)
+- **core** Point concord at the clippy fix and clear analyze (55a57d6)
+- **core** Adapt the form and DNS keys to the new core (1788990)
+- **dns** Split the fake-IP override fields out (f87e6bf)
+- **update** Check this fork for updates instead of upstream, so a subnet-rule build is not offered the official release (111695c)
 
 **Performance**
 
 - **concord** Unchanged subscription resources are no longer downloaded again (6f229a2)
 - **probes** Switching an unrelated proxy group no longer rechecks the outbound IP (aa3ad92)
+- **site** Keep a phone's frames short, stop a flick at each scene and match the app's dashboard (3bd22c4)
 
 ## v0.9.6 (2026-12-15)
 

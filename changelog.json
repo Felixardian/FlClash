@@ -180,6 +180,21 @@
               "id": "4fa145d",
               "scope": "concord",
               "text": "CNS nodes (type: cns) connect over TCP and UDP with key, password, flag and headers, and can chain through a dialer-proxy"
+            },
+            {
+              "id": "b886962",
+              "scope": "site",
+              "text": "Redesign the site around scroll scenes and the app's own themes"
+            },
+            {
+              "id": "0406fdf",
+              "scope": "core",
+              "text": "Make the profile in the app and apply it whole, following the new core"
+            },
+            {
+              "id": "c578402",
+              "scope": "dns",
+              "text": "Carry fake-ip-disable-mapping like the core"
             }
           ]
         },
@@ -452,6 +467,26 @@
               "id": "f1192cd",
               "scope": "core",
               "text": "Startup failures show their reason on every platform"
+            },
+            {
+              "id": "55a57d6",
+              "scope": "core",
+              "text": "Point concord at the clippy fix and clear analyze"
+            },
+            {
+              "id": "1788990",
+              "scope": "core",
+              "text": "Adapt the form and DNS keys to the new core"
+            },
+            {
+              "id": "f87e6bf",
+              "scope": "dns",
+              "text": "Split the fake-IP override fields out"
+            },
+            {
+              "id": "111695c",
+              "scope": "update",
+              "text": "Check this fork for updates instead of upstream, so a subnet-rule build is not offered the official release"
             }
           ]
         },
@@ -467,6 +502,11 @@
               "id": "aa3ad92",
               "scope": "probes",
               "text": "Switching an unrelated proxy group no longer rechecks the outbound IP"
+            },
+            {
+              "id": "3bd22c4",
+              "scope": "site",
+              "text": "Keep a phone's frames short, stop a flick at each scene and match the app's dashboard"
             }
           ]
         }
