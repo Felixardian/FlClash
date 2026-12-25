@@ -6,7 +6,6 @@ import 'package:code_forge/code_forge.dart';
 import 'package:fl_clash/common/app_localizations.dart';
 import 'package:fl_clash/common/app_ports.dart';
 import 'package:fl_clash/common/path.dart';
-import 'package:fl_clash/core/api/dto.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/features/form/nested_form_sheet.dart';
 import 'package:fl_clash/features/form/quick_edit.dart';

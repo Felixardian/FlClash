@@ -3,7 +3,6 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/common/recipe.dart';
 import 'package:fl_clash/core/api/channels/ffi_channel.dart';
 import 'package:fl_clash/core/api/dto.dart';
 import 'package:fl_clash/core/api/errors.dart';

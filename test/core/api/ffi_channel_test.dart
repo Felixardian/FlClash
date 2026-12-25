@@ -24,6 +24,9 @@ class _FakeLibrary implements ConcordLibrary {
   int _next = 0;
 
   @override
+  String? compose(String request) => null;
+
+  @override
   bool initialize() {
     initializations++;
     return ready;

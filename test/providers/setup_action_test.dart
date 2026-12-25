@@ -343,7 +343,9 @@ ProfilePreview _previewed({
   int proxies = 0,
   int proxyGroups = 0,
   int rules = 0,
+  int inbounds = 0,
 }) => ProfilePreview(
+  report: ComposeReport(inbounds: inbounds),
   proxies: [
     for (var i = 0; i < proxies; i++) OutboundRef(name: 'p$i', type: 'ss'),
   ],
@@ -4116,11 +4118,13 @@ void main() {
         addTearDown(() => mockPreferences());
         var trusted = false;
         final mocks = mocksReading();
-        when(() => _applied(mocks.api)).thenAnswer(
-          (_) async => ConfigApplyResult(
-            compose: ComposeReport(inbounds: trusted ? 0 : 5),
+        when(
+          () => mocks.api.previewProfile(
+            any(),
+            document: any(named: 'document'),
+            output: any(named: 'output'),
           ),
-        );
+        ).thenAnswer((_) async => _previewed(inbounds: trusted ? 0 : 5));
         when(() => mocks.api.lastWarnings()).thenAnswer((_) async => const []);
         final scoped = ProviderContainer(
           overrides: [
