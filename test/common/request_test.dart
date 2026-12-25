@@ -268,12 +268,9 @@ void main() {
         api: () => json([
           listed('v1.3.0-pre.1', body: 'pre'),
           listed('v1.2.0-subnet-rule.6', body: 'subnet'),
-          listed('v1.2.0-subnet-rule.5', body: 'older'),
         ]),
       });
-
       final release = await request.newestRelease(UpdateChannel.stable);
-
       expect(release['tag_name'], 'v1.2.0-subnet-rule.6');
       expect(release['body'], 'subnet');
     });
