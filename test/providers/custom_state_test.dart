@@ -1145,7 +1145,7 @@ void main() {
       'tuic': ['parse_tuic', ...congestion, ...tls],
       'wireguard': ['parse_wireguard'],
       'shadowquic': ['parse_shadowquic', ...congestion],
-      'gost-relay': ['gost_relay_opts'],
+      'gost-relay': ['gost_relay_opts', 'certificates'],
       'ssh': ['parse_ssh'],
       'mieru': ['parse_mieru'],
       'easytier': ['easytier'],
