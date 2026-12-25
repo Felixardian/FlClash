@@ -292,6 +292,10 @@ class _DnsOverrideSpec extends OverrideSpec<DnsOverrideKey, Dns> {
       (dns) => dns.fakeIpTtl,
       (dns, value) => dns.copyWith(fakeIpTtl: value),
     ),
+    DnsOverrideKey.fakeIpDisableMapping => ToggleOverrideField(
+      (dns) => dns.fakeIpDisableMapping,
+      (dns, value) => dns.copyWith(fakeIpDisableMapping: value),
+    ),
     DnsOverrideKey.defaultNameserver => ListOverrideField(
       (dns) => dns.defaultNameserver,
       (dns, value) => dns.copyWith(defaultNameserver: value),
