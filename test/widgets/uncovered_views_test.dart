@@ -139,7 +139,6 @@ void main() {
     tester,
   ) async {
     final container = containerFor(tester);
-
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
@@ -148,18 +147,14 @@ void main() {
     );
     await tester.pump();
     final l10n = currentAppLocalizations;
-
     await openProxiesMenu(tester);
     expect(inMenu(find.text(l10n.iconStyle)), findsOneWidget);
-
     await tester.tap(inMenu(find.text(l10n.style)));
     await tester.pumpAndSettle();
     await tester.tap(inMenu(find.text(ProxiesType.tab.label)));
     await tester.pumpAndSettle();
-
     expect(container.read(proxiesStyleSettingProvider).type, ProxiesType.tab);
     expect(find.byType(PopupMenu), findsNothing);
-
     expect(find.byTooltip(l10n.scrollToSelected), findsOneWidget);
     await openProxiesMenu(tester);
     expect(inMenu(find.text(l10n.iconStyle)), findsNothing);
@@ -175,7 +170,6 @@ void main() {
     tester,
   ) async {
     final container = containerFor(tester);
-
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
@@ -184,13 +178,11 @@ void main() {
     );
     await tester.pump();
     final l10n = currentAppLocalizations;
-
     await openProxiesMenu(tester);
     await tester.tap(inMenu(find.text(l10n.sort)));
     await tester.pumpAndSettle();
     await tester.tap(inMenu(find.text(l10n.delay)));
     await tester.pumpAndSettle();
-
     expect(
       container.read(proxiesStyleSettingProvider).sortType,
       ProxiesSortType.delay,
