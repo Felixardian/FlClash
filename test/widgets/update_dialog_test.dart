@@ -191,32 +191,26 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester);
-
     _serveRelease(_bodyWith(_payload));
     final shown = checkUpdate(container);
     await tester.pumpAndSettle();
-
     expect(find.textContaining('v0.8.96'), findsOneWidget);
     expect(find.textContaining('Re-import backups'), findsOneWidget);
     expect(find.textContaining('Override scripts'), findsOneWidget);
     expect(find.textContaining('Breaking changes'), findsOneWidget);
-
     await tapCancel(tester);
     await shown;
   });
 
   testWidgets('localizes the group titles but not the entries', (tester) async {
     final container = await pumpApp(tester, locale: const Locale('zh', 'CN'));
-
     _serveRelease(_bodyWith(_payload));
     final shown = checkUpdate(container);
     await tester.pumpAndSettle();
-
     // Entry copy comes from the release payload and is English only; the group
     // headings still follow the app locale.
     expect(find.textContaining('新功能'), findsOneWidget);
     expect(find.textContaining('Override scripts'), findsOneWidget);
-
     await tapCancel(tester);
     await shown;
   });
