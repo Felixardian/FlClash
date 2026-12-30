@@ -1151,7 +1151,7 @@ void main() {
       'easytier': ['easytier'],
       'cns': ['parse_cns'],
       'trusttunnel': ['trusttunnel', ...congestion, ...tls],
-      'masque': ['masque', ...congestion],
+      'masque': ['kind', 'connect_ip', 'cloudflare', 'ip_stack', ...congestion],
       'openvpn': ['openvpn'],
       'rematch': ['rematch'],
       'direct': <String>[],

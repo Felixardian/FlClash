@@ -121,7 +121,6 @@ class DistManifest {
     if (json case {
       'schema': 1,
       'core': {'file': final String coreFile, 'sha256': final String coreSha},
-      'tsnet': {'file': final String library},
       'inputs': {
         'files': final List<Object?> files,
         'directories': final List<Object?> directories,
@@ -129,7 +128,10 @@ class DistManifest {
     } when [...files, ...directories].every((name) => name is String)) {
       return DistManifest(
         core: (file: coreFile, sha256: coreSha),
-        library: library,
+        library: switch (json['tsnet']) {
+          {'file': final String file} => file,
+          _ => '',
+        },
         files: files.cast<String>(),
         directories: directories.cast<String>(),
       );

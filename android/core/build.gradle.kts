@@ -211,7 +211,7 @@ abstract class CargoBuild : DefaultTask() {
                 commandLine(cargoExecutable.get(), "build", "--release", "--locked", "--target", triple)
             }
             val manifest = JsonSlurper().parse(dist.resolve("dist.json")) as Map<*, *>
-            val published = listOf("core", "tsnet").map { dist.resolve((manifest[it] as Map<*, *>)["file"] as String) }
+            val published = listOf("core").map { dist.resolve((manifest[it] as Map<*, *>)["file"] as String) }
             built += abi to published + target.resolve("$triple/release/libcore_jni.so")
         }
         // Only this run's ABIs, and only their named files, so nothing from an earlier selection stays;

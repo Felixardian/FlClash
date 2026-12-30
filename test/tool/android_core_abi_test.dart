@@ -16,7 +16,7 @@ class _RustSource {
   final Map<String, String> _aliases;
 
   String alias(String name) {
-    final match = RegExp('pub type $name\\s*=\\s*([^;]+);').firstMatch(_text);
+    final match = RegExp('(?:pub )?type $name\\s*=\\s*([^;]+);').firstMatch(_text);
     expect(match, isNotNull, reason: 'type $name');
     return _shape(match!.group(1)!);
   }
