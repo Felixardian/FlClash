@@ -649,7 +649,7 @@ force or is being asked again. The mechanism has three parts.
   provider that updated, a rule set that loaded new content, a GeoIP or GeoSite update, and a mode switch. The groups
   move the version themselves, a health check's pick included, so nothing is polled. `proxy.select` answers `changed`,
   so the connection reset only runs when the pick moved. `route.watch` returns the current counters and, while the
-  host holds the watch, every later advance arrives as a `routeChanged` event; both carry `running`, whether the
+  host holds the watch, every later advance arrives as a `RouteStamp` event; both carry `running`, whether the
   listeners were up as of the last reset. It is read only as the epoch moves, so the host never pairs it with an
   epoch from before a start or a stop finished. Every probe answer carries the counters it started under. Outbound
   IP lookups are cancelled
@@ -1612,7 +1612,7 @@ profile too, each a file proxy provider under its label. A custom profile is nev
 A custom profile names groups, local proxies, provider profiles and rule sets by name, mihomo's own strings included
 (a DNS server's `#proxy`, a `rule-set:` policy key, the sniffer's lists). `lib/models/references.dart` reads and
 renames every such place, and renames, delete prompts, provider injection and the profile checks all go through it;
-`test/models/references_test.dart` fails when `config.go` reads a name somewhere it does not. A rename is detected
+`test/models/references_test.dart` fails when the Core reads a name somewhere it does not. A rename is detected
 where the row is written, so every path carries it. A local proxy may not share a name with any custom profile's
 group, as both live in mihomo's one namespace; where older data has both, the name means the group in that profile
 and a proxy rename leaves it alone. `Profiles` writes rows one at a time from the state as it then stands, so a rename

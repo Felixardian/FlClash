@@ -100,6 +100,9 @@ void main() {
   late final callbacks = {
     'Deliver': concord.alias('Deliver'),
     'Release': concord.alias('Release'),
+    'Protect': concord.alias('Protect'),
+    'ResolveUid': concord.alias('ResolveUid'),
+    'ResolvePackage': concord.alias('ResolvePackage'),
   };
   late final theirs = _RustSource(
     [host, ...ffi],

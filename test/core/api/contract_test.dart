@@ -14,18 +14,15 @@ import 'schema_core.dart';
 /// `proxy.groups`, rule sets load from their source, so none is compiled, and an exit node
 /// changes with the apply that carries it.
 const _notCalledByDart = {
-  'profile.inspect',
   'core.setPressure',
   'tun.start',
   'tun.stop',
   'dns.flushFakeIp',
   'dns.query',
-  'delay.run',
-  'provider.healthCheck',
   'proxy.states',
   'proxy.groups',
-  'ruleSet.compile',
-  'mesh.setExitNode',
+  'rule.match',
+  'network.closeIdle',
 };
 
 /// Listed by a Core older than its removal and by none after it.
