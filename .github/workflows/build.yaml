@@ -301,9 +301,11 @@ jobs:
     runs-on: ubuntu-latest
     env:
       CARGO_TERM_COLOR: always
-      # The release budget in bytes for the desktop Core; keep it equal to
-      # CORE_MAX_BYTES in concord/.github/workflows/ci.yaml.
-      CORE_MAX_BYTES: 50000000
+      # The release budget in bytes for the desktop Core. Upstream concord
+      # budgets 50000000 for its dist build; this fork's plain release build
+      # of the synced core (Rust Tailscale, CONNECT-IP, CNS, SUBNET) is
+      # 52357176, so the fork budget sits above that.
+      CORE_MAX_BYTES: 53000000
       CONCORD_REQUIRE_APP_TREE: '1'
     steps:
       - name: Checkout
