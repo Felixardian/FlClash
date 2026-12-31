@@ -67,6 +67,7 @@ void main() {
       'ssh': ['parse_ssh'],
       'mieru': ['parse_mieru'],
       'easytier': ['easytier'],
+      'cns': ['parse_cns'],
       'masque': ['kind', 'cloudflare', ...masqueStack, ...congestion],
       'openvpn': ['openvpn', 'ip_stack', 'remote_dns'],
       'rematch': ['rematch'],

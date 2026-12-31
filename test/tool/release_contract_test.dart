@@ -165,9 +165,13 @@ void main() {
       ]);
     });
 
+    // This fork's matrix builds Android only, so the installers a release
+    // lists and is held to are the APKs; the iOS and OHOS names the
+    // template still carries are not looked up for a release that never
+    // shipped them.
     for (final name in const [
-      'FlClash-0.9.5-ios-arm64.ipa',
-      'FlClash-0.9.5-ohos-arm64.hap',
+      'FlClash-0.9.5-android-armv7.apk',
+      'FlClash-0.9.5-android-amd64.apk',
     ]) {
       test('lists $name and stops when it is missing', () async {
         await _writeRelease(temp.path);
@@ -177,8 +181,11 @@ void main() {
         );
         File(p.join(temp.path, name)).deleteSync();
 
+        const missing = ', which is missing';
         expect(releaseContractFailures(Directory.current.path, temp.path), [
-          '$releaseNotesTemplate looks for $name, which is missing',
+          '$siteScript looks for $name$missing',
+          '$releaseNotesTemplate looks for $name$missing',
+          'in-app updater looks for $name$missing',
         ]);
       });
     }

@@ -11,7 +11,9 @@ import 'schema_core.dart';
 
 /// Methods of the schema this app never calls: the Kotlin service, the views of
 /// a dashboard on the external controller and `services/host` do, and the app
-/// follows `proxy.watch` rather than ask for `proxy.groups`.
+/// follows `proxy.watch` rather than ask for `proxy.groups`. The fork keeps
+/// `config.decrypt` and `convert.subscription` in the core for the host, with
+/// no Dart caller.
 const _notCalledByDart = {
   'ruleSet.inspect',
   'config.validate',
@@ -48,6 +50,8 @@ const _notCalledByDart = {
   'route.watch',
   'probe.outboundIp',
   'probe.services',
+  'config.decrypt',
+  'convert.subscription',
 };
 
 /// Listed by a Core older than its removal and by none after it.

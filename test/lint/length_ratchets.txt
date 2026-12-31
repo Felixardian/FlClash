@@ -37,7 +37,7 @@ file-lines test/plugins/code_forge/folding_test.dart 841
 file-lines test/plugins/code_forge/painting_test.dart 654
 file-lines test/providers/app_test.dart 605
 file-lines test/providers/backup_action_test.dart 771
-file-lines test/providers/custom_state_test.dart 1676
+file-lines test/providers/custom_state_test.dart 1673
 file-lines test/providers/database_test.dart 1111
 file-lines test/providers/proxies_action_test.dart 712
 file-lines test/providers/state_derived_test.dart 952

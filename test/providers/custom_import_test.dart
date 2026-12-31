@@ -814,10 +814,17 @@ proxy-groups:
         'URL-REGEX': '"^https://a.example/x{1,2}"',
         'USER-AGENT': '"Foo, Bar*"',
       };
+      // CELLULAR-RADIO is read by the core but not exposed by this fork's
+      // client (SUBNET is TYPE:WIFI/TYPE:CELLULAR only), so importing one
+      // is refused rather than taken as written.
+      expect(
+        () => _read('rules:\n  - CELLULAR-RADIO,LTE,REJECT\n'),
+        throwsA(_issue(CustomImportIssue.ruleType)),
+      );
       final lines = [
         for (final type in concordSupportedKeys(
           'rule-types',
-        ).difference({'MATCH', 'SUB-RULE'}))
+        ).difference({'MATCH', 'SUB-RULE', 'CELLULAR-RADIO'}))
           '$type,${contents[type] ?? '1'},REJECT',
         'MATCH,DIRECT',
       ];

@@ -51,9 +51,12 @@ void main() {
 
   group('RuleAction', () {
     test('knows the rule types the core reads and no others', () {
+      // The fork's client offers SUBNET as TYPE:WIFI/TYPE:CELLULAR only and
+      // never exposes the core's CELLULAR-RADIO, so it is the one core rule
+      // type with no action here.
       expect({
         for (final action in RuleAction.values) action.value,
-      }, concordSupportedKeys('rule-types'));
+      }, concordSupportedKeys('rule-types').difference({'CELLULAR-RADIO'}));
     });
 
     test('excludes actions that cannot be manually added', () {

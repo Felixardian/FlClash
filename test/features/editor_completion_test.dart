@@ -56,7 +56,11 @@ rule-providers:
 void main() {
   group('Clash YAML', () {
     test('completes every rule type the core reads, with its options', () {
-      for (final type in concordSupportedKeys('rule-types')) {
+      // CELLULAR-RADIO is core-only in this fork: the client completes
+      // SUBNET TYPE:WIFI/TYPE:CELLULAR and never that type.
+      for (final type in concordSupportedKeys(
+        'rule-types',
+      ).difference({'CELLULAR-RADIO'})) {
         expect(_labels(_complete('rules:\n  - $type|')), contains(type));
         if (const {'MATCH', 'AND', 'OR', 'NOT', 'SUB-RULE'}.contains(type)) {
           continue;

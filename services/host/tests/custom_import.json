@@ -74,6 +74,7 @@
    ],
    "fake-ip-filter-mode": "blacklist",
    "fake-ip-ttl": 1,
+   "fake-ip-disable-mapping": false,
    "nameserver-policy": {
     "+.example.org": "8.8.8.8#Two%20Auto, 8.8.4.4",
     "+.example.net": "9.9.9.9#Two%20Auto"

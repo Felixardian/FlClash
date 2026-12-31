@@ -4,7 +4,7 @@ use crate::label::trim;
 
 /// `RuleAction` in `lib/enum/enum.dart`, by the name the database stores. A
 /// rule's text spells it with dashes.
-pub(crate) const ACTIONS: [&str; 40] = [
+pub(crate) const ACTIONS: [&str; 41] = [
     "DOMAIN",
     "DOMAIN_SUFFIX",
     "DOMAIN_KEYWORD",
@@ -35,6 +35,7 @@ pub(crate) const ACTIONS: [&str; 40] = [
     "PROCESS_NAME_WILDCARD",
     "UID",
     "NETWORK",
+    "SUBNET",
     "DSCP",
     "URL_REGEX",
     "USER_AGENT",

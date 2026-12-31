@@ -31,7 +31,14 @@ String nightlyReleaseVersion(String base, DateTime commitDate, String commit) {
   return '$base-nightly.$day.${commit.substring(0, 7)}';
 }
 
-final _version = RegExp(r'^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$');
+/// The versions files are named by: a release, its `pre` or this fork's
+/// `subnet-rule` rebuilds, and a nightly. The host's updater reads the same
+/// forms back (`file_version` in services/host), so no other suffix names a
+/// file either side would look for.
+final _version = RegExp(
+  r'^\d+\.\d+\.\d+'
+  r'(?:-(?:pre|subnet-rule)\.\d+(?:\.\d+)?|-nightly\.\d{8}\.[0-9a-f]{7})?$',
+);
 
 String _checkedVersion(String version) {
   if (!_version.hasMatch(version)) {

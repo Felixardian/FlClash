@@ -696,11 +696,14 @@ extension RuleActionExt on RuleAction {
     RuleAction.DOMAIN_REGEX,
     RuleAction.PROCESS_NAME_REGEX,
     RuleAction.PROCESS_PATH_REGEX,
-    RuleAction.SUBNET,
   ].contains(this);
 
+  // The core lets a SUBNET payload be quoted to hold commas, as Surge does,
+  // and reads an unquoted one as a single field.
   bool get quotesPayload =>
-      this == RuleAction.URL_REGEX || this == RuleAction.USER_AGENT;
+      this == RuleAction.URL_REGEX ||
+      this == RuleAction.USER_AGENT ||
+      this == RuleAction.SUBNET;
 
   String getDesc(BuildContext context) {
     final appLocalizations = context.appLocalizations;

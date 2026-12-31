@@ -932,7 +932,9 @@ void main() {
       'empty_options': ['key', 'tfo'],
     });
     expect(proxy.definition, definition);
-    expect(proxy.emptyOptions, {ProxyField.tfo});
+    // `key` is the CNS credential field, so a stored empty option naming it
+    // is a known field and is kept alongside `tfo`.
+    expect(proxy.emptyOptions, {ProxyField.key, ProxyField.tfo});
     expect(proxy.fields, isEmpty);
     expect(proxy.withValue('name', 'New').definition['key'], 'k');
   });
@@ -1204,6 +1206,8 @@ void main() {
           ProxyField.plugin,
           ProxyField.obfsMode,
           ProxyField.obfs,
+          // masquePath is only offered in connect-ip mode.
+          ProxyField.masqueMode,
         ])
           for (final choice in all.choicesOf(selector))
             if (!unsupported.contains(choice))

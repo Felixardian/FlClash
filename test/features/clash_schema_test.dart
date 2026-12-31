@@ -54,7 +54,12 @@ void main() {
   }
 
   test('completes the rule types Concord applies and no others', () {
-    expect(ruleTypes.keys.toSet(), concordSupportedKeys('rule-types'));
+    // CELLULAR-RADIO is read by the core but deliberately not offered by
+    // this fork's client, which exposes SUBNET TYPE:WIFI/TYPE:CELLULAR only.
+    expect(
+      ruleTypes.keys.toSet(),
+      concordSupportedKeys('rule-types').difference({'CELLULAR-RADIO'}),
+    );
   });
 
   test('completes the proxy and group types Concord applies', () {
