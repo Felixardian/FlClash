@@ -13,16 +13,16 @@ PatchClashConfig _decode(Map<String, Object?> json) {
   );
 }
 
-String _coreText(String file, String pattern) => RegExp(
-  pattern,
-).firstMatch(File('concord/crates/$file').readAsStringSync())!.group(1)!;
+String _coreText(String file, String pattern) =>
+    RegExp(pattern)
+        .firstMatch(File('concord/crates/$file').readAsStringSync())!
+        .group(1)!;
 
 void main() {
   test('DnsOverrideKey names every key of the core DNS section', () {
     expect(DnsOverrideKey.values.map((key) => key.path).toSet(), {
       for (final key in concordKeys('dns'))
-        if (key != DnsOverrideKey.fallbackFilterSection)
-          key,
+        if (key != DnsOverrideKey.fallbackFilterSection) key,
       for (final key in concordKeys('dns.fallback-filter'))
         '${DnsOverrideKey.fallbackFilterSection}.$key',
     });

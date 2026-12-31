@@ -101,7 +101,11 @@ impl Source {
         Err(unknown("no release is in the feed"))
     }
 
-    async fn newest_listed(&self, net: &Net, stable_only: bool) -> Result<Option<Release>, ApiError> {
+    async fn newest_listed(
+        &self,
+        net: &Net,
+        stable_only: bool,
+    ) -> Result<Option<Release>, ApiError> {
         for page in 1..=PAGES {
             let api = &self.api;
             let url = format!("{api}/releases?per_page={PER_PAGE}&page={page}");

@@ -75,7 +75,6 @@ Map<String, ({Set<String> top, Set<String> nested})> _parserFunctions() {
   return functions;
 }
 
-
 class _TestClashProviders extends ClashProviders {
   final List<ClashProvider> initial;
 
@@ -1000,15 +999,14 @@ void main() {
     final overQuic = overH2.withField(ProxyField.quic, true);
 
     expect(
-      {
-        for (final field in overQuic.options) field.path.first,
-      }.intersection(const {
-        'alpn',
-        'certificate',
-        'client-fingerprint',
-        'private-key',
-        'reality-opts',
-      }),
+      {for (final field in overQuic.options) field.path.first}
+          .intersection(const {
+            'alpn',
+            'certificate',
+            'client-fingerprint',
+            'private-key',
+            'reality-opts',
+          }),
       isEmpty,
     );
     const quicOnly = [
