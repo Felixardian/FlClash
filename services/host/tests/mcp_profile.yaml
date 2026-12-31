@@ -29,6 +29,7 @@ proxies:
   - {name: anytls, type: anytls, server: a.example, port: 443, password: s3cr3t-31, private-key: s3cr3t-32, certificate: s3cr3t-33}
   - {name: socks5, type: socks5, server: a.example, port: 1080, username: s3cr3t-34, password: s3cr3t-35}
   - {name: http, type: http, server: a.example, port: 8080, username: s3cr3t-36, password: s3cr3t-37, headers: {Proxy-Authorization: s3cr3t-38}}
+  - {name: cns, type: cns, server: a.example, port: 443, key: s3cr3t-cns-key, password: s3cr3t-cns-password, headers: {Proxy-Authorization: s3cr3t-cns-header}}
   - name: wireguard
     type: wireguard
     server: a.example

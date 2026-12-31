@@ -296,7 +296,8 @@ fn compare_parts(a: &str, b: &str) -> Ordering {
 /// `tests/release_assets.json` holds the two to the same names.
 fn file_version(tag: &str) -> Option<String> {
     static VERSION: LazyLock<Regex> = LazyLock::new(|| {
-        Regex::new(r"^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$").expect("a pattern")
+        Regex::new(r"^[0-9]+\.[0-9]+\.[0-9]+(?:-(?:pre|subnet-rule)\.[0-9]+(?:\.[0-9]+)?)?$")
+            .expect("a pattern")
     });
     let version = tag.strip_prefix('v').unwrap_or(tag).replace('+', ".");
     VERSION.is_match(&version).then_some(version)

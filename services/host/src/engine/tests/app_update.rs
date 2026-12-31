@@ -58,7 +58,7 @@ fn file(name: &str) -> String {
 }
 
 const SUMS: &str = "releases/download/v1.2.3/FlClash-1.2.3-SHA256SUMS";
-const LATEST: &str = "releases/latest";
+const LATEST: &str = "releases?per_page=100&page=1";
 
 impl Site {
     /// With one release, whose file for `os` is `APP`.
@@ -83,10 +83,14 @@ impl Site {
             held,
         };
         let sum = hex(&Sha256::digest(APP));
-        site.has(
-            LATEST,
-            page(&[], br#"{"tag_name":"v1.2.3","body":"notes"}"#),
+        // Both channels read the release list in this fork, whose
+        // `-subnet-rule.N` releases are prereleases `releases/latest`
+        // never names.
+        let listed = format!(
+            r#"[{{"tag_name":"v1.2.3","body":"notes","draft":false,"assets":[{{"name":"FlClash-1.2.3-SHA256SUMS"}},{{"name":"{}"}}]}}]"#,
+            asset(os)
         );
+        site.has(LATEST, page(&[], listed.as_bytes()));
         site.has(
             SUMS,
             page(&[], format!("{sum}  {}\n", asset(os)).as_bytes()),
