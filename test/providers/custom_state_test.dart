@@ -1121,6 +1121,7 @@ void main() {
     };
     const tls = ['tls_fields', 'ech_opts', 'certificates'];
     const congestion = ['bbr_profile', 'congestion_controller'];
+    const remote = ['remote_dns', 'ip_stack'];
     const covers = ['tls_opts', 'reality_opts', 'shadow_tls_layer', 'jls_opts'];
     const v2ray = [
       ...tls,
@@ -1143,7 +1144,7 @@ void main() {
       'hysteria': ['parse_hysteria', ...tls],
       'hysteria2': ['parse_hysteria2', ...congestion, ...tls],
       'tuic': ['parse_tuic', ...congestion, ...tls],
-      'wireguard': ['parse_wireguard', 'remote_dns', 'ip_stack'],
+      'wireguard': ['parse_wireguard', ...remote],
       'shadowquic': ['parse_shadowquic', ...congestion],
       'gost-relay': ['gost_relay_opts', 'certificates'],
       'ssh': ['parse_ssh'],
@@ -1151,15 +1152,8 @@ void main() {
       'easytier': ['easytier'],
       'cns': ['parse_cns'],
       'trusttunnel': ['trusttunnel', ...congestion, ...tls],
-      'masque': [
-        'kind',
-        'connect_ip',
-        'cloudflare',
-        'ip_stack',
-        'remote_dns',
-        ...congestion,
-      ],
-      'openvpn': ['openvpn', 'remote_dns', 'ip_stack'],
+      'masque': ['kind', 'connect_ip', 'cloudflare', ...remote, ...congestion],
+      'openvpn': ['openvpn', ...remote],
       'rematch': ['rematch'],
       'direct': <String>[],
       'dns': <String>[],
@@ -1206,7 +1200,6 @@ void main() {
       reason: 'the editor lays these out in a section outside ProxyField',
     );
     const unsupported = {'mkcp', 'mekya', 'restls', 'kcptun'};
-
     expect(
       parsers.keys.toSet(),
       customProxyTypes.toSet().intersection(
