@@ -408,8 +408,6 @@ abstract interface class CoreApi {
     int? before,
     int? limit,
     int? since,
-    bool facets = false,
-    int? rateFrom,
   });
 
   Future<Object?> mitmExchange(int id);

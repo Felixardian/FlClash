@@ -576,8 +576,6 @@ final class RpcCoreApi implements CoreApi {
     int? before,
     int? limit,
     int? since,
-    bool facets = false,
-    int? rateFrom,
   }) => _call(
     'mitm.query',
     (r) => MitmQueryAnswer.fromJson(_object(r)),
@@ -586,8 +584,6 @@ final class RpcCoreApi implements CoreApi {
       'before': ?before,
       'limit': ?limit,
       'since': ?since,
-      if (facets) 'facets': true,
-      'rateFrom': ?rateFrom,
     },
   );
 

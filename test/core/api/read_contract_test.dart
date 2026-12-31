@@ -128,6 +128,8 @@ const _argumentTypes = {
 /// Closed sets and unions Dart keeps as the wire's own string or never reads:
 /// a value it does not know reaches the views as text, not as a decode.
 const _keptAsText = {
+  'DecryptionOutcome',
+  'MeshLoginBy',
   'RuleNeed',
   'FindProcessMode',
   'Network',
