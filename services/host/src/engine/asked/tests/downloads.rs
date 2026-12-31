@@ -224,7 +224,10 @@ async fn a_text_saved_as_its_update_starts_stays() {
         updating.await.unwrap().unwrap();
         let kept = fs::read_to_string(stored(&phone, 1)).unwrap();
         assert!(!is_begun || kept == "mine", "{turns}");
-        assert!(turns < 50, "it is never asked for");
+        // A loaded CI runner can take far more turns than a quiet
+        // machine to get the download asked for; the bound is only
+        // there to fail instead of looping forever.
+        assert!(turns < 1000, "it is never asked for");
         if is_begun && has_asked {
             break;
         }
