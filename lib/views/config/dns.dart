@@ -7,9 +7,10 @@ import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/pages/editor.dart';
 import 'package:fl_clash/providers/mitm.dart';
 import 'package:fl_clash/providers/state.dart';
+import 'package:fl_clash/views/config/dns_policy.dart';
+import 'package:fl_clash/views/config/dns_server_form.dart';
 import 'package:fl_clash/views/config/override.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -96,14 +97,7 @@ extension on DnsOverrideKey {
 
 // mihomo reports `hosts` in connection metadata but rejects it as an
 // enhanced-mode.
-const _enhancedModes = [DnsMode.normal, DnsMode.fakeIp, DnsMode.redirHost];
-
-String _enhancedModeValue(DnsMode mode) => switch (mode) {
-  DnsMode.normal => 'normal',
-  DnsMode.fakeIp => 'fake-ip',
-  DnsMode.redirHost => 'redir-host',
-  DnsMode.hosts => 'hosts',
-};
+const dnsModes = [DnsMode.normal, DnsMode.fakeIp, DnsMode.redirHost];
 
 typedef _DnsState = OverrideState<DnsOverrideKey, Dns>;
 
@@ -140,20 +134,6 @@ class DnsView extends OverrideView<DnsOverrideKey, Dns> {
           keys: DnsOverrideKey.normalProfileKeys,
         ),
       );
-
-  DnsView.profile(int profileId, {super.key})
-    : super(
-        spec: _ProfileDnsOverrideSpec(
-          ProfileOverrideTarget(
-            profileId,
-            get: _profileDns,
-            set: _setProfileDns,
-            issues: customProfileIssuesProvider(
-              profileId,
-            ).select((state) => state.dns),
-          ),
-        ),
-      );
 }
 
 class _DnsOverrideSpec extends OverrideSpec<DnsOverrideKey, Dns> {
@@ -178,6 +158,9 @@ class _DnsOverrideSpec extends OverrideSpec<DnsOverrideKey, Dns> {
   Dns get defaults => defaultDns;
 
   @override
+  Dns get start => const Dns(nameserver: [], defaultNameserver: []);
+
+  @override
   String sectionOf(DnsOverrideKey key, AppLocalizations l) => key.section(l);
 
   @override
@@ -195,14 +178,14 @@ class _DnsOverrideSpec extends OverrideSpec<DnsOverrideKey, Dns> {
     }
     final policy = keys.contains(DnsOverrideKey.nameserverPolicy)
         ? ref.watch(target.selectModel((dns) => dns.nameserverPolicy))
-        : const <String, String>{};
+        : const ServerPolicy();
     return [
       for (final key in keys)
         if (takeover.keys[_mitmKeys[key]] case final module?)
           '${key.label(l)}: ${l.mitmChangeReplacedBy(module)}',
       for (final MapEntry(key: domain, value: module)
           in takeover.nameserverPolicy.entries)
-        if (policy.containsKey(domain))
+        if (policy.servers.containsKey(domain))
           '$domain: ${l.mitmChangeReplacedBy(module)}',
     ];
   }
@@ -210,12 +193,61 @@ class _DnsOverrideSpec extends OverrideSpec<DnsOverrideKey, Dns> {
   @override
   ConfigLabel? description(DnsOverrideKey key) => key.description;
 
-  OverrideField<Dns> _toggle(
-    bool Function(Dns) get,
-    Dns Function(Dns, bool) set,
-  ) => ToggleOverrideField(get, set);
-
-  OverrideField<Dns> _fakeIpField(DnsOverrideKey key) => switch (key) {
+  @override
+  OverrideField<Dns> fieldOf(DnsOverrideKey key) => switch (key) {
+    DnsOverrideKey.enable => ToggleOverrideField(
+      (dns) => dns.enable,
+      (dns, value) => dns.copyWith(enable: value),
+    ),
+    DnsOverrideKey.listen => TextOverrideField(
+      (dns) => dns.listen,
+      (dns, value) => dns.copyWith(listen: value),
+      maxLength: TextInputLimits.dnsListen,
+      validator: validateListenAddress,
+    ),
+    DnsOverrideKey.listenRoutingMark => NumberOverrideField(
+      (dns) => dns.listenRoutingMark,
+      (dns, value) => dns.copyWith(listenRoutingMark: value),
+    ),
+    DnsOverrideKey.useHosts => ToggleOverrideField(
+      (dns) => dns.useHosts,
+      (dns, value) => dns.copyWith(useHosts: value),
+    ),
+    DnsOverrideKey.useSystemHosts => ToggleOverrideField(
+      (dns) => dns.useSystemHosts,
+      (dns, value) => dns.copyWith(useSystemHosts: value),
+    ),
+    DnsOverrideKey.ipv6 => ToggleOverrideField(
+      (dns) => dns.ipv6,
+      (dns, value) => dns.copyWith(ipv6: value),
+    ),
+    DnsOverrideKey.ipv6Timeout => NumberOverrideField(
+      (dns) => dns.ipv6Timeout,
+      (dns, value) => dns.copyWith(ipv6Timeout: value),
+    ),
+    DnsOverrideKey.respectRules => ToggleOverrideField(
+      (dns) => dns.respectRules,
+      (dns, value) => dns.copyWith(respectRules: value),
+    ),
+    DnsOverrideKey.preferH3 => ToggleOverrideField(
+      (dns) => dns.preferH3,
+      (dns, value) => dns.copyWith(preferH3: value),
+    ),
+    DnsOverrideKey.cacheAlgorithm => OptionsOverrideField(
+      DnsCacheAlgorithm.values,
+      (dns) => dns.cacheAlgorithm,
+      (dns, value) => dns.copyWith(cacheAlgorithm: value),
+    ),
+    DnsOverrideKey.cacheMaxSize => NumberOverrideField(
+      (dns) => dns.cacheMaxSize,
+      (dns, value) => dns.copyWith(cacheMaxSize: value),
+    ),
+    DnsOverrideKey.enhancedMode => OptionsOverrideField(
+      dnsModes,
+      (dns) => dns.enhancedMode,
+      (dns, value) => dns.copyWith(enhancedMode: value),
+      labelOf: (mode) => mode.value,
+    ),
     DnsOverrideKey.fakeIpRange => TextOverrideField(
       (dns) => dns.fakeIpRange,
       (dns, value) => dns.copyWith(fakeIpRange: value),
@@ -243,119 +275,53 @@ class _DnsOverrideSpec extends OverrideSpec<DnsOverrideKey, Dns> {
       (dns) => dns.fakeIpTtl,
       (dns, value) => dns.copyWith(fakeIpTtl: value),
     ),
-    DnsOverrideKey.fakeIpDisableMapping => _toggle(
+    DnsOverrideKey.fakeIpDisableMapping => ToggleOverrideField(
       (dns) => dns.fakeIpDisableMapping,
       (dns, value) => dns.copyWith(fakeIpDisableMapping: value),
     ),
-    _ => throw StateError('not a fake-IP key: $key'),
-  };
-
-  @override
-  OverrideField<Dns> fieldOf(DnsOverrideKey key) => switch (key) {
-    DnsOverrideKey.enable => _toggle(
-      (dns) => dns.enable,
-      (dns, value) => dns.copyWith(enable: value),
-    ),
-    DnsOverrideKey.listen => TextOverrideField(
-      (dns) => dns.listen,
-      (dns, value) => dns.copyWith(listen: value),
-      maxLength: TextInputLimits.dnsListen,
-      validator: validateListenAddress,
-    ),
-    DnsOverrideKey.listenRoutingMark => NumberOverrideField(
-      (dns) => dns.listenRoutingMark,
-      (dns, value) => dns.copyWith(listenRoutingMark: value),
-    ),
-    DnsOverrideKey.useHosts => _toggle(
-      (dns) => dns.useHosts,
-      (dns, value) => dns.copyWith(useHosts: value),
-    ),
-    DnsOverrideKey.useSystemHosts => _toggle(
-      (dns) => dns.useSystemHosts,
-      (dns, value) => dns.copyWith(useSystemHosts: value),
-    ),
-    DnsOverrideKey.ipv6 => _toggle(
-      (dns) => dns.ipv6,
-      (dns, value) => dns.copyWith(ipv6: value),
-    ),
-    DnsOverrideKey.ipv6Timeout => NumberOverrideField(
-      (dns) => dns.ipv6Timeout,
-      (dns, value) => dns.copyWith(ipv6Timeout: value),
-    ),
-    DnsOverrideKey.respectRules => _toggle(
-      (dns) => dns.respectRules,
-      (dns, value) => dns.copyWith(respectRules: value),
-    ),
-    DnsOverrideKey.preferH3 => _toggle(
-      (dns) => dns.preferH3,
-      (dns, value) => dns.copyWith(preferH3: value),
-    ),
-    DnsOverrideKey.cacheAlgorithm => OptionsOverrideField(
-      DnsCacheAlgorithm.values,
-      (dns) => dns.cacheAlgorithm,
-      (dns, value) => dns.copyWith(cacheAlgorithm: value),
-    ),
-    DnsOverrideKey.cacheMaxSize => NumberOverrideField(
-      (dns) => dns.cacheMaxSize,
-      (dns, value) => dns.copyWith(cacheMaxSize: value),
-    ),
-    DnsOverrideKey.enhancedMode => OptionsOverrideField(
-      _enhancedModes,
-      (dns) => dns.enhancedMode,
-      (dns, value) => dns.copyWith(enhancedMode: value),
-      labelOf: _enhancedModeValue,
-    ),
-    DnsOverrideKey.fakeIpRange ||
-    DnsOverrideKey.fakeIpRange6 ||
-    DnsOverrideKey.fakeIpFilter ||
-    DnsOverrideKey.fakeIpFilterMode ||
-    DnsOverrideKey.fakeIpTtl ||
-    DnsOverrideKey.fakeIpDisableMapping => _fakeIpField(key),
-    DnsOverrideKey.defaultNameserver => ListOverrideField(
+    DnsOverrideKey.defaultNameserver => _ServersField(
       (dns) => dns.defaultNameserver,
       (dns, value) => dns.copyWith(defaultNameserver: value),
-      itemMaxLength: TextInputLimits.dnsServer,
-      description: (l) => l.defaultNameserverDesc,
+      ipOnly: true,
+      description: (l) => '${l.defaultNameserverDesc}\n${l.dnsNoServersKept}',
     ),
-    DnsOverrideKey.nameserverPolicy => _PolicyField(
+    DnsOverrideKey.nameserverPolicy => DnsPolicyField(
       (dns) => dns.nameserverPolicy,
       (dns, value) => dns.copyWith(nameserverPolicy: value),
       description: (l) => l.nameserverPolicyDesc,
     ),
-    DnsOverrideKey.nameserver => ListOverrideField(
+    DnsOverrideKey.nameserver => _ServersField(
       (dns) => dns.nameserver,
       (dns, value) => dns.copyWith(nameserver: value),
-      itemMaxLength: TextInputLimits.dnsServer,
-      description: (l) => l.nameserverDesc,
+      byRules: true,
+      description: (l) => '${l.nameserverDesc}\n${l.dnsNoServersKept}',
     ),
-    DnsOverrideKey.fallback => ListOverrideField(
+    DnsOverrideKey.fallback => _ServersField(
       (dns) => dns.fallback,
       (dns, value) => dns.copyWith(fallback: value),
-      itemMaxLength: TextInputLimits.dnsServer,
+      byRules: true,
       description: (l) => l.fallbackDesc,
     ),
-    DnsOverrideKey.fallbackLazyQuery => _toggle(
+    DnsOverrideKey.fallbackLazyQuery => ToggleOverrideField(
       (dns) => dns.fallbackLazyQuery,
       (dns, value) => dns.copyWith(fallbackLazyQuery: value),
     ),
-    DnsOverrideKey.proxyServerNameserver => ListOverrideField(
+    DnsOverrideKey.proxyServerNameserver => _ServersField(
       (dns) => dns.proxyServerNameserver,
       (dns, value) => dns.copyWith(proxyServerNameserver: value),
-      itemMaxLength: TextInputLimits.dnsServer,
       description: (l) => l.proxyServerNameserverDesc,
     ),
-    DnsOverrideKey.proxyServerNameserverPolicy => _PolicyField(
+    DnsOverrideKey.proxyServerNameserverPolicy => DnsPolicyField(
       (dns) => dns.proxyServerNameserverPolicy,
       (dns, value) => dns.copyWith(proxyServerNameserverPolicy: value),
       description: (l) => l.proxyServerNameserverPolicyDesc,
     ),
-    DnsOverrideKey.directNameserver => ListOverrideField(
+    DnsOverrideKey.directNameserver => _ServersField(
       (dns) => dns.directNameserver,
       (dns, value) => dns.copyWith(directNameserver: value),
-      itemMaxLength: TextInputLimits.dnsServer,
       description: (l) => l.directNameserverDesc,
     ),
-    DnsOverrideKey.directNameserverFollowPolicy => _toggle(
+    DnsOverrideKey.directNameserverFollowPolicy => ToggleOverrideField(
       (dns) => dns.directNameserverFollowPolicy,
       (dns, value) => dns.copyWith(directNameserverFollowPolicy: value),
     ),
@@ -390,27 +356,19 @@ class _DnsOverrideSpec extends OverrideSpec<DnsOverrideKey, Dns> {
   };
 }
 
-class _ProfileDnsOverrideSpec extends _DnsOverrideSpec
-    with OverrideQuickEdit<DnsOverrideKey, Dns> {
-  const _ProfileDnsOverrideSpec(super.target);
+/// The servers a subscription's are replaced with.
+class _ServersField extends ValueOverrideField<Dns, List<String>> {
+  const _ServersField(
+    super.select,
+    super.update, {
+    this.byRules = false,
+    this.ipOnly = false,
+    required this.description,
+  });
 
-  @override
-  String overrideYaml(Dns model, Set<DnsOverrideKey> keys) =>
-      model.overrideYaml(keys);
-
-  @override
-  _DnsState applyOverrideYaml(Dns model, String content) {
-    final result = model.applyOverrideYaml(content);
-    return (model: result.dns, keys: result.keys);
-  }
-
-  @override
-  EditorSchema get schema => EditorSchema.dns;
-}
-
-class _PolicyField extends ValueOverrideField<Dns, Map<String, String>> {
-  const _PolicyField(super.select, super.update, {required this.description});
-
+  /// Whether they go by the rules once those are respected.
+  final bool byRules;
+  final bool ipOnly;
   final ConfigLabel description;
 
   @override
@@ -418,66 +376,63 @@ class _PolicyField extends ValueOverrideField<Dns, Map<String, String>> {
     OverrideModel<Dns> model, {
     required ConfigLabel title,
     required Widget leading,
-  }) {
-    return _PolicyItem(
-      model: model,
-      title: title,
-      description: description,
-      leading: leading,
-      select: select,
-      update: update,
-    );
-  }
+  }) => Consumer(
+    builder: (_, ref, _) {
+      final respects = ref.watch(
+        (model as OverrideTarget<DnsOverrideKey, Dns>).select(
+          (state) => state.keys.contains(DnsOverrideKey.respectRules)
+              ? state.model.respectRules
+              : null,
+        ),
+      );
+      return ConfigListEditItem(
+        leading: leading,
+        title: title,
+        selector: model.selectModel(select),
+        onChanged: model.modelWriter(update),
+        itemMaxLength: TextInputLimits.dnsServer,
+        description: description,
+        itemEditor: (context, items, item) => showDnsServerForm(
+          context,
+          scope: DnsServerScope(
+            followsRules: byRules ? respects : false,
+            ipOnly: ipOnly,
+          ),
+          server: item,
+          taken: items.toSet()..remove(item),
+        ),
+      );
+    },
+  );
 }
 
-class _PolicyItem extends ConsumerWidget {
-  const _PolicyItem({
-    required this.model,
-    required this.title,
-    required this.description,
-    required this.leading,
-    required this.select,
-    required this.update,
-  });
-
-  final OverrideModel<Dns> model;
-  final ConfigLabel title;
-  final ConfigLabel description;
-  final Widget leading;
-  final Map<String, String> Function(Dns dns) select;
-  final Dns Function(Dns dns, Map<String, String> value) update;
+class ProfileDnsSpec extends _DnsOverrideSpec
+    with OverrideQuickEdit<DnsOverrideKey, Dns> {
+  ProfileDnsSpec(int profileId, {super.keys})
+    : super(
+        ProfileOverrideTarget(
+          profileId,
+          get: _profileDns,
+          set: _setProfileDns,
+          issues: customProfileIssuesProvider(
+            profileId,
+          ).select((state) => state.dns),
+        ),
+      );
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final appLocalizations = context.appLocalizations;
-    final title = this.title(appLocalizations);
-    final policy = ref.watch(model.selectModel(select));
-    return ListItem.open(
-      leading: leading,
-      title: Text(title),
-      subtitle: Text(
-        policy.isEmpty
-            ? appLocalizations.none
-            : appLocalizations.itemsCount(policy.length),
-      ),
-      widget: MapEditView(
-        title: title,
-        description: description(appLocalizations),
-        entries: policy,
-        keyMaxLength: TextInputLimits.domain,
-        valueMaxLength: TextInputLimits.dnsServer,
-        titleBuilder: (item) => Text(item.key),
-        subtitleBuilder: (item) => Text(item.value),
-      ),
-      onChanged: (value) {
-        if (value is! Map) {
-          return;
-        }
-        final next = Map<String, String>.from(value);
-        if (!mapEquals(next, policy)) {
-          model.modelWriter(update)(ref, next);
-        }
-      },
-    );
+  String overrideYaml(Dns model, Set<DnsOverrideKey> keys) =>
+      model.overrideYaml(keys);
+
+  @override
+  OverrideState<DnsOverrideKey, Dns> applyOverrideYaml(
+    Dns model,
+    String content,
+  ) {
+    final result = model.applyOverrideYaml(content);
+    return (model: result.dns, keys: result.keys);
   }
+
+  @override
+  EditorSchema get schema => EditorSchema.dns;
 }

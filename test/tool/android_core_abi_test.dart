@@ -16,9 +16,7 @@ class _RustSource {
   final Map<String, String> _aliases;
 
   String alias(String name) {
-    final match = RegExp(
-      '(?:pub )?type $name\\s*=\\s*([^;]+);',
-    ).firstMatch(_text);
+    final match = RegExp('\\btype $name\\s*=\\s*([^;]+);').firstMatch(_text);
     expect(match, isNotNull, reason: 'type $name');
     return _shape(match!.group(1)!);
   }
@@ -102,13 +100,15 @@ void main() {
   late final callbacks = {
     'Deliver': concord.alias('Deliver'),
     'Release': concord.alias('Release'),
-    'Protect': concord.alias('Protect'),
-    'ResolveUid': concord.alias('ResolveUid'),
-    'ResolvePackage': concord.alias('ResolvePackage'),
   };
   late final theirs = _RustSource(
     [host, ...ffi],
-    aliases: {...callbacks, 'ConcordPlatformHost': 'PlatformHost'},
+    aliases: {
+      ...callbacks,
+      for (final name in const ['Protect', 'ResolveUid', 'ResolvePackage'])
+        name: concord.alias(name),
+      'ConcordPlatformHost': 'PlatformHost',
+    },
   );
   late final ours = _RustSource(
     [glue],

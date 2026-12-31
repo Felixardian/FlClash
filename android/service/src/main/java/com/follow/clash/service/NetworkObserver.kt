@@ -17,9 +17,20 @@ import com.follow.clash.core.SESSION_REOPEN_DELAY_MILLIS
 import java.net.Inet4Address
 import java.net.Inet6Address
 import java.net.InetAddress
+import java.net.NetworkInterface
 import java.util.concurrent.CopyOnWriteArraySet
 
-data class PhysicalNetwork(val network: Network, val addresses: Set<String>)
+enum class NetworkKind { WIFI, CELLULAR, ETHERNET, OTHER }
+
+private fun kindOf(hasTransport: (Int) -> Boolean): NetworkKind = when {
+    hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> NetworkKind.WIFI
+    hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> NetworkKind.CELLULAR
+    hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> NetworkKind.ETHERNET
+    else -> NetworkKind.OTHER
+}
+
+/** [kind] is null for one that is gone already, whose loss is yet to be told. */
+data class PhysicalNetwork(val network: Network, val kind: NetworkKind?, val addresses: Set<String>)
 
 data class AssignedAddress(val address: InetAddress, val prefix: Int, val temporary: Boolean)
 
@@ -58,7 +69,10 @@ object NetworkObserver {
     private var properties: LinkProperties? = null
     private var sentDns = listOf<String>()
     private var sentNetwork: Network? = null
+    private var sentInterface = ""
+    private var sentGateway = ""
     private var sentKind: String? = null
+    private var interfaceLooks = 0
     private var started = false
     private val listeners = CopyOnWriteArraySet<() -> Unit>()
 
@@ -82,6 +96,7 @@ object NetworkObserver {
                 if (selected != network) {
                     selected = network
                     properties = null
+                    interfaceLooks = 0
                     schedule()
                 }
             }
@@ -99,7 +114,9 @@ object NetworkObserver {
 
         override fun onCapabilitiesChanged(network: Network, capabilities: NetworkCapabilities) {
             // The kind SUBNET,TYPE: rules read can move without the network itself changing.
-            if (selected == network) schedule()
+            handler.post {
+                if (selected == network) schedule()
+            }
         }
 
         override fun onLinkPropertiesChanged(network: Network, linkProperties: LinkProperties) {
@@ -131,20 +148,6 @@ object NetworkObserver {
 
     private val update = Runnable(::publish)
 
-    // What SUBNET,TYPE: rules read: the kind of the network traffic leaves on.
-    private fun networkKind(network: Network): String? {
-        val capabilities = connectivity?.getNetworkCapabilities(network) ?: return null
-        return when {
-            capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> "wifi"
-            capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> "wired"
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-                capabilities.hasTransport(TRANSPORT_USB) -> "wired"
-
-            capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> "cellular"
-            else -> null
-        }
-    }
-
     private fun schedule(delay: Long = DNS_UPDATE_DELAY_MILLIS) {
         handler.removeCallbacks(update)
         handler.postDelayed(update, delay)
@@ -152,30 +155,70 @@ object NetworkObserver {
 
     private fun publish() {
         val network = selected
-        val link = properties ?: network?.let { connectivity?.getLinkProperties(it) }
-        val next = network?.let { PhysicalNetwork(it, link?.let(::dialableAddresses).orEmpty()) }
+        val link = properties?.takeIf { isListed(it.interfaceName) }
+            ?: network?.let { connectivity?.getLinkProperties(it) }
+            ?: properties
+        val capabilities = network?.let { connectivity?.getNetworkCapabilities(it) }
+        val next = network?.let {
+            val kind = capabilities?.let { has -> kindOf(has::hasTransport) }
+            PhysicalNetwork(it, kind, link?.let(::dialableAddresses).orEmpty())
+        }
+        // What SUBNET,TYPE: rules read, kept apart from the host's kind
+        // above: USB tethering counts as wired and wired outranks cellular.
+        val kind = capabilities?.let(::subnetKindOf)
         if (next != physical) {
             physical = next
             listeners.forEach { it() }
         }
 
+        val found = if (network == null) "" else link?.interfaceName?.takeIf(::isListed)
+        if (found == null && ++interfaceLooks < INTERFACE_LOOKS) {
+            schedule(INTERFACE_LOOK_DELAY_MILLIS)
+            return
+        }
+        interfaceLooks = 0
         val dns = link?.dnsServers.orEmpty().map { it.asSocketAddressText(DNS_PORT) }.distinct()
         val changed = network != null && sentNetwork != null && network != sentNetwork
-        val kind = network?.let { networkKind(it) }
-        if (dns != sentDns || changed || kind != sentKind) {
-            if (!Core.updateNetwork(dns.takeIf { it != sentDns }, changed, kind)) {
+        val name = found?.takeIf { it != sentInterface }
+        val gateway = (if (network == null) "" else link?.ipv4Gateway())?.takeIf { it != sentGateway }
+        if (dns != sentDns || changed || name != null || gateway != null || kind != sentKind) {
+            if (!Core.updateNetwork(dns.takeIf { it != sentDns }, changed, name, gateway, kind)) {
                 schedule(SESSION_REOPEN_DELAY_MILLIS)
                 return
             }
             sentDns = dns
             sentKind = kind
+            if (name != null) sentInterface = name
+            if (gateway != null) sentGateway = gateway
         }
         if (network != null) sentNetwork = network
     }
 }
 
+private fun subnetKindOf(capabilities: NetworkCapabilities): String? = when {
+    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> "wifi"
+    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> "wired"
+    Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+        capabilities.hasTransport(TRANSPORT_USB) -> "wired"
+
+    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> "cellular"
+    else -> null
+}
+
 private const val DNS_PORT = 53
 private const val DNS_UPDATE_DELAY_MILLIS = 200L
+
+// As sing-box-for-android waits for a link to have a name and be listed (`DefaultNetworkMonitor`).
+private const val INTERFACE_LOOKS = 10
+private const val INTERFACE_LOOK_DELAY_MILLIS = 100L
+
+private fun isListed(name: String?) =
+    name != null && runCatching { NetworkInterface.getByName(name) }.getOrNull() != null
+
+private fun LinkProperties.ipv4Gateway(): String = routes
+    .filter { it.isDefaultRoute }
+    .firstNotNullOfOrNull { route -> (route.gateway as? Inet4Address)?.takeUnless { it.isAnyLocalAddress } }
+    ?.hostAddress.orEmpty()
 
 private fun InetAddress.asSocketAddressText(port: Int): String = when (this) {
     is Inet6Address -> "[$hostAddress]:$port"
