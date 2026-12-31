@@ -2,6 +2,669 @@
   "schemaVersion": 2,
   "versions": [
     {
+      "version": "0.9.8",
+      "tag": "v0.9.8",
+      "date": "2027-01-01",
+      "prerelease": false,
+      "groups": [
+        {
+          "type": "breaking",
+          "entries": [
+            {
+              "id": "4e08660",
+              "scope": "mitm",
+              "text": "Module lines and modules whose requirement turns on a system version, device model or device name FlClash does not know no longer apply; the module page marks them."
+            }
+          ]
+        },
+        {
+          "type": "feat",
+          "entries": [
+            {
+              "id": "d90fa33",
+              "scope": "proxies",
+              "text": "Nodes the core cannot use stay in their groups, marked unavailable; tap the mark for the reason"
+            },
+            {
+              "id": "8c4598a",
+              "scope": "host",
+              "text": "A subscription proxy can be paired with a local exit proxy"
+            },
+            {
+              "id": "d414446",
+              "scope": "tailscale",
+              "text": "Sign in to Tailscale again with the stored auth key after signing out"
+            },
+            {
+              "id": "c6251a4",
+              "scope": "tailscale",
+              "text": "Removed the Tailscale switch for LAN access with an exit node, which had no effect"
+            },
+            {
+              "id": "1cc16f9",
+              "scope": "dns",
+              "text": "Resolve domains in China and the rest separately from one form"
+            },
+            {
+              "id": "712a92f",
+              "scope": "dns",
+              "text": "Set a custom profile's DNS on one page and edit its servers in a form, with each server's exit picked from a list"
+            },
+            {
+              "id": "ca9084e",
+              "scope": "lookup",
+              "text": "Look up which rule and node a domain or IP would use, and what it resolves to"
+            },
+            {
+              "id": "ab70866",
+              "scope": "mitm",
+              "text": "Preview the text of MITM modules added from a link"
+            },
+            {
+              "id": "a68dae0",
+              "scope": "profiles",
+              "text": "Add your own proxies and proxy providers to custom profiles"
+            },
+            {
+              "id": "3827c58",
+              "scope": "list",
+              "text": "List rows have larger icons, and their switches and checkboxes line up with the text"
+            },
+            {
+              "id": "c68387e",
+              "scope": "core",
+              "text": "Less battery use while the phone sleeps"
+            },
+            {
+              "id": "4e08660",
+              "scope": "mitm",
+              "text": "MITM modules can require a macOS or iOS version"
+            },
+            {
+              "id": "87f8198",
+              "scope": "android",
+              "text": "On Android, pause and resume by the network also without the app"
+            },
+            {
+              "id": "2e56ba5",
+              "scope": "on-demand",
+              "text": "Choose for each Wi-Fi, mobile or wired network whether FlClash runs or pauses"
+            },
+            {
+              "id": "3b625e4",
+              "scope": "profiles",
+              "text": "Import and edit profiles without a running core; a file that cannot be read now shows an error"
+            },
+            {
+              "id": "95ca355",
+              "scope": "host",
+              "text": "The Windows portable version shows when it copies existing data"
+            },
+            {
+              "id": "445d499",
+              "scope": "usage",
+              "text": "Traffic statistics show a sortable table on larger windows"
+            },
+            {
+              "id": "2675f46",
+              "scope": "dashboard",
+              "text": "The dashboard exit flag changes country in opening petals, and the address fades to the new one"
+            },
+            {
+              "id": "1d637f5",
+              "scope": "dashboard",
+              "text": "Desktop dashboard shows whether the core, system proxy and TUN are in effect, with a card for each"
+            },
+            {
+              "id": "68e1056",
+              "scope": "dashboard",
+              "text": "Dashboard cards explain what is missing and let you retry a failed read"
+            },
+            {
+              "id": "8baa0ce",
+              "scope": "dashboard",
+              "text": "The dashboard can show switches for Tailscale, HTTPS decryption, HTTP capture and traffic statistics"
+            },
+            {
+              "id": "34771c3",
+              "scope": "requests",
+              "text": "Capture switch and limit in the capture overview; View HTTP shows only while requests are recorded"
+            },
+            {
+              "id": "67cf271",
+              "scope": "dashboard",
+              "text": "Clearer profile card, with extension and providers in its details"
+            },
+            {
+              "id": "a97e98f",
+              "scope": "profiles",
+              "text": "Global rules can be switched per profile right on the extension page"
+            },
+            {
+              "id": "d6c6d04",
+              "scope": "dashboard",
+              "text": "Show the real exit IP while the VPN is off"
+            },
+            {
+              "id": "f4f4d62",
+              "scope": "host",
+              "text": "Rules now see rule set downloads as FlClash's own"
+            },
+            {
+              "id": "c99756a",
+              "scope": "backup",
+              "text": "Restoring a backup always replaces what is on this device; the Compatible option is gone"
+            },
+            {
+              "id": "b9c0be7",
+              "scope": "views",
+              "text": "WebDAV keeps every backup, listed on a page of its own; an interrupted upload keeps the last one"
+            },
+            {
+              "id": "a2815ab",
+              "scope": "core",
+              "text": "Servers with only outdated encryption are no longer supported"
+            },
+            {
+              "id": "4ad2066",
+              "scope": "vpn",
+              "text": "The Android quick tile no longer greys out while starting"
+            },
+            {
+              "id": "3673eae",
+              "scope": "host",
+              "text": "Keep url-test results when the app is opened after a tile start"
+            },
+            {
+              "id": "1eb799a",
+              "scope": "host",
+              "text": "App and site icons are kept on the device and load faster"
+            },
+            {
+              "id": "08e1da0",
+              "scope": "proxies",
+              "text": "Delay test in the proxies page menu on phones"
+            },
+            {
+              "id": "151ade9",
+              "scope": "ohos",
+              "text": "FlClash for HarmonyOS; the package has to be signed by yourself"
+            },
+            {
+              "id": "bff8ee9",
+              "scope": "ios",
+              "text": "FlClash for iPhone and iPad, with HTTPS decryption, modules and a Control Center switch; the package has to be signed by yourself"
+            },
+            {
+              "id": "fb03125",
+              "scope": "mcp",
+              "text": "Other devices reach MCP only with Allow LAN access on"
+            },
+            {
+              "id": "bd9a1d3",
+              "scope": "mcp",
+              "text": "AI assistants can read and control FlClash over MCP, with a page that shows how to connect one and how often it asked"
+            },
+            {
+              "id": "e7e925c",
+              "scope": "app",
+              "text": "Restart from a message when the background process has stopped"
+            },
+            {
+              "id": "c21cf90",
+              "scope": "app",
+              "text": "On desktop, close the window and only the proxy keeps running, with less memory in use"
+            },
+            {
+              "id": "2c4710c",
+              "scope": "concord",
+              "text": "Automatic groups test their nodes again as soon as the network changes"
+            },
+            {
+              "id": "820b067",
+              "scope": "concord",
+              "text": "More Tailscale devices connect directly, without a relay"
+            },
+            {
+              "id": "96c445b",
+              "scope": "concord",
+              "text": "Smart groups switch only when a node is clearly slower, and remember what they learned for each network"
+            },
+            {
+              "id": "bf44cb4",
+              "scope": "concord",
+              "text": "EasyTier nodes connect"
+            },
+            {
+              "id": "4397896",
+              "scope": "concord",
+              "text": "TrustTunnel nodes connect"
+            },
+            {
+              "id": "c578402",
+              "scope": "dns",
+              "text": "Carry fake-ip-disable-mapping like the core"
+            },
+            {
+              "id": "0406fdf",
+              "scope": "core",
+              "text": "Make the profile in the app and apply it whole, following the new core"
+            },
+            {
+              "id": "4fa145d",
+              "scope": "concord",
+              "text": "CNS nodes (type: cns) connect over TCP and UDP with key, password, flag and headers, and can chain through a dialer-proxy"
+            },
+            {
+              "id": "9d9a568",
+              "scope": "subnet",
+              "text": "nameserver-policy keys can test the current network, so Wi-Fi can resolve through different servers than cellular"
+            },
+            {
+              "id": "0392ae9",
+              "scope": "subnet",
+              "text": "SUBNET,TYPE:WIFI and SUBNET,TYPE:CELLULAR rules match the network Android reports, so Wi-Fi and cellular can take different proxies"
+            },
+            {
+              "id": "b886962",
+              "scope": "site",
+              "text": "Redesign the site around scroll scenes and the app's own themes"
+            },
+            {
+              "id": "3bd22c4",
+              "scope": "site",
+              "text": "Keep a phone's frames short, stop a flick at each scene and match the app's dashboard"
+            }
+          ]
+        },
+        {
+          "type": "fix",
+          "entries": [
+            {
+              "id": "fa061eb",
+              "scope": "resources",
+              "text": "Resources show a failed update in one line; tap it for the reason"
+            },
+            {
+              "id": "355e990",
+              "scope": "ui",
+              "text": "Page corners no longer flash black as another page opens"
+            },
+            {
+              "id": "c937dd4",
+              "scope": "host",
+              "text": "Read subnet-rule releases, adapt update/settings/mask tests"
+            },
+            {
+              "id": "fe432e4",
+              "scope": "ci",
+              "text": "Format host update check and adapted tests"
+            },
+            {
+              "id": "fa0f7ac",
+              "scope": "host",
+              "text": "A subscription saved just as all of them start to update is no longer overwritten by the download"
+            },
+            {
+              "id": "d2f69f8",
+              "scope": "ui",
+              "text": "Slanted swipes go back on phones instead of scrolling the list"
+            },
+            {
+              "id": "0a2d1d5",
+              "scope": "ui",
+              "text": "Lists on phones follow the finger sooner"
+            },
+            {
+              "id": "da08c40",
+              "scope": "window",
+              "text": "The window opens where it was left on macOS, maximized if it was, and cut to fit a smaller screen"
+            },
+            {
+              "id": "cab7e82",
+              "scope": "android",
+              "text": "Refresh the app list when an app changes while it loads"
+            },
+            {
+              "id": "0f0bc1b",
+              "scope": "profiles",
+              "text": "Renaming a profile no longer brings back one that was deleted meanwhile"
+            },
+            {
+              "id": "eb1c5c4",
+              "scope": "rules",
+              "text": "Custom profiles say which rule uses extended-matching instead of dropping it silently"
+            },
+            {
+              "id": "724981a",
+              "scope": "ui",
+              "text": "Scrolling from a slider no longer changes its value, and the navigation bar selects the tab a drag stops on"
+            },
+            {
+              "id": "0e9062c",
+              "scope": "ui",
+              "text": "Screen readers can tick checkboxes and open the rest of the edit menu"
+            },
+            {
+              "id": "f7881ff",
+              "scope": "mitm",
+              "text": "The warning about unverified hosts writes IPv6 addresses with a port correctly"
+            },
+            {
+              "id": "22f4fb0",
+              "scope": "resources",
+              "text": "Resources scrolled out of sight show their new size and time after an update"
+            },
+            {
+              "id": "edd64c4",
+              "scope": "dynamic_color",
+              "text": "Fix a wrong or random accent color on Windows and some Linux themes"
+            },
+            {
+              "id": "5519b13",
+              "scope": "android",
+              "text": "On Android, the VPN no longer comes back right after it is turned off, and one that could not be stopped is no longer shown as off"
+            },
+            {
+              "id": "08096ed",
+              "scope": "editor",
+              "text": "Regex search in the editor treats an emoji as one character, and line commands leave the next line alone"
+            },
+            {
+              "id": "547995d",
+              "scope": "editor",
+              "text": "On long lines the editor keeps its menu and the text being composed in sight"
+            },
+            {
+              "id": "a34cb88",
+              "scope": "host",
+              "text": "Keep a pinned node when clearing it fails"
+            },
+            {
+              "id": "423af7d",
+              "scope": "proxies",
+              "text": "Quick edit no longer turns off certificate checks or drops fields of a renamed node"
+            },
+            {
+              "id": "9dea81a",
+              "scope": "proxies",
+              "text": "The path button also shows for chains that come with a profile"
+            },
+            {
+              "id": "03d3e1c",
+              "scope": "ui",
+              "text": "Fix dark lines between list rows at fractional display scales"
+            },
+            {
+              "id": "550083c",
+              "scope": "dns",
+              "text": "A DNS query that timed out now always says so"
+            },
+            {
+              "id": "834fa3d",
+              "scope": "dns",
+              "text": "Reordering the domains of a DNS policy is saved and applied"
+            },
+            {
+              "id": "562b6c3",
+              "scope": "mitm",
+              "text": "The User-Agent menu of a module link opens from its value"
+            },
+            {
+              "id": "654d7df",
+              "scope": "mitm",
+              "text": "The certificate status no longer stays unknown or shifts the Tools page"
+            },
+            {
+              "id": "672d676",
+              "scope": "app",
+              "text": "A full disk or an interrupted upgrade no longer duplicates profiles or offers to clear the data"
+            },
+            {
+              "id": "06f5ca6",
+              "scope": "profiles",
+              "text": "Nodes and groups can no longer take a built-in name such as REJECT-IMG"
+            },
+            {
+              "id": "5e4e845",
+              "scope": "host",
+              "text": "HTTPS decryption modules keep their exit when its proxy group is renamed"
+            },
+            {
+              "id": "24b3eec",
+              "scope": "dns",
+              "text": "DNS servers keep following a proxy that is renamed or whose name has spaces, other scripts or an escaped &"
+            },
+            {
+              "id": "c49eee1",
+              "scope": "host",
+              "text": "Updating an HTTPS decryption module by hand also updates its scripts"
+            },
+            {
+              "id": "60cc80d",
+              "scope": "host",
+              "text": "Clearing the DNS nameservers is no longer ignored"
+            },
+            {
+              "id": "5330da1",
+              "scope": "host",
+              "text": "The copied proxy command works in PowerShell"
+            },
+            {
+              "id": "ad38e08",
+              "scope": "host",
+              "text": "Failures while the app is not open are told in your language"
+            },
+            {
+              "id": "60055e6",
+              "scope": "android",
+              "text": "Android system backups leave out the HTTPS decryption certificate and the Tailscale node; sign in to Tailscale again on a new phone"
+            },
+            {
+              "id": "d79fe1c",
+              "scope": "host",
+              "text": "TUN turns on again after the core restarted without the helper"
+            },
+            {
+              "id": "c787b5b",
+              "scope": "ui",
+              "text": "Reopening the app returns to where you had scrolled"
+            },
+            {
+              "id": "9ecc980",
+              "scope": "host",
+              "text": "An update that downloads nothing no longer replaces a rule set or a script"
+            },
+            {
+              "id": "dc908a0",
+              "scope": "host",
+              "text": "A system proxy left on by a crash or a shutdown is turned off when the app starts (desktop)"
+            },
+            {
+              "id": "1a61f67",
+              "scope": "proxy",
+              "text": "Windows: an address range such as 100.64.0.0/10 in the bypass domains works and no longer keeps the system proxy from being set"
+            },
+            {
+              "id": "c909399",
+              "scope": "hotkey",
+              "text": "Global shortcuts take volume keys and show the names of European and Japanese keys"
+            },
+            {
+              "id": "5b675eb",
+              "scope": "host",
+              "text": "Fix a click in an open tray menu doing another item after the menu changed"
+            },
+            {
+              "id": "7eb493c",
+              "scope": "host",
+              "text": "A login item you removed in the system stays removed, and auto launch is hidden on macOS 12"
+            },
+            {
+              "id": "09fc975",
+              "scope": "host",
+              "text": "Sites open again when fake-ip uses a private address range"
+            },
+            {
+              "id": "c43f4fc",
+              "scope": "profiles",
+              "text": "Ask for local network access before importing local links on Android 17"
+            },
+            {
+              "id": "fb02ae2",
+              "scope": "dashboard",
+              "text": "Full-size, aligned header buttons on dashboard cards and sections"
+            },
+            {
+              "id": "ff3e9e2",
+              "scope": "profiles",
+              "text": "Prompt before leaving unsaved profile settings"
+            },
+            {
+              "id": "ac46b75",
+              "scope": "concord",
+              "text": "Domain rules match names in upper or lower case"
+            },
+            {
+              "id": "e2d153e",
+              "scope": "concord",
+              "text": "Uploads over gRPC, XHTTP, Mieru and sing-mux are no longer cut when the app closes right after sending"
+            },
+            {
+              "id": "4093e2f",
+              "scope": "concord",
+              "text": "A provider's node no longer takes the place of a node or group with the same name"
+            },
+            {
+              "id": "b7634ae",
+              "scope": "concord",
+              "text": "A provider or GEO file that failed to download offline is fetched once the network is back"
+            },
+            {
+              "id": "024849e",
+              "scope": "concord",
+              "text": "gRPC and SSH nodes reconnect once their old connection went silent"
+            },
+            {
+              "id": "cb17334",
+              "scope": "concord",
+              "text": "On Linux, traffic no longer goes around the TUN after systemd-networkd restarts"
+            },
+            {
+              "id": "6b8f83f",
+              "scope": "concord",
+              "text": "On macOS, process rules match UDP over IPv6 and programs replaced while running"
+            },
+            {
+              "id": "6123006",
+              "scope": "concord",
+              "text": "WireGuard, OpenVPN and MASQUE nodes carry UDP packets larger than the tunnel's MTU"
+            },
+            {
+              "id": "f3395d8",
+              "scope": "concord",
+              "text": "HTTPS decryption no longer skips a connection because its server was briefly out of reach"
+            },
+            {
+              "id": "8fba798",
+              "scope": "concord",
+              "text": "With HTTPS decryption on, a page whose content cannot be decoded opens as it came instead of failing"
+            },
+            {
+              "id": "c8f501e",
+              "scope": "concord",
+              "text": "Profiles with node, listener or TUN values that mihomo rejects no longer load, and the error names the value"
+            },
+            {
+              "id": "551a837",
+              "scope": "concord",
+              "text": "A group whose node cannot be used refuses connections instead of sending them another way"
+            },
+            {
+              "id": "7a192dc",
+              "scope": "concord",
+              "text": "Connections and DNS queries no longer hang on the old network after a network change"
+            },
+            {
+              "id": "9308ba1",
+              "scope": "concord",
+              "text": "On phones, a Tailscale subnet route no longer takes over the local network"
+            },
+            {
+              "id": "61d30c1",
+              "scope": "macos",
+              "text": "Drop removed tsnet dylib from Copy Core"
+            },
+            {
+              "id": "177909b",
+              "scope": "core",
+              "text": "Restore concord submodule pointer to merged head, fit length ratchet"
+            },
+            {
+              "id": "1db2937",
+              "scope": "core",
+              "text": "Follow concord capture-filter removal in mitm.query and contract tests"
+            },
+            {
+              "id": "92fb07b",
+              "scope": "build",
+              "text": "Package the core without a tsnet library"
+            },
+            {
+              "id": "46a8de8",
+              "scope": "core",
+              "text": "Follow the concord API the sync brought in"
+            },
+            {
+              "id": "111695c",
+              "scope": "update",
+              "text": "Check this fork for updates instead of upstream, so a subnet-rule build is not offered the official release"
+            },
+            {
+              "id": "f87e6bf",
+              "scope": "dns",
+              "text": "Split the fake-IP override fields out"
+            },
+            {
+              "id": "1788990",
+              "scope": "core",
+              "text": "Adapt the form and DNS keys to the new core"
+            },
+            {
+              "id": "55a57d6",
+              "scope": "core",
+              "text": "Point concord at the clippy fix and clear analyze"
+            }
+          ]
+        },
+        {
+          "type": "perf",
+          "entries": [
+            {
+              "id": "3234c1f",
+              "scope": "android",
+              "text": "The notification updates the network speed every 3 seconds, to save power"
+            },
+            {
+              "id": "53494e5",
+              "scope": "host",
+              "text": "The app wakes the computer less while its window is closed"
+            },
+            {
+              "id": "2ff560b",
+              "scope": "concord",
+              "text": "Applying a profile takes less memory, and unchanged rule sets are not read again"
+            },
+            {
+              "id": "da7aaf0",
+              "scope": "concord",
+              "text": "On Windows, finding a connection's app stays fast with thousands of connections open"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.9.7",
       "tag": "v0.9.7",
       "date": "2026-12-21",
@@ -165,36 +828,6 @@
               "id": "f277735",
               "scope": "concord",
               "text": "Report every wrongly typed key when a profile is read"
-            },
-            {
-              "id": "0392ae9",
-              "scope": "subnet",
-              "text": "SUBNET,TYPE:WIFI and SUBNET,TYPE:CELLULAR rules match the network Android reports, so Wi-Fi and cellular can take different proxies"
-            },
-            {
-              "id": "9d9a568",
-              "scope": "subnet",
-              "text": "nameserver-policy keys can test the current network, so Wi-Fi can resolve through different servers than cellular"
-            },
-            {
-              "id": "4fa145d",
-              "scope": "concord",
-              "text": "CNS nodes (type: cns) connect over TCP and UDP with key, password, flag and headers, and can chain through a dialer-proxy"
-            },
-            {
-              "id": "b886962",
-              "scope": "site",
-              "text": "Redesign the site around scroll scenes and the app's own themes"
-            },
-            {
-              "id": "0406fdf",
-              "scope": "core",
-              "text": "Make the profile in the app and apply it whole, following the new core"
-            },
-            {
-              "id": "c578402",
-              "scope": "dns",
-              "text": "Carry fake-ip-disable-mapping like the core"
             }
           ]
         },
@@ -467,26 +1100,6 @@
               "id": "f1192cd",
               "scope": "core",
               "text": "Startup failures show their reason on every platform"
-            },
-            {
-              "id": "55a57d6",
-              "scope": "core",
-              "text": "Point concord at the clippy fix and clear analyze"
-            },
-            {
-              "id": "1788990",
-              "scope": "core",
-              "text": "Adapt the form and DNS keys to the new core"
-            },
-            {
-              "id": "f87e6bf",
-              "scope": "dns",
-              "text": "Split the fake-IP override fields out"
-            },
-            {
-              "id": "111695c",
-              "scope": "update",
-              "text": "Check this fork for updates instead of upstream, so a subnet-rule build is not offered the official release"
             }
           ]
         },
@@ -502,11 +1115,6 @@
               "id": "aa3ad92",
               "scope": "probes",
               "text": "Switching an unrelated proxy group no longer rechecks the outbound IP"
-            },
-            {
-              "id": "3bd22c4",
-              "scope": "site",
-              "text": "Keep a phone's frames short, stop a flick at each scene and match the app's dashboard"
             }
           ]
         }
