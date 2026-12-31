@@ -1243,15 +1243,9 @@ void main() {
         }
       }
     }
-    expect(ProxyField.values.toSet().difference(checked), {
-      ProxyField.mkcpSeed,
-      ProxyField.mkcpHeader,
-      ProxyField.mekyaUrl,
-      ProxyField.pluginVersionHint,
-      ProxyField.pluginRestlsScript,
-      ProxyField.pluginKey,
-      ProxyField.pluginCrypt,
-    });
+    // Upstream dropped the mkcp/mekya/restls plugin fields from
+    // ProxyField, so every remaining field is offered by some type.
+    expect(ProxyField.values.toSet().difference(checked), isEmpty);
   });
 
   test('the form always shows every key a type requires', () {
