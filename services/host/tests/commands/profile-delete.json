@@ -85,6 +85,7 @@
       ],
       "fake-ip-filter-mode": "blacklist",
       "fake-ip-ttl": 1,
+      "fake-ip-disable-mapping": false,
       "nameserver-policy": {
        "rule-set:ads": "1.1.1.1#HK",
        "Rule-Set:lan,ads:x,ads": "8.8.8.8",

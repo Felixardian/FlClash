@@ -1106,6 +1106,7 @@ void main() {
     const tls = ['tls_fields', 'ech_opts', 'certificates'];
     const congestion = ['bbr_profile', 'congestion_controller'];
     const remote = ['remote_dns', 'ip_stack'];
+    const masqueStack = [...remote, 'certificates', ...congestion];
     const covers = ['tls_opts', 'reality_opts', 'shadow_tls_layer', 'jls_opts'];
     const v2ray = [
       ...tls,
@@ -1136,7 +1137,7 @@ void main() {
       'easytier': ['easytier'],
       'cns': ['parse_cns'],
       'trusttunnel': ['trusttunnel', ...congestion, ...tls],
-      'masque': ['kind', 'connect_ip', 'cloudflare', ...remote, ...congestion],
+      'masque': ['kind', 'connect_ip', 'cloudflare', ...masqueStack],
       'openvpn': ['openvpn', ...remote],
       'rematch': ['rematch'],
       'direct': <String>[],
