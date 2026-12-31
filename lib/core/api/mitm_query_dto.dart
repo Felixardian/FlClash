@@ -43,10 +43,7 @@ class MitmFilter {
 
   const MitmFilter({this.hosts = const [], this.text});
 
-  JsonMap toJson() => {
-    if (hosts.isNotEmpty) 'hosts': hosts,
-    'text': ?text,
-  };
+  JsonMap toJson() => {if (hosts.isNotEmpty) 'hosts': hosts, 'text': ?text};
 }
 
 @immutable
