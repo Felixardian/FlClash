@@ -954,16 +954,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get lookupHint => 'Dominio, IP o URL';
 
   @override
-  String lookupText(Object text) {
-    return 'Consultar «$text»';
-  }
-
-  @override
   String get lookupIdle => 'Consulta un dominio o una IP';
 
   @override
   String get lookupIdleTip =>
       'Mira qué regla coincide, por qué proxy pasa y qué direcciones se obtienen';
+
+  @override
+  String get lookupNoRecent => 'Ninguna solicitud reciente coincide';
+
+  @override
+  String get lookupNoRecentTip => 'Puedes consultarlo igualmente';
 
   @override
   String get lookupPaste => 'Pegar y consultar';
@@ -3264,11 +3265,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String geoUpdated(Object name) {
-    return '$name actualizado';
-  }
-
-  @override
   String secondsCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -3932,8 +3928,14 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String failedCount(Object count) {
-    return '$count elementos fallaron. Toca para ver';
+  String failedCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementos fallaron. Toca para ver',
+      one: '1 elemento falló. Toca para ver',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -6022,14 +6024,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Falta el archivo. Se descarga automáticamente cuando hace falta';
 
   @override
-  String downloadFailedReason(Object reason) {
-    return 'Error al descargar: $reason';
-  }
-
-  @override
-  String updateFailedReason(Object reason) {
-    return 'Error al actualizar: $reason';
-  }
+  String get updateFailedTap => 'Error al actualizar. Toca para ver';
 
   @override
   String get addProxyProvider => 'Añadir proveedor de proxies';

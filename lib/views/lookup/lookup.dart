@@ -18,6 +18,7 @@ import 'lookup_run.dart';
 
 const _recentHosts = 20;
 const _pendingDelay = Duration(milliseconds: 200);
+const _repeatHold = Duration(milliseconds: 600);
 
 class LookupView extends ConsumerStatefulWidget {
   const LookupView({super.key});
@@ -32,6 +33,7 @@ class _LookupViewState extends ConsumerState<LookupView> {
   final _focus = FocusNode();
   late List<TrackerInfo> _recent;
   Timer? _pending;
+  Timer? _repeating;
 
   /// What the list goes by, which follows [_text] only as it is typed in.
   String _typed = '';
@@ -40,6 +42,16 @@ class _LookupViewState extends ConsumerState<LookupView> {
 
   /// The last run with something to show, up until the next one has.
   LookupRun? _shown;
+
+  LookupRun? get _answered => _shown?.text == _typed ? _shown : null;
+
+  List<TrackerInfo> get _matching {
+    final query = _typed.toLowerCase();
+    return [
+      for (final info in _recent)
+        if (info.metadata.host.toLowerCase().contains(query)) info,
+    ];
+  }
 
   @override
   void initState() {
@@ -51,6 +63,7 @@ class _LookupViewState extends ConsumerState<LookupView> {
   @override
   void dispose() {
     _pending?.cancel();
+    _repeating?.cancel();
     _scroll.dispose();
     _text.dispose();
     _focus.dispose();
@@ -72,15 +85,36 @@ class _LookupViewState extends ConsumerState<LookupView> {
         .toList();
   }
 
-  void _handleTyped(String text) => setState(() {
-    _typed = text.trim();
-    _invalid = false;
-    if (_typed.isEmpty) {
-      _run = null;
-      _shown = null;
-      _recent = _takeRecent();
+  void _handleTyped(String text) {
+    final typed = text.trim();
+    if (typed != _typed) {
+      _scrollToTop();
     }
-  });
+    setState(() {
+      _typed = typed;
+      _invalid = false;
+      _endRepeat();
+      if (_typed.isEmpty) {
+        _run = null;
+        _shown = null;
+        _recent = _takeRecent();
+      }
+    });
+    if (text.isEmpty) {
+      _focus.requestFocus();
+    }
+  }
+
+  void _scrollToTop() {
+    if (_scroll.hasClients) {
+      _scroll.jumpTo(0);
+    }
+  }
+
+  void _endRepeat() {
+    _repeating?.cancel();
+    _repeating = null;
+  }
 
   void _submit() {
     final text = _text.text.trim();
@@ -98,6 +132,12 @@ class _LookupViewState extends ConsumerState<LookupView> {
         _shown = null;
       });
       return;
+    }
+    if (_answered?.text == text) {
+      setState(() {
+        _endRepeat();
+        _repeating = Timer(_repeatHold, () => setState(_endRepeat));
+      });
     }
     final run = _run = LookupRun(text, target);
     _pending = Timer(_pendingDelay, () => _answer(run, () => run.slow = true));
@@ -117,9 +157,7 @@ class _LookupViewState extends ConsumerState<LookupView> {
         _shown = run;
         _invalid = false;
         _typed = _text.text.trim();
-        if (_scroll.hasClients) {
-          _scroll.jumpTo(0);
-        }
+        _scrollToTop();
       }
     });
   }
@@ -164,6 +202,7 @@ class _LookupViewState extends ConsumerState<LookupView> {
               enableIMEPersonalizedLearning: false,
               onChanged: _handleTyped,
               onSubmitted: _submit,
+              action: _buildSubmitButton(context),
             ),
           ),
         ),
@@ -187,7 +226,10 @@ class _LookupViewState extends ConsumerState<LookupView> {
         description: appLocalizations.lookupInvalidTip,
       );
     }
-    if (_typed.isEmpty && _shown == null && _recent.isEmpty) {
+    if (_answered != null) {
+      return null;
+    }
+    if (_recent.isEmpty) {
       return NullStatus(
         illustration: Illustration.search,
         label: appLocalizations.lookupIdle,
@@ -200,54 +242,79 @@ class _LookupViewState extends ConsumerState<LookupView> {
             : null,
       );
     }
+    if (_matching.isEmpty) {
+      return NullStatus(
+        illustration: Illustration.search,
+        label: appLocalizations.lookupNoRecent,
+        description: appLocalizations.lookupNoRecentTip,
+      );
+    }
     return null;
   }
 
-  Widget _buildRecent(BuildContext context) {
-    final query = _typed.toLowerCase();
-    return generateSection(
-      title: context.appLocalizations.recentRequests,
-      items: [
-        for (final info in _recent)
-          if (info.metadata.host.toLowerCase().contains(query))
-            DecorationListItem(
-              key: ValueKey(info.metadata.host),
-              leading: TrackerAppWell(
-                trackerInfo: info,
-                size: 28,
-                showsState: false,
-              ),
-              title: Text(
-                info.metadata.host,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-              onPressed: () => _lookUp(info.metadata.host),
-            ),
-      ],
-    );
-  }
-
-  Widget _buildSubmitRow(BuildContext context) => generateSection(
+  Widget _buildRecent(BuildContext context) => generateSection(
+    title: context.appLocalizations.recentRequests,
     items: [
-      DecorationListItem(
-        leading: const SizedBox.square(
-          dimension: 28,
-          child: Center(child: GlyphIcon(AppGlyphs.search)),
+      for (final info in _matching)
+        DecorationListItem(
+          key: ValueKey(info.metadata.host),
+          leading: TrackerAppWell(
+            trackerInfo: info,
+            size: 28,
+            showsState: false,
+          ),
+          title: Text(
+            info.metadata.host,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          onPressed: () => _lookUp(info.metadata.host),
         ),
-        title: Text(
-          context.appLocalizations.lookupText(_typed),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-        onPressed: _submit,
-      ),
     ],
   );
 
+  Widget _buildSubmitButton(BuildContext context) {
+    final colorScheme = context.colorScheme;
+    final canLookUp = ref.watch(coreHasConfigProvider);
+    return SizedBox.square(
+      dimension: TonalButtonSize.bar.button,
+      child: Center(
+        child: ValueListenableBuilder(
+          valueListenable: _text,
+          builder: (context, value, _) => IconButton(
+            tooltip: context.appLocalizations.lookup,
+            onPressed: canLookUp && value.text.trim().isNotEmpty
+                ? _submit
+                : null,
+            style: ButtonStyle.from(
+              foregroundColor: colorScheme.onPrimary,
+              disabledForegroundColor: colorScheme.onSurface.opacity38,
+              backgroundColor: colorScheme.primary,
+              disabledBackgroundColor: colorScheme.onSurface.opacity12,
+              fixedSize: Size.square(TonalButtonSize.compact.button),
+              minimumSize: Size.square(TonalButtonSize.compact.button),
+              padding: EdgeInsets.zero,
+              iconSize: TonalButtonSize.compact.icon,
+              tapTargetSize: TapTargetSize.padded,
+              ringStandsOff: true,
+            ),
+            icon: _repeating == null
+                ? const GlyphIcon(AppGlyphs.arrowForward, fill: 1)
+                : RepaintBoundary(
+                    child: ActivityIndicator(
+                      size: TonalButtonSize.compact.icon,
+                      color: colorScheme.onPrimary,
+                    ),
+                  ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final shown = _shown;
+    final answered = _answered;
     return Scaffold(
       title: context.appLocalizations.lookup,
       header: _buildField(context),
@@ -259,12 +326,10 @@ class _LookupViewState extends ConsumerState<LookupView> {
               SectionsView(
                 controller: _scroll,
                 children: [
-                  if (_typed.isNotEmpty && _typed != shown?.text)
-                    _buildSubmitRow(context),
-                  if (shown == null)
+                  if (answered == null)
                     _buildRecent(context)
                   else
-                    ...lookupSections(context, shown),
+                    ...lookupSections(context, answered),
                 ],
               ),
         ),

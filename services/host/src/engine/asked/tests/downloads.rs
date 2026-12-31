@@ -1,10 +1,13 @@
 use std::fs;
+use std::pin::pin;
 use std::sync::{Arc, Condvar, Mutex};
+use std::time::Duration;
 
 use concord_common::sync::lock;
 use futures_util::poll;
 use serde_json::{json, Value as Json};
-use tokio::task::{yield_now, JoinHandle};
+use tokio::task::JoinHandle;
+use tokio::time::{pause, resume, sleep};
 
 use super::super::{call, Answer, Asker, IS_LATE, IS_OFF};
 use super::{phone_of, reason, trusted};
@@ -18,7 +21,6 @@ use crate::schema::PROFILES;
 use crate::settings::edits::Edits;
 use crate::tests::fetch::profile;
 use crate::tests::net::{page, serve};
-use crate::updates::downloads::Mark;
 use crate::updates::Item;
 
 const SERVED: &str = "proxies: []\n";
@@ -100,6 +102,13 @@ fn begin(
 ) -> JoinHandle<Answer<Json>> {
     let engine = engine.clone();
     tokio::spawn(async move { call(&engine, asker, name, given).await })
+}
+
+/// Until no task has anything left to do: a paused clock goes on only then.
+async fn settled() {
+    pause();
+    sleep(Duration::from_millis(1)).await;
+    resume();
 }
 
 fn names(of: &Json) -> Vec<&str> {
@@ -199,14 +208,13 @@ async fn a_text_saved_as_its_update_starts_stays() {
         fs::create_dir_all(phone.home.path().join("temp")).unwrap();
         fs::write(phone.home.path().join("temp/mine"), "mine").unwrap();
         let engine = phone.engine();
-        let state = &engine.sources.state;
+        let (state, net) = (&engine.sources.state, &engine.sources.net);
         let mut held = Hold::on(state);
         let updating = begin(engine, ASSISTANT, "profiles.refresh", json!({}));
-        let mut is_begun = false;
+        let (mut is_begun, mut is_asking) = (false, false);
         for turn in 1..=turns {
-            for _ in 0..100 {
-                yield_now().await;
-            }
+            settled().await;
+            is_asking = poll!(pin!(net.ended())).is_pending();
             let begun = state.run(|state| Ok(state.downloads.is_any_for(Item::Profile(1))));
             if turn == turns {
                 drop(state.change(|state| {
@@ -219,7 +227,6 @@ async fn a_text_saved_as_its_update_starts_stays() {
             is_begun = begun.await.unwrap();
         }
         drop(held);
-        let has_asked = !web.asked().is_empty();
         web.open();
         updating.await.unwrap().unwrap();
         let kept = fs::read_to_string(stored(&phone, 1)).unwrap();
@@ -228,23 +235,11 @@ async fn a_text_saved_as_its_update_starts_stays() {
         // machine to get the download asked for; the bound is only
         // there to fail instead of looping forever.
         assert!(turns < 1000, "it is never asked for");
-        if is_begun && has_asked {
+        if is_begun && is_asking {
+            assert_eq!(web.asked(), ["S1"]);
             break;
         }
     }
-}
-
-#[tokio::test]
-async fn a_batch_given_up_while_it_is_registered_leaves_nothing_under_way() {
-    let phone = phone_of(&json!({})).await;
-    let state = &phone.engine().sources.state;
-    let items = vec![Item::Profile(1), Item::Profile(2)];
-    {
-        let mut starting = Box::pin(Mark::start_all(state, items));
-        let _ = poll!(&mut starting);
-    }
-    let left = state.run(|state| Ok(state.downloads.keys()));
-    assert!(left.await.unwrap().is_empty());
 }
 
 #[tokio::test]

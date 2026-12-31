@@ -18,14 +18,13 @@ use super::plain::of_download;
 use super::rules::update_core_set;
 use super::{internal, Answer, Asker};
 use crate::engine::control::Engine;
-use crate::engine::fetching::conflicts;
 use crate::fetch::AT_ONCE;
 #[cfg(any(test, extension))]
 use crate::run::status::now;
 #[cfg(any(test, extension))]
 use crate::updates::downloads::next;
 use crate::updates::downloads::Mark;
-use crate::updates::Item;
+use crate::updates::{conflicts, Item};
 use crate::worker::closed;
 
 /// Counted from when all were accepted, and well within what the extension waits.
@@ -164,7 +163,8 @@ async fn batch(
         Updated::Item(item) => Some(*item),
         Updated::Provider { .. } => None,
     });
-    let marks = Mark::start_all(&engine.sources.state, items.collect()).await?;
+    let items = items.collect();
+    let marks = Mark::start_all(&engine.sources.state, move |_| Ok(items)).await?;
     let marks = marks
         .into_iter()
         .map(|mark| (Updated::Item(mark.download.0), mark));

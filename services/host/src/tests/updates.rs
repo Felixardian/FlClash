@@ -1,6 +1,7 @@
 use std::collections::BTreeSet;
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::pin::pin;
 use std::sync::mpsc::channel;
 use std::sync::{Arc, Mutex, Once};
 use std::thread;
@@ -28,8 +29,10 @@ use crate::schema::{self, CLASH_PROVIDERS, ICON_SETS, MITM_MODULES, PROFILES};
 use crate::settings::Settings;
 use crate::state::State;
 use crate::updates::downloads::Mark;
-use crate::updates::{seconds, After, Due, Item, New, Now, Updates};
+use crate::updates::{seconds, After, Due, Item, New, Now, Router, Updates};
 use crate::worker::Worker;
+
+mod saved;
 
 const PLAIN: &str = "plain";
 const ICON: &str = "icon";
@@ -378,8 +381,12 @@ impl Now for Site {
         self.core.lock().unwrap().clone()
     }
 
-    fn router(&self) -> Option<FakeCore> {
-        self.core()
+    fn router(&self) -> Option<Router<FakeCore>> {
+        let core = self.core()?;
+        Some(Router {
+            core,
+            is_followed: false,
+        })
     }
 
     fn is_tunnel_up(&self) -> bool {
@@ -518,8 +525,12 @@ fn restoring(app: &App) {
 }
 
 fn updating(app: &App) -> Json {
+    topic(app, "updating")
+}
+
+fn topic(app: &App, name: &str) -> Json {
     let shown: Json = serde_json::from_slice(&app.topics.watch().0).unwrap();
-    shown["topics"]["updating"].clone()
+    shown["topics"][name].clone()
 }
 
 #[tokio::test]
@@ -1050,12 +1061,19 @@ async fn what_is_saved_while_an_update_of_all_waits_is_kept() {
 /// After each turn of the state that the update takes until it asks for something.
 #[tokio::test]
 async fn what_is_saved_as_an_update_of_all_starts_is_kept() {
-    for (item, id, method) in [
-        (Item::Profile(3), 3, "profiles.update"),
-        (Item::Script(2), 2, "scripts.update"),
+    for (item, id, method, body) in [
+        (Item::Profile(3), 3, "profiles.update", "config3"),
+        (Item::Script(2), 2, "scripts.update", "script2"),
     ] {
+        let (table, _) = method.split_once('.').unwrap();
+        let mut only = everything()[table].take();
+        only.as_array_mut().unwrap().retain(|row| row["id"] == id);
+        let rows = json!({table: only});
         for turns in 1.. {
-            let (app, site, asked) = seeded(|_, _| ());
+            let app = Arc::new(App::new(&rows));
+            let (core, asked) = serving(|_| ());
+            let site = Site::of(&app, Some(core));
+            let net = site.net.clone();
             fs::create_dir_all(app.home.path().join("temp")).unwrap();
             fs::write(app.home.path().join("temp/mine"), "mine").unwrap();
             let updates = Updates::new(site);
@@ -1064,10 +1082,11 @@ async fn what_is_saved_as_an_update_of_all_starts_is_kept() {
                 Item::Profile(_) => updates.update_profiles(&report).boxed(),
                 _ => updates.update_all(&report).boxed(),
             };
-            let mut is_begun = false;
+            let (mut is_begun, mut is_asking) = (false, false);
             for turn in 1..=turns {
                 let held = Hold::on(&app.state);
                 assert!(poll!(&mut updating).is_pending());
+                is_asking = poll!(pin!(net.ended())).is_pending();
                 let begun = app
                     .state
                     .run(move |state| Ok(state.downloads.is_any_for(item)));
@@ -1078,7 +1097,6 @@ async fn what_is_saved_as_an_update_of_all_starts_is_kept() {
                 is_begun = begun.await.unwrap();
                 app.rows(&PROFILES).await;
             }
-            let has_asked = !asked.lock().unwrap().is_empty();
             updating.await.unwrap();
             let kept = held(&app, item);
             assert!(
@@ -1086,7 +1104,8 @@ async fn what_is_saved_as_an_update_of_all_starts_is_kept() {
                 "{item:?} {turns}"
             );
             assert!(turns < 50, "{item:?} is never asked for");
-            if is_begun && has_asked {
+            if is_begun && is_asking {
+                assert!(asked.lock().unwrap().contains(&body.to_owned()));
                 break;
             }
         }
@@ -1726,6 +1745,46 @@ async fn an_icon_set_keeps_what_changed_during_its_download() {
     assert!(is_superseded(&ended));
     let restored = ("Icons".into(), url("icons1"), vec![]);
     assert_eq!(icon_sets(&app).await, [restored]);
+}
+
+#[tokio::test]
+async fn a_failure_is_told_until_the_next_download_or_the_deletion() {
+    let rule_sets = ("rule_sets.update", "rule_sets.delete");
+    let icon_sets = ("icon_sets.update", "icon_sets.delete");
+    for (item, key, (update, delete), body) in [
+        (Item::RuleSet(1), "rule_provider_1", rule_sets, "rules1"),
+        (Item::IconSet(1), "icon_set_1", icon_sets, "icons1"),
+    ] {
+        let edit = |app: &App, body| {
+            command(app, update, json!({"id": 1, "set": {"url": url(body)}}));
+        };
+        let failed = |app: &App| {
+            let failures = topic(app, "update_failures");
+            let failures = failures.as_array().unwrap().iter();
+            Json::from_iter(failures.map(|failure| failure["item"].clone()))
+        };
+        let delete = move |app: &App| command(app, delete, json!({"id": 1}));
+
+        let (app, site, _) = seeded(|_, _| ());
+        let updates = Updates::new(site);
+        edit(&app, "refused");
+        updates.update(item).await.unwrap_err();
+        assert_eq!(failed(&app), json!([key]));
+        edit(&app, body);
+        updates.update(item).await.unwrap();
+        assert_eq!(failed(&app), json!([]), "{key} landed");
+        edit(&app, "refused");
+        updates.update(item).await.unwrap_err();
+        delete(&app);
+        app.rows(&PROFILES).await;
+        assert_eq!(failed(&app), json!([]), "{key} deleted");
+
+        let (app, site, _) = seeded(move |app, _| delete(app));
+        edit(&app, "refused");
+        Updates::new(site).update(item).await.unwrap_err();
+        app.rows(&PROFILES).await;
+        assert_eq!(failed(&app), json!([]), "{key} deleted meanwhile");
+    }
 }
 
 #[tokio::test]

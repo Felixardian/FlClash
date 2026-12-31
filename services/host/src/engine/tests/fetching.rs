@@ -164,12 +164,29 @@ async fn those_that_failed_are_named() {
     let app = running(&rows()).await;
     let updating = ApiError::conflict("updating", "it is under way");
     let failed = ApiError::internal("no");
-    app.core.next("geo.update", Answer::Error(updating.clone()));
-    app.core.next("geo.update", Answer::Error(failed.clone()));
-    let failures = app.answer("resources.update_all", json!({})).await.unwrap();
+    for (kind, error) in [("MMDB", &updating), ("ASN", &failed)] {
+        let answer = Answer::Error(error.clone());
+        app.core
+            .next_of("geo.update", json!({"type": kind}), answer);
+    }
+    let mut failures = pin!(app.answer("resources.update_all", json!({})));
+    while app.core.count("geo.update") < 3 {
+        assert!(poll!(&mut failures).is_pending());
+        sleep(Duration::from_millis(5)).await;
+    }
+    for (name, phase, error) in [("MMDB", "unchanged", ""), ("GEOSITE", "failed", "late")] {
+        let ended = json!({
+            "type": "resourceUpdate", "kind": "geo", "name": name, "phase": phase, "error": error,
+        });
+        app.core.event("events.watch", ended);
+    }
     let data = serde_json::to_value(ErrorData::Internal).unwrap();
-    let failure = json!({"item": "geo_resource_ASN", "message": "no", "data": data});
-    assert_eq!(failures, json!([failure]));
+    let failure = |item, message| json!({"item": item, "message": message, "data": data});
+    let expected = [
+        failure("geo_resource_ASN", "no"),
+        failure("geo_resource_GEOSITE", "late"),
+    ];
+    assert_eq!(failures.await.unwrap(), json!(expected));
 
     app.core.next("geo.update", Answer::Error(updating));
     let geo = json!({"kind": "geo", "id": "MMDB"});

@@ -289,9 +289,10 @@
   "connectionRuleIndex": "#{number}",
   "lookup": "Lookup",
   "lookupHint": "Domain, IP or URL",
-  "lookupText": "Look up “{text}”",
   "lookupIdle": "Look up a domain or IP",
   "lookupIdleTip": "See the rule it matches, the proxy it goes through and the addresses it resolves to",
+  "lookupNoRecent": "No matching recent requests",
+  "lookupNoRecentTip": "You can still look it up",
   "lookupPaste": "Paste and look up",
   "lookupInvalid": "Cannot look this up",
   "lookupInvalidTip": "Enter a domain, IP or URL",
@@ -1025,7 +1026,6 @@
   "minutes": "minutes",
   "geoResources": "Geo",
   "geoSkipped": "{name} is already up to date",
-  "geoUpdated": "{name} updated",
   "secondsCount": "{count, plural, =1{1 second} other{{count} seconds}}",
   "proxiesCount": "{count, plural, =1{1 proxy} other{{label} proxies}}",
   "@proxiesCount": {
@@ -1261,7 +1261,7 @@
       "message": {}
     }
   },
-  "failedCount": "{count} items failed. Tap to view",
+  "failedCount": "{count, plural, one{1 item failed. Tap to view} other{{count} items failed. Tap to view}}",
   "importConfigInvalid": "This file is not a config that can be imported",
   "importConfigReplaceTip": "Importing replaces the proxy groups, rules and settings this profile has now",
   "networkName": "Network name",
@@ -1912,8 +1912,7 @@
   "forceRestartDrops": "{count, plural, =1{1 connection will drop} other{{count} connections will drop}}",
   "asnNotDownloaded": "Not downloaded. Downloaded by itself once a rule uses ASN",
   "geoFileMissing": "File missing. Downloaded by itself once it is needed",
-  "downloadFailedReason": "Download failed: {reason}",
-  "updateFailedReason": "Update failed: {reason}",
+  "updateFailedTap": "Update failed. Tap to view",
   "addProxyProvider": "Add proxy provider",
   "editProxyProvider": "Edit proxy provider",
   "selectProfile": "Choose a profile",

@@ -896,15 +896,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lookupHint => '域名、IP 或网址';
 
   @override
-  String lookupText(Object text) {
-    return '查询“$text”';
-  }
-
-  @override
   String get lookupIdle => '查询域名或 IP';
 
   @override
   String get lookupIdleTip => '查看它命中的规则、经过的节点和解析出的地址';
+
+  @override
+  String get lookupNoRecent => '最近请求中没有匹配项';
+
+  @override
+  String get lookupNoRecentTip => '仍可直接查询';
 
   @override
   String get lookupPaste => '粘贴并查询';
@@ -3029,11 +3030,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String geoUpdated(Object name) {
-    return '$name 已更新';
-  }
-
-  @override
   String secondsCount(num count) {
     return '$count 秒';
   }
@@ -3654,7 +3650,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String failedCount(Object count) {
+  String failedCount(num count) {
     return '$count 项失败，点击查看';
   }
 
@@ -5581,14 +5577,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get geoFileMissing => '文件缺失，用到时会自动下载';
 
   @override
-  String downloadFailedReason(Object reason) {
-    return '下载失败：$reason';
-  }
-
-  @override
-  String updateFailedReason(Object reason) {
-    return '更新失败：$reason';
-  }
+  String get updateFailedTap => '更新失败，点击查看';
 
   @override
   String get addProxyProvider => '添加代理集';

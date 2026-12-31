@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 class LookupRun {
   LookupRun(this.text, this.target);
 
+  /// What was typed for it.
   final String text;
   final LookupTarget target;
 

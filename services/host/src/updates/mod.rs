@@ -5,15 +5,16 @@ pub(crate) mod downloads;
 mod due;
 
 use std::future::Future;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 use std::time::SystemTime;
 
+use concord_common::sync::lock;
 use concord_config::mitm::module::ModuleDef;
 use concord_proto::{ApiError, ErrorData};
 use futures_util::stream::{self, StreamExt};
 use serde::Deserialize;
 use serde_json::{json, Map, Value as Json};
-use tokio::sync::Mutex as Turn;
+use tokio::sync::{oneshot, Mutex as Turn};
 
 use crate::fetch::{is_no_rules, Change, Fetch, AT_ONCE};
 use crate::files::text_of_module;
@@ -43,6 +44,17 @@ pub(crate) type Still = Arc<dyn Fn(&State, &str) -> Answer<()> + Send + Sync>;
 pub(crate) const GEO_FILES: [&str; 3] = ["MMDB", "ASN", "GEOSITE"];
 
 /// Asked again at each step, for a download outlasts what it began with.
+pub(crate) struct Router<C> {
+    pub core: C,
+    /// Whether the host hears its events.
+    pub is_followed: bool,
+}
+
+enum Fetched {
+    Landed,
+    LeftToCore(oneshot::Receiver<ApiError>),
+}
+
 pub(crate) trait Now: Send + Sync {
     type Core: Core + Send;
 
@@ -58,7 +70,7 @@ pub(crate) trait Now: Send + Sync {
     fn core(&self) -> Option<Self::Core>;
 
     /// The Core that routes this device's traffic, if one does.
-    fn router(&self) -> Option<Self::Core>;
+    fn router(&self) -> Option<Router<Self::Core>>;
 
     fn is_tunnel_up(&self) -> bool;
 }
@@ -86,7 +98,7 @@ impl<N: Now> Now for Arc<N> {
         (**self).core()
     }
 
-    fn router(&self) -> Option<N::Core> {
+    fn router(&self) -> Option<Router<N::Core>> {
         (**self).router()
     }
 
@@ -170,6 +182,10 @@ pub(crate) fn no_core() -> ApiError {
     ApiError::unavailable("core", "no Core is connected")
 }
 
+pub(crate) fn conflicts(error: &ApiError, with: &str) -> bool {
+    matches!(&error.data, ErrorData::Conflict { state: Some(state) } if state == with)
+}
+
 fn superseded() -> ApiError {
     ApiError::conflict("superseded", "what changed meanwhile won")
 }
@@ -201,25 +217,34 @@ impl<N: Now> Updates<N> {
     }
 
     pub async fn update(&self, item: Item) -> Answer<After> {
-        self.update_held(self.begin(item).await?).await
+        self.update_held(self.begin(item).await?, false).await
     }
 
     async fn begin(&self, item: Item) -> Answer<Mark<'_>> {
         Mark::start(self.now.state(), item).await
     }
 
-    async fn update_held(&self, mark: Mark<'_>) -> Answer<After> {
+    async fn update_held(&self, mark: Mark<'_>, is_retry: bool) -> Answer<After> {
         let item = mark.download.0;
-        self.update_file(mark).await?;
+        self.fetch_own(mark, is_retry).await?;
         self.after_file(item).await
     }
 
     pub async fn update_file(&self, mark: Mark<'_>) -> Answer<()> {
-        let updated = self.fetch(&mark, Source::Own).await;
-        if updated.as_ref().is_err_and(is_unreached) {
-            mark.wait().await?;
+        self.fetch_own(mark, false).await.map(drop)
+    }
+
+    async fn fetch_own(&self, mark: Mark<'_>, is_retry: bool) -> Answer<Fetched> {
+        let fetched = self.fetch(&mark, Source::Own).await;
+        match &fetched {
+            Ok(Fetched::LeftToCore(_)) => mark.leave_to_core(),
+            Err(error) if !conflicts(error, "superseded") => {
+                let waits = !is_retry && is_unreached(error);
+                mark.fail(error.clone(), waits).await?;
+            }
+            _ => {}
         }
-        updated
+        fetched
     }
 
     pub async fn after_file(&self, item: Item) -> Answer<After> {
@@ -264,50 +289,62 @@ impl<N: Now> Updates<N> {
 
     /// Everything but the subscriptions, which have an update of their own.
     pub async fn update_all(&self, report: &impl Report) -> Answer<()> {
-        let items = self.read(|state| {
+        let pick = |state: &mut State| {
             let mut items = due::items(&state.database.conn, Due::All)?;
             items.retain(|item| !matches!(item, Item::Profile(_)));
-            Ok(items)
-        });
-        let geo = GEO_FILES.into_iter().map(Item::Geo);
-        let items = geo.chain(items.await?).collect();
-        self.update_each(items, report).await
+            let geo = GEO_FILES.into_iter().map(Item::Geo);
+            Ok(geo.chain(items).collect())
+        };
+        self.update_each(pick, report).await
     }
 
     pub async fn update_profiles(&self, report: &impl Report) -> Answer<()> {
         let Ok(_turn) = self.updating_profiles.try_lock() else {
             return Ok(());
         };
-        let profiles = self.read(|state| {
+        let pick = |state: &mut State| {
             let sql = "SELECT id FROM profiles WHERE type = 'url'";
-            ids(&state.database.conn, sql)
-        });
-        let profiles = profiles.await?.into_iter().map(Item::Profile).collect();
-        let mark = |under_way| {
-            self.now.state().change(move |state| {
-                state.downloads.all_profiles = under_way;
-                Ok(())
-            })
+            let profiles = ids(&state.database.conn, sql)?;
+            state.downloads.all_profiles = true;
+            Ok(profiles.into_iter().map(Item::Profile).collect())
         };
-        mark(true).await?;
-        let updated = self.update_each(profiles, report).await;
-        mark(false).await?;
+        let updated = self.update_each(pick, report).await;
+        let ended = self.now.state().change(|state| {
+            state.downloads.all_profiles = false;
+            Ok(())
+        });
+        ended.await?;
         updated
     }
 
     /// Begun at once, so that a save ends the one it replaces also while that waits for its turn.
-    async fn update_each(&self, items: Vec<Item>, report: &impl Report) -> Answer<()> {
-        let marks = Mark::start_all(self.now.state(), items).await?;
+    async fn update_each(
+        &self,
+        pick: impl FnOnce(&mut State) -> Result<Vec<Item>> + Send + 'static,
+        report: &impl Report,
+    ) -> Answer<()> {
+        let marks = Mark::start_all(self.now.state(), pick).await?;
+        let all_left = Mutex::new(vec![]);
+        let left = &all_left;
         let updates = marks.into_iter().map(|mark| async move {
             let download = mark.download;
             let is_left = self.read(move |state| Ok(state.downloads.has(download)));
-            if !matches!(is_left.await, Ok(false)) {
-                report(download.0, self.update_held(mark).await);
+            if matches!(is_left.await, Ok(false)) {
+                return;
+            }
+            let item = download.0;
+            match self.fetch_own(mark, false).await {
+                Ok(Fetched::LeftToCore(ended)) => lock(left).push((item, ended)),
+                Ok(Fetched::Landed) => report(item, self.after_file(item).await),
+                Err(error) => report(item, Err(error)),
             }
         });
         stream::iter(updates)
             .for_each_concurrent(AT_ONCE, |update| update)
             .await;
+        for (item, ended) in all_left.into_inner().unwrap_or_default() {
+            report(item, ended.await.map_or(Ok(After::Nothing), Err));
+        }
         Ok(())
     }
 
@@ -321,7 +358,7 @@ impl<N: Now> Updates<N> {
                 due::is_due(&state.database.conn, &home, &settings, item, now)
             };
             if let Some(mark) = Mark::start_if(self.now.state(), item, is_due).await? {
-                report(item, self.update_held(mark).await);
+                report(item, self.update_held(mark, false).await);
             }
         }
         Ok(())
@@ -332,7 +369,7 @@ impl<N: Now> Updates<N> {
         let waiting = self.read(|state| Ok(state.downloads.waiting())).await;
         for download in waiting.unwrap_or_default() {
             if let Ok(Some(mark)) = Mark::resume(self.now.state(), download).await {
-                report(download.0, self.download(mark, Source::Own).await);
+                report(download.0, self.update_held(mark, true).await);
             }
         }
     }
@@ -344,12 +381,22 @@ impl<N: Now> Updates<N> {
         self.after(item, from).await
     }
 
-    async fn fetch(&self, mark: &Mark<'_>, from: Source<'_>) -> Answer<()> {
+    async fn fetch(&self, mark: &Mark<'_>, from: Source<'_>) -> Answer<Fetched> {
         let item = mark.download.0;
         let is_updated = if let Item::Geo(kind) = item {
-            let core = self.now.router().ok_or_else(no_core)?;
-            core.call("geo.update", json!({"type": kind})).await?;
-            return Ok(());
+            let Router { core, is_followed } = self.now.router().ok_or_else(no_core)?;
+            let mut left = Fetched::Landed;
+            if is_followed {
+                let ended = self
+                    .now
+                    .state()
+                    .run(move |state| Ok(state.downloads.geo_end(item)));
+                left = Fetched::LeftToCore(ended.await?);
+            }
+            return match core.call("geo.update", json!({"type": kind})).await {
+                Err(error) if !conflicts(&error, "updating") => Err(error),
+                _ => Ok(left),
+            };
         } else {
             let core = self.now.core();
             if core.is_none() && !matches!(item, Item::IconSet(_)) {
@@ -408,7 +455,7 @@ impl<N: Now> Updates<N> {
             }
         };
         match is_updated {
-            true => Ok(()),
+            true => Ok(Fetched::Landed),
             false => Err(superseded()),
         }
     }

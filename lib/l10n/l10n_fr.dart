@@ -956,16 +956,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lookupHint => 'Domaine, IP ou URL';
 
   @override
-  String lookupText(Object text) {
-    return 'Rechercher « $text »';
-  }
-
-  @override
   String get lookupIdle => 'Rechercher un domaine ou une IP';
 
   @override
   String get lookupIdleTip =>
       'Voyez la règle appliquée, le proxy emprunté et les adresses obtenues';
+
+  @override
+  String get lookupNoRecent => 'Aucune requête récente correspondante';
+
+  @override
+  String get lookupNoRecentTip => 'Vous pouvez quand même lancer la recherche';
 
   @override
   String get lookupPaste => 'Coller et rechercher';
@@ -3268,11 +3269,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String geoUpdated(Object name) {
-    return '$name mis à jour';
-  }
-
-  @override
   String secondsCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -3936,8 +3932,14 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String failedCount(Object count) {
-    return '$count éléments en échec. Appuyez pour afficher';
+  String failedCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count éléments en échec. Appuyez pour afficher',
+      one: '1 élément en échec. Appuyez pour afficher',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -6028,14 +6030,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Fichier absent. Téléchargé automatiquement dès qu’il est nécessaire';
 
   @override
-  String downloadFailedReason(Object reason) {
-    return 'Échec du téléchargement : $reason';
-  }
-
-  @override
-  String updateFailedReason(Object reason) {
-    return 'Échec de la mise à jour : $reason';
-  }
+  String get updateFailedTap =>
+      'Échec de la mise à jour. Appuyez pour afficher';
 
   @override
   String get addProxyProvider => 'Ajouter un fournisseur de proxys';

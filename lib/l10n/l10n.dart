@@ -1803,12 +1803,6 @@ abstract class AppLocalizations {
   /// **'Domain, IP or URL'**
   String get lookupHint;
 
-  /// No description provided for @lookupText.
-  ///
-  /// In en, this message translates to:
-  /// **'Look up “{text}”'**
-  String lookupText(Object text);
-
   /// No description provided for @lookupIdle.
   ///
   /// In en, this message translates to:
@@ -1820,6 +1814,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See the rule it matches, the proxy it goes through and the addresses it resolves to'**
   String get lookupIdleTip;
+
+  /// No description provided for @lookupNoRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching recent requests'**
+  String get lookupNoRecent;
+
+  /// No description provided for @lookupNoRecentTip.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still look it up'**
+  String get lookupNoRecentTip;
 
   /// No description provided for @lookupPaste.
   ///
@@ -5781,12 +5787,6 @@ abstract class AppLocalizations {
   /// **'{name} is already up to date'**
   String geoSkipped(Object name);
 
-  /// No description provided for @geoUpdated.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} updated'**
-  String geoUpdated(Object name);
-
   /// No description provided for @secondsCount.
   ///
   /// In en, this message translates to:
@@ -6876,8 +6876,8 @@ abstract class AppLocalizations {
   /// No description provided for @failedCount.
   ///
   /// In en, this message translates to:
-  /// **'{count} items failed. Tap to view'**
-  String failedCount(Object count);
+  /// **'{count, plural, one{1 item failed. Tap to view} other{{count} items failed. Tap to view}}'**
+  String failedCount(num count);
 
   /// No description provided for @importConfigInvalid.
   ///
@@ -10293,17 +10293,11 @@ abstract class AppLocalizations {
   /// **'File missing. Downloaded by itself once it is needed'**
   String get geoFileMissing;
 
-  /// No description provided for @downloadFailedReason.
+  /// No description provided for @updateFailedTap.
   ///
   /// In en, this message translates to:
-  /// **'Download failed: {reason}'**
-  String downloadFailedReason(Object reason);
-
-  /// No description provided for @updateFailedReason.
-  ///
-  /// In en, this message translates to:
-  /// **'Update failed: {reason}'**
-  String updateFailedReason(Object reason);
+  /// **'Update failed. Tap to view'**
+  String get updateFailedTap;
 
   /// No description provided for @addProxyProvider.
   ///

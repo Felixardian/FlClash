@@ -903,15 +903,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lookupHint => '도메인, IP 또는 URL';
 
   @override
-  String lookupText(Object text) {
-    return '“$text” 조회';
-  }
-
-  @override
   String get lookupIdle => '도메인 또는 IP 조회';
 
   @override
   String get lookupIdleTip => '일치하는 규칙, 거치는 노드, 확인된 주소를 볼 수 있습니다';
+
+  @override
+  String get lookupNoRecent => '일치하는 최근 요청 없음';
+
+  @override
+  String get lookupNoRecentTip => '그대로 조회할 수 있습니다';
 
   @override
   String get lookupPaste => '붙여넣고 조회';
@@ -3112,11 +3113,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String geoUpdated(Object name) {
-    return '$name: 업데이트됨';
-  }
-
-  @override
   String secondsCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -3761,7 +3757,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String failedCount(Object count) {
+  String failedCount(num count) {
     return '$count개 항목 실패. 눌러서 보기';
   }
 
@@ -5738,14 +5734,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get geoFileMissing => '파일이 없습니다. 필요할 때 자동으로 다운로드됩니다';
 
   @override
-  String downloadFailedReason(Object reason) {
-    return '다운로드 실패: $reason';
-  }
-
-  @override
-  String updateFailedReason(Object reason) {
-    return '업데이트 실패: $reason';
-  }
+  String get updateFailedTap => '업데이트 실패. 눌러서 보기';
 
   @override
   String get addProxyProvider => '프록시 제공자 추가';
